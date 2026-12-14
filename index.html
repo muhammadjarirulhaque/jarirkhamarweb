@@ -11,7 +11,7 @@
         #pin-modal { display: none; z-index: 1005; }
         .login-box { background: #1e222d; padding: 26px 22px; border-radius: 14px; width: 100%; max-width: 380px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
         .login-box h2 { text-align: center; margin-bottom: 20px; color: #4da6ff; }
-        input, select { width: 100%; padding: 11px; margin: 6px 0; border-radius: 6px; border: 1px solid #3a3f4b; background: #2a2f3d; color: #fff; font-size: 14px; }
+        input, select { width: 100%; padding: 11px; margin: 5px 0; border-radius: 6px; border: 1px solid #3a3f4b; background: #2a2f3d; color: #fff; font-size: 14px; }
         button { width: 100%; padding: 12px; margin-top: 8px; border: none; border-radius: 6px; background: #1a73e8; color: white; font-size: 14px; font-weight: bold; cursor: pointer; }
         .auth-row { display: flex; gap: 8px; margin-top: 8px; }
         .auth-row button { margin-top: 0; font-size: 12.5px; padding: 10px 6px; }
@@ -42,9 +42,9 @@
         .dash-card h4 { margin: 0 0 8px 0; color: #fff; font-size: 15px; }
         .dash-card p { margin: 3px 0; font-size: 13px; color: #bbb; }
         .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
-        .summary-item { background: #262b38; padding: 10px 6px; border-radius: 8px; }
-        .summary-item span { display: block; font-size: 11.5px; color: #aaa; margin-bottom: 3px; }
-        .summary-item strong { font-size: 15px; color: #34d399; }
+        .summary-item { background: #262b38; padding: 9px 6px; border-radius: 8px; }
+        .summary-item span { display: block; font-size: 11px; color: #aaa; margin-bottom: 3px; }
+        .summary-item strong { font-size: 14.5px; color: #34d399; }
         .season-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
         .season-info-grid label { font-size: 11.5px; color: #94a3b8; display: block; margin-top: 4px; }
         .cat-header { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center; margin-bottom: 12px; background: #1e222d; padding: 10px 15px; border-radius: 8px; }
@@ -200,47 +200,58 @@
                     <button class="btn-danger" onclick="deleteSeason()">🗑️ ডিলিট</button>
                 </div>
             </div>
-            <div class="card noprint" style="padding:10px 15px;">
-                <label style="font-size:12px; color:#94a3b8;">সিজন / ব্যাচ নির্বাচন করুন:</label>
-                <select id="season-select" onchange="cancelEdit(); renderSeason();"></select>
+
+            <div class="card" style="border-left: 4px solid #34d399;">
+                <div style="font-weight:bold; color:#34d399; font-size:13.5px; margin-bottom:8px;">📊 সর্বমোট সারসংক্ষেপ (সব সিজন মিলিয়ে):</div>
+                <div class="summary-grid" style="margin-bottom:0;">
+                    <div class="summary-item"><span>মোট সিজন</span><strong id="all-sn-cnt">0 টি</strong></div>
+                    <div class="summary-item"><span>মোট বীজ ডিম</span><strong id="all-sn-egg" style="color:#fbbf24;">0 টি</strong></div>
+                    <div class="summary-item"><span>মোট ফোটার সংখ্যা</span><strong id="all-sn-hatch">0 টি</strong></div>
+                    <div class="summary-item"><span>মোট মৃত্যুর সংখ্যা</span><strong id="all-sn-dead" style="color:#f87171;">0 টি</strong></div>
+                    <div class="summary-item"><span>মোট বিক্রির সংখ্যা</span><strong id="all-sn-sold" style="color:#60a5fa;">0 টি</strong></div>
+                    <div class="summary-item"><span>খাওয়া / হাদিয়া</span><strong id="all-sn-eat" style="color:#c084fc;">0 টি</strong></div>
+                </div>
+                <div style="background:#065f46; border:1px solid #10b981; padding:8px 12px; border-radius:8px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:13px; font-weight:bold; color:#ecfdf5;">🐓 খামারে বর্তমান জীবিত সংখ্যা:</span>
+                    <strong id="all-sn-live" style="font-size:17px; color:#34d399;">0 টি</strong>
+                </div>
             </div>
+
+            <div class="card noprint" style="padding:10px 15px;">
+                <label style="font-size:12px; color:#94a3b8;">হিসাব দেখার জন্য সিজন নির্বাচন করুন:</label>
+                <select id="season-select" onchange="renderSeason();"></select>
+            </div>
+
             <div class="card" style="border-left: 4px solid #f59e0b;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <strong id="sn-header-title" style="color:#fbbf24; font-size:15px;">প্রথম সিজন - ডিম ও বাচ্চা ফোটানোর তথ্য</strong>
+                    <strong id="sn-header-title" style="color:#fbbf24; font-size:15px;">প্রথম সিজন</strong>
                     <span id="sn-hatch-rate" style="background:#065f46; color:#34d399; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:bold;">ফোটার হার: ০%</span>
                 </div>
                 <div class="season-info-grid">
                     <div><label>বীজ ডিম কেনা/বসানোর তারিখ:</label><input type="date" id="sn-set-date"></div>
-                    <div><label>মোট বসানো বীজ ডিম (টি):</label><input type="number" id="sn-egg-qty" placeholder="যেমন: ১০০"></div>
                     <div><label>বাচ্চা ফোটার তারিখ:</label><input type="date" id="sn-hatch-date"></div>
-                    <div><label>ফোটা বাচ্চার সংখ্যা (টি):</label><input type="number" id="sn-chick-qty" placeholder="যেমন: ৮৫"></div>
+                    <div><label>মোট বসানো বীজ ডিম (টি):</label><input type="number" id="sn-egg-qty" oninput="calcSeasonLive()" placeholder="যেমন: ১০০"></div>
+                    <div><label>প্রতিটি বীজ ডিমের দর (৳):</label><input type="number" id="sn-egg-rate" oninput="calcSeasonLive()" placeholder="যেমন: ১৫"></div>
+                    <div><label>মোট ফোটা বাচ্চার সংখ্যা (টি):</label><input type="number" id="sn-chick-qty" oninput="calcSeasonLive()" placeholder="যেমন: ৮৫"></div>
+                    <div><label>প্রতিটি ফোটা বাচ্চার দর (৳):</label><input type="number" id="sn-chick-rate" oninput="calcSeasonLive()" placeholder="যেমন: ৫০"></div>
+                    <div><label>মৃত্যুর সংখ্যা (টি):</label><input type="number" id="sn-dead-qty" oninput="calcSeasonLive()" placeholder="০"></div>
+                    <div><label>বিক্রির সংখ্যা (টি):</label><input type="number" id="sn-sold-qty" oninput="calcSeasonLive()" placeholder="০"></div>
+                    <div style="grid-column: span 2;"><label>নিজের খাওয়া / হাদিয়ার সংখ্যা (টি):</label><input type="number" id="sn-eat-qty" oninput="calcSeasonLive()" placeholder="০"></div>
                 </div>
-                <button class="btn-add noprint" style="background:#d97706; margin-top:10px; margin-bottom:0;" onclick="saveSeasonMeta()">💾 ডিম ও বাচ্চার তথ্য সেভ করুন</button>
+
+                <div class="summary-grid" style="margin-top:12px; margin-bottom:8px;">
+                    <div class="summary-item"><span>বীজ ডিম বাবদ খরচ</span><strong id="sn-egg-cost" style="color:#f87171;">0 ৳</strong></div>
+                    <div class="summary-item"><span>বাচ্চা ফোটা বাবদ মূল্য</span><strong id="sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
+                    <div class="summary-item" style="border:1px solid #34d399;"><span>এই সিজনের বর্তমান সংখ্যা</span><strong id="sn-cur-live">0 টি</strong></div>
+                </div>
+                <button class="btn-add noprint" style="background:#d97706; margin-top:6px; margin-bottom:0;" onclick="saveSeasonMeta()">💾 এই সিজনের হিসাব সেভ করুন</button>
             </div>
-            <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
-                <div class="summary-item"><span>বীজ ডিম বাবদ খরচ</span><strong id="sn-seed-cost" style="color:#fbbf24;">0 ৳</strong></div>
-                <div class="summary-item"><span>খাবার খরচ</span><strong id="sn-food-cost" style="color:#f87171;">0 ৳</strong></div>
-                <div class="summary-item"><span>ঔষধ ও ভ্যাকসিন</span><strong id="sn-med-cost" style="color:#f87171;">0 ৳</strong></div>
-                <div class="summary-item"><span>অন্যান্য খরচ</span><strong id="sn-oth-cost" style="color:#f87171;">0 ৳</strong></div>
-                <div class="summary-item"><span>মোট বিক্রি (আয়)</span><strong id="sn-tot-inc" style="color:#34d399;">0 ৳</strong></div>
-                <div class="summary-item" style="border:1px solid #34d399;"><span>সিজনের নিট লাভ / ক্ষতি</span><strong id="sn-net-profit">0 ৳</strong></div>
-            </div>
-            <div class="card noprint">
-                <input type="date" id="sn-tx-date">
-                <select id="sn-tx-cat">
-                    <option value="seed">🥚 বীজ ডিম ক্রয় (খরচ)</option>
-                    <option value="food">🌾 খাবার খরচ (খরচ)</option>
-                    <option value="med">💊 ঔষধ ও ভ্যাকসিন (খরচ)</option>
-                    <option value="other">🛠️ অন্যান্য খরচ (খরচ)</option>
-                    <option value="sale">💰 বাচ্চা / মুরগি বিক্রি (আয়)</option>
-                </select>
-                <input type="text" id="sn-tx-reason" placeholder="বিবরণ (যেমন: স্টার্টার ফিড ১ বস্তা, বাচ্চা বিক্রি)">
-                <input type="number" id="sn-tx-amt" placeholder="টাকার পরিমাণ">
-                <button class="btn-add" id="sn-save-btn" onclick="addSeasonTx()">+ সিজনের হিসাব যোগ করুন</button>
-                <button class="btn-sm" id="sn-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল করুন</button>
-            </div>
+
             <div class="table-responsive">
-                <table><thead><tr><th>তারিখ</th><th>খাত / ধরন</th><th>বিবরণ</th><th>খরচ</th><th>আয়</th><th class="noprint">অ্যাকশন</th></tr></thead><tbody id="sn-list"></tbody></table>
+                <table>
+                    <thead><tr><th>সিজন</th><th>বীজ ডিম</th><th>ফোটা</th><th>মৃত্যু</th><th>বিক্রি</th><th>খাওয়া/হাদিয়া</th><th>বর্তমান</th><th>ডিম খরচ</th><th>বাচ্চার মূল্য</th></tr></thead>
+                    <tbody id="sn-summary-table"></tbody>
+                </table>
             </div>
         </div>
         <div id="view-rin" style="display:none;">
@@ -359,7 +370,7 @@ function fmtDate(d) {
 }
 function resetDates() {
     var today = new Date().toISOString().split('T')[0];
-    ['f-date','dm-date','rn-date','c-date','sn-tx-date'].forEach(function(id) {
+    ['f-date','dm-date','rn-date','c-date'].forEach(function(id) {
         var el = document.getElementById(id); if(el) el.value = today;
     });
 }
@@ -524,6 +535,21 @@ function openTab(key, keepEdit) {
     }
 }
 
+function getAllSeasonTotals() {
+    var snKeys = Object.keys(meta.seasons || {});
+    var totEgg = 0, totHatch = 0, totDead = 0, totSold = 0, totEat = 0;
+    snKeys.forEach(function(sk) {
+        var info = ((dbCache.seasons_data || {})[sk] || {}).info || {};
+        totEgg += Number(info.eggQty || 0);
+        totHatch += Number(info.chickQty || 0);
+        totDead += Number(info.deadQty || 0);
+        totSold += Number(info.soldQty || 0);
+        totEat += Number(info.eatQty || 0);
+    });
+    var live = Math.max(0, totHatch - (totDead + totSold + totEat));
+    return { cnt: snKeys.length, egg: totEgg, hatch: totHatch, dead: totDead, sold: totSold, eat: totEat, live: live };
+}
+
 function renderDashboard() {
     var box = document.getElementById('dashboard-cards'); box.innerHTML = '';
     var fExp = 0, fInc = 0, dQty = 0, dNet = 0;
@@ -531,13 +557,8 @@ function renderDashboard() {
     Object.values(dbCache.dim||{}).forEach(function(d) { dQty += Number(d.qty||0); dNet += (Number(d.qty||0)*Number(d.rate||0)) - Number(d.food||0); });
     box.innerHTML += '<div class="dash-card" onclick="openTab(\'farm_group\')"><h4>' + meta.mainTabs.farm_group.name + '</h4><p>খরচ: ' + fExp + ' ৳ | আয়: ' + fInc + ' ৳</p><p>ডিম: ' + dQty + ' টি (নীট: ' + dNet + ' ৳)</p></div>';
 
-    var snKeys = Object.keys(meta.seasons || {});
-    var snCost = 0, snInc = 0;
-    snKeys.forEach(function(sk) {
-        var txObj = ((dbCache.seasons_data || {})[sk] || {}).tx || {};
-        Object.values(txObj).forEach(function(t) { if (t.cat === 'sale') snInc += Number(t.amt||0); else snCost += Number(t.amt||0); });
-    });
-    box.innerHTML += '<div class="dash-card" style="border-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + snKeys.length + ' টি</p><p>নিট লাভ/স্থিতি: <b>' + (snInc - snCost) + ' ৳</b></p></div>';
+    var st = getAllSeasonTotals();
+    box.innerHTML += '<div class="dash-card" style="border-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + st.cnt + ' টি | ফোটা: ' + st.hatch + ' টি</p><p>বর্তমান জীবিত: <b style="color:#34d399;">' + st.live + ' টি</b></p></div>';
 
     if (meta.lockedTabs && meta.lockedTabs.rin) {
         box.innerHTML += '<div class="dash-card" style="border-color:#7c3aed;" onclick="openTab(\'rin\')"><h4>🔒 ' + meta.mainTabs.rin.name + '</h4><p style="color:#a78bfa;">পাসওয়ার্ড দিয়ে সুরক্ষিত</p></div>';
@@ -597,79 +618,77 @@ function deleteSeason() {
     }
 }
 
+function calcSeasonLive() {
+    var eggs = Number(document.getElementById('sn-egg-qty').value || 0);
+    var eggRate = Number(document.getElementById('sn-egg-rate').value || 0);
+    var chicks = Number(document.getElementById('sn-chick-qty').value || 0);
+    var chickRate = Number(document.getElementById('sn-chick-rate').value || 0);
+    var dead = Number(document.getElementById('sn-dead-qty').value || 0);
+    var sold = Number(document.getElementById('sn-sold-qty').value || 0);
+    var eat = Number(document.getElementById('sn-eat-qty').value || 0);
+
+    var rate = eggs > 0 ? Math.round((chicks / eggs) * 100) : 0;
+    document.getElementById('sn-hatch-rate').innerText = "ফোটার হার: " + rate + "% (" + chicks + "/" + eggs + ")";
+    document.getElementById('sn-egg-cost').innerText = (eggs * eggRate) + " ৳";
+    document.getElementById('sn-chick-val').innerText = (chicks * chickRate) + " ৳";
+    var live = Math.max(0, chicks - (dead + sold + eat));
+    document.getElementById('sn-cur-live').innerText = live + " টি";
+}
+
 function saveSeasonMeta() {
     var id = document.getElementById('season-select').value;
     if (!id) return;
     var info = {
         setDate: document.getElementById('sn-set-date').value,
-        eggQty: document.getElementById('sn-egg-qty').value,
         hatchDate: document.getElementById('sn-hatch-date').value,
-        chickQty: document.getElementById('sn-chick-qty').value
+        eggQty: document.getElementById('sn-egg-qty').value,
+        eggRate: document.getElementById('sn-egg-rate').value,
+        chickQty: document.getElementById('sn-chick-qty').value,
+        chickRate: document.getElementById('sn-chick-rate').value,
+        deadQty: document.getElementById('sn-dead-qty').value,
+        soldQty: document.getElementById('sn-sold-qty').value,
+        eatQty: document.getElementById('sn-eat-qty').value
     };
     db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/info').set(info);
-    alert("✅ " + meta.seasons[id] + "-এর ডিম ও বাচ্চা ফোটানোর তথ্য সেভ হয়েছে!");
+    alert("✅ " + meta.seasons[id] + "-এর সব সংখ্যা ও দর সেভ হয়েছে!");
 }
 function renderSeason() {
+    var st = getAllSeasonTotals();
+    document.getElementById('all-sn-cnt').innerText = st.cnt + " টি";
+    document.getElementById('all-sn-egg').innerText = st.egg + " টি";
+    document.getElementById('all-sn-hatch').innerText = st.hatch + " টি";
+    document.getElementById('all-sn-dead').innerText = st.dead + " টি";
+    document.getElementById('all-sn-sold').innerText = st.sold + " টি";
+    document.getElementById('all-sn-eat').innerText = st.eat + " টি";
+    document.getElementById('all-sn-live').innerText = st.live + " টি";
+
+    var tbl = document.getElementById('sn-summary-table');
+    tbl.innerHTML = '';
+    Object.keys(meta.seasons || {}).forEach(function(sk) {
+        var inf = ((dbCache.seasons_data || {})[sk] || {}).info || {};
+        var eq = Number(inf.eggQty || 0), er = Number(inf.eggRate || 0);
+        var cq = Number(inf.chickQty || 0), cr = Number(inf.chickRate || 0);
+        var dq = Number(inf.deadQty || 0), sq = Number(inf.soldQty || 0), eatq = Number(inf.eatQty || 0);
+        var lv = Math.max(0, cq - (dq + sq + eatq));
+        tbl.innerHTML += '<tr><td><b>' + meta.seasons[sk] + '</b></td><td>' + eq + '</td><td>' + cq + '</td><td class="pos">' + dq + '</td><td>' + sq + '</td><td>' + eatq + '</td><td class="neg">' + lv + '</td><td>' + (eq * er) + ' ৳</td><td>' + (cq * cr) + ' ৳</td></tr>';
+    });
+
     var id = document.getElementById('season-select').value;
     if (!id || !meta.seasons[id]) return;
-    document.getElementById('sn-header-title').innerText = meta.seasons[id] + " - ডিম ও বাচ্চা ফোটানোর তথ্য";
+    document.getElementById('sn-header-title').innerText = meta.seasons[id] + " - ডিম ও বাচ্চার হিসাব";
 
     var sData = (dbCache.seasons_data || {})[id] || {};
     var info = sData.info || {};
     document.getElementById('sn-set-date').value = info.setDate || '';
-    document.getElementById('sn-egg-qty').value = info.eggQty || '';
     document.getElementById('sn-hatch-date').value = info.hatchDate || '';
+    document.getElementById('sn-egg-qty').value = info.eggQty || '';
+    document.getElementById('sn-egg-rate').value = info.eggRate || '';
     document.getElementById('sn-chick-qty').value = info.chickQty || '';
-
-    var eggs = Number(info.eggQty || 0), chicks = Number(info.chickQty || 0);
-    var rate = eggs > 0 ? Math.round((chicks / eggs) * 100) : 0;
-    document.getElementById('sn-hatch-rate').innerText = "ফোটার হার: " + rate + "% (" + chicks + "/" + eggs + ")";
-
-    var seedC = 0, foodC = 0, medC = 0, othC = 0, totInc = 0;
-    var list = document.getElementById('sn-list'); list.innerHTML = '';
-    var catNames = { seed: '🥚 বীজ ডিম', food: '🌾 খাবার', med: '💊 ঔষধ', other: '🛠️ অন্যান্য', sale: '💰 বিক্রি (আয়)' };
-    var txObj = sData.tx || {};
-
-    Object.keys(txObj).forEach(function(tid) {
-        var d = txObj[tid], amt = Number(d.amt || 0), isSale = d.cat === 'sale';
-        if (d.cat === 'seed') seedC += amt;
-        else if (d.cat === 'food') foodC += amt;
-        else if (d.cat === 'med') medC += amt;
-        else if (d.cat === 'other') othC += amt;
-        else if (isSale) totInc += amt;
-
-        list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + (catNames[d.cat] || d.cat) + '</td><td>' + (d.reason || '-') + '</td><td class="pos">' + (!isSale ? amt : '-') + '</td><td class="neg">' + (isSale ? amt : '-') + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'season\',\'' + tid + '\')">✎</button><button class="btn-danger" onclick="delSeasonTx(\'' + id + '\',\'' + tid + '\')">X</button></td></tr>';
-    });
-
-    var totCost = seedC + foodC + medC + othC;
-    var net = totInc - totCost;
-    document.getElementById('sn-seed-cost').innerText = seedC + ' ৳';
-    document.getElementById('sn-food-cost').innerText = foodC + ' ৳';
-    document.getElementById('sn-med-cost').innerText = medC + ' ৳';
-    document.getElementById('sn-oth-cost').innerText = othC + ' ৳';
-    document.getElementById('sn-tot-inc').innerText = totInc + ' ৳';
-    var netEl = document.getElementById('sn-net-profit');
-    netEl.innerText = (net >= 0 ? 'লাভ: ' : 'ক্ষতি: ') + Math.abs(net) + ' ৳';
-    netEl.style.color = net >= 0 ? '#34d399' : '#ff6b6b';
-}
-
-function addSeasonTx() {
-    var id = document.getElementById('season-select').value;
-    if (!id) return;
-    var p = {
-        date: document.getElementById('sn-tx-date').value,
-        cat: document.getElementById('sn-tx-cat').value,
-        reason: document.getElementById('sn-tx-reason').value,
-        amt: document.getElementById('sn-tx-amt').value
-    };
-    if (!p.amt) return;
-    if (editState && editState.section === 'season') db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/tx/' + editState.id).update(p);
-    else db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/tx').push(p);
-    cancelEdit();
-}
-
-function delSeasonTx(sid, tid) {
-    if (confirm("এই হিসাবটি মুছে ফেলতে চান?")) db.ref('users/' + currentUser.uid + '/seasons_data/' + sid + '/tx/' + tid).remove();
+    document.getElementById('sn-chick-rate').value = info.chickRate || '';
+    document.getElementById('sn-dead-qty').value = info.deadQty || '';
+    document.getElementById('sn-sold-qty').value = info.soldQty || '';
+    document.getElementById('sn-eat-qty').value = info.eatQty || '';
+    calcSeasonLive();
 }
 function exportCurrentPDF() {
     if (typeof html2pdf === 'undefined') {
@@ -817,10 +836,6 @@ function startEdit(section, id) {
         var d = (dbCache.dim || {})[id];
         document.getElementById('dm-date').value = d.date || ''; document.getElementById('dm-qty').value = d.qty || ''; document.getElementById('dm-rate').value = d.rate || ''; document.getElementById('dm-reason').value = d.reason || ''; document.getElementById('dm-food').value = d.food || '';
         document.getElementById('dm-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('dm-cancel-btn').style.display = 'block';
-    } else if (section === 'season') {
-        var sid = document.getElementById('season-select').value, d = (((dbCache.seasons_data || {})[sid] || {}).tx || {})[id];
-        document.getElementById('sn-tx-date').value = d.date || ''; document.getElementById('sn-tx-cat').value = d.cat || 'food'; document.getElementById('sn-tx-reason').value = d.reason || ''; document.getElementById('sn-tx-amt').value = d.amt || '';
-        document.getElementById('sn-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('sn-cancel-btn').style.display = 'block';
     } else if (section === 'rin') {
         var p = document.getElementById('person-select').value, d = ((dbCache.rin || {})[p] || {})[id];
         document.getElementById('rn-date').value = d.date || ''; document.getElementById('rn-loan').value = d.loan || ''; document.getElementById('rn-paid').value = d.paid || ''; document.getElementById('rn-reason').value = d.reason || '';
@@ -834,12 +849,12 @@ function startEdit(section, id) {
 }
 function cancelEdit() {
     editState = null; resetDates();
-    ['f-reason','f-in-exp','f-in-inc','f-in-source','dm-qty','dm-food','dm-reason','sn-tx-reason','sn-tx-amt','rn-loan','rn-paid','rn-reason','c-reason','c-in-exp','c-in-inc'].forEach(function(id) {
+    ['f-reason','f-in-exp','f-in-inc','f-in-source','dm-qty','dm-food','dm-reason','rn-loan','rn-paid','rn-reason','c-reason','c-in-exp','c-in-inc'].forEach(function(id) {
         var el = document.getElementById(id); if(el) el.value = '';
     });
     document.getElementById('f-save-btn').innerText = '+ হিসাব যোগ করুন'; document.getElementById('dm-save-btn').innerText = '+ ডিমের হিসাব যোগ করুন';
-    document.getElementById('sn-save-btn').innerText = '+ সিজনের হিসাব যোগ করুন'; document.getElementById('rn-save-btn').innerText = '+ লেনদেন যোগ করুন'; document.getElementById('c-save-btn').innerText = '+ নতুন হিসাব যোগ করুন';
-    ['f-cancel-btn','dm-cancel-btn','sn-cancel-btn','rn-cancel-btn','c-cancel-btn'].forEach(function(id) {
+    document.getElementById('rn-save-btn').innerText = '+ লেনদেন যোগ করুন'; document.getElementById('c-save-btn').innerText = '+ নতুন হিসাব যোগ করুন';
+    ['f-cancel-btn','dm-cancel-btn','rn-cancel-btn','c-cancel-btn'].forEach(function(id) {
         var el = document.getElementById(id); if(el) el.style.display = 'none';
     });
 }
@@ -877,8 +892,7 @@ function addDim() {
     else db.ref('users/' + currentUser.uid + '/dim').push(p);
     cancelEdit();
 }
-
-  function addRin() {
+function addRin() {
     var person = document.getElementById('person-select').value;
     var p = { date: document.getElementById('rn-date').value, loan: document.getElementById('rn-loan').value, paid: document.getElementById('rn-paid').value, reason: document.getElementById('rn-reason').value };
     if (editState && editState.section === 'rin') db.ref('users/' + currentUser.uid + '/rin/' + person + '/' + editState.id).update(p);
