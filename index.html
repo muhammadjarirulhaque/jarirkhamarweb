@@ -368,6 +368,7 @@ var meta = {
     mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
     farmSubs: { khamar: 'শখের খামার', khabar: 'খাবার খরচ ও ঔষধ', dim: 'ডিমের হিসাব' },
     seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
+        farmSubOrder: ['khamar', 'khabar', 'dim'],
     privatePin: '',
     lockedTabs: {}
 };
@@ -427,7 +428,8 @@ function initApp() {
             meta = dbCache.app_meta_v2;
             if (!meta.lockedTabs) meta.lockedTabs = {};
             if (!meta.privatePin) meta.privatePin = '';
-            if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
+            if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন'            if (!meta.farmSubOrder || meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
+ };
             if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true };
         }
         renderAllViews();
@@ -758,8 +760,9 @@ function exportCurrentPDF() {
 function openFarmSub(subKey, keepEdit) {
     if (!keepEdit) cancelEdit();
     activeFarmSub = subKey;
+    var order = (meta.farmSubOrder && meta.farmSubOrder.length) ? meta.farmSubOrder : Object.keys(meta.farmSubs);
     var bar = document.getElementById('farm-sub-bar');
-    bar.innerHTML = Object.keys(meta.farmSubs).map(function(k) {
+    bar.innerHTML = order.map(function(k) {
         return '<button class="sub-btn ' + (subKey===k?'active':'') + '" onclick="openFarmSub(\'' + k + '\')">' + meta.farmSubs[k] + '</button>';
     }).join('');
     document.getElementById('farm-sub-title').innerText = meta.farmSubs[subKey];
@@ -768,16 +771,15 @@ function openFarmSub(subKey, keepEdit) {
 }
 
 function moveFarmSub(dir) {
-    var keys = Object.keys(meta.farmSubs);
-    var idx = keys.indexOf(activeFarmSub);
+    var order = (meta.farmSubOrder && meta.farmSubOrder.length) ? meta.farmSubOrder.slice() : Object.keys(meta.farmSubs);
+    var idx = order.indexOf(activeFarmSub);
     var target = idx + dir;
-    if (idx < 0 || target < 0 || target >= keys.length) return;
-    var tmp = keys[idx];
-    keys[idx] = keys[target];
-    keys[target] = tmp;
-    var newSubs = {};
-    keys.forEach(function(k) { newSubs[k] = meta.farmSubs[k]; });
-    meta.farmSubs = newSubs;
+    if (idx < 0 || target < 0 || target >= order.length) return;
+    var tmp = order[idx];
+    order[idx] = order[target];
+    order[target] = tmp;
+    meta.farmSubOrder = order;
+    openFarmSub(activeFarmSub, true);
     db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
 }
 
