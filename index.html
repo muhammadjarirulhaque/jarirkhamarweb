@@ -20,27 +20,27 @@
         .btn-add { background: #0f9d58; margin-bottom: 10px; }
         .btn-sm { width: auto; padding: 7px 11px; font-size: 12.5px; margin: 0; background: #2e3440; }
         .btn-lock { background: #7c3aed; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
-        .btn-pdf { background: #0d9488; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
+        .btn-pdf { background: #d946ef; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
         .btn-prt { background: #2563eb; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
         #app-screen { display: none; padding-bottom: 40px; }
-        header { background: linear-gradient(135deg, #1e222d 0%, #16242f 100%); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e3440; position: sticky; top: 0; z-index: 100; }
+        header { background: linear-gradient(135deg, #1e222d 0%, #10242f 100%); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e3440; position: sticky; top: 0; z-index: 100; }
         .brand-box { display: flex; align-items: center; gap: 10px; }
         .brand-logo { width: 42px; height: 42px; background: rgba(16, 185, 129, 0.15); border: 1.5px solid #10b981; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
         .brand-text h3 { margin: 0; color: #34d399; font-size: 18px; }
-        .brand-text p { margin: 2px 0 0 0; font-size: 11.5px; color: #94a3b8; font-style: italic; }
+        .brand-text p { margin: 2px 0 0; font-size: 11.5px; color: #94a3b8; font-style: italic; }
         .logout-btn { background: #d93025; width: auto; padding: 7px 11px; margin: 0; font-size: 12px; }
         .tabs { display: flex; overflow-x: auto; background: #181b24; border-bottom: 1px solid #2e3440; }
         .tab-btn { flex: 0 0 auto; padding: 12px 15px; background: none; border: none; color: #aaa; font-size: 13.5px; border-radius: 0; margin: 0; white-space: nowrap; }
         .tab-btn.active { color: #34d399; border-bottom: 3px solid #34d399; font-weight: bold; background: #1e222d; }
         .sub-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; }
         .sub-btn { flex: 1; padding: 10px; background: #262b38; border: 1px solid #3a3f4b; color: #ccc; border-radius: 8px; font-size: 13px; margin: 0; white-space: nowrap; }
-        .sub-btn.active { background: #059669; color: #fff; border-color: #059669; }
+        .sub-btn.active { background: #0f9d58; color: #fff; border-color: #0f9d58; }
         .container { padding: 15px; max-width: 900px; margin: auto; }
         .card { background: #1e222d; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
         .dash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 15px; }
         .dash-card { background: #1e222d; padding: 15px; border-radius: 10px; border-left: 4px solid #34d399; cursor: pointer; }
         .dash-card h4 { margin: 0 0 8px 0; color: #fff; font-size: 15px; }
-        .dash-card p { margin: 3px 0; font-size: 13px; color: #bbb; }
+        .dash-card p { margin: 3px 0; font-size: 12.5px; color: #bbb; }
         .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; text-align: center; }
         .summary-item { background: #262b38; padding: 9px 6px; border-radius: 8px; }
         .summary-item span { display: block; font-size: 11px; color: #aaa; margin-bottom: 3px; }
@@ -69,7 +69,7 @@
             .card:has(input) { display: none !important; }
             th { background: #047857 !important; color: white !important; -webkit-print-color-adjust: exact; }
             td, th { border: 1px solid #999 !important; color: black !important; }
-            tr:nth-child(even) { background: #f8fafc !important; }
+            tr:nth-child(even) { background: #f0fdf4 !important; }
             .summary-item strong, .cat-header strong { color: #047857 !important; }
         }
     </style>
@@ -89,7 +89,7 @@
         </div>
         <p id="login-error" style="color: #ff6b6b; text-align: center; font-size: 13px; margin: 8px 0 0 0;"></p>
         <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #3a3f4b; text-align:center; font-size:11.5px; color:#94a3b8;">
-            💻 সফটওয়্যার ডিজাইন ও ডেভেলপমেন্ট:<br>
+            সফটওয়্যার ডিজাইন ও ডেভেলপমেন্ট:<br>
             <b style="color:#fbbf24; font-size:12.5px;">Muhammad Jarirul Haque</b>
         </div>
     </div>
@@ -97,12 +97,12 @@
 
 <div id="pin-modal">
     <div class="login-box" style="border: 2px solid #7c3aed;">
-        <h2 id="pin-title" style="color: #a78bfa; margin-bottom: 8px;">🔐 ব্যক্তিগত খাত লক</h2>
-        <p id="pin-desc" style="color: #aaa; font-size: 13px; text-align: center; margin-top: 0;">এই খাতে প্রবেশ করতে আপনার গোপন পাসওয়ার্ড দিন</p>
+        <h2 id="pin-title" style="color:#a78bfa; margin-bottom: 8px;">🔒 ব্যক্তিগত খাত লক</h2>
+        <p id="pin-desc" style="color:#aaa; font-size:13px; text-align:center; margin-top:0;">এই খাতে প্রবেশ করতে আপনার গোপন পাসওয়ার্ড দিন</p>
         <input type="password" id="pin-input" placeholder="গোপন পাসওয়ার্ড লিখুন">
-        <button style="background: #7c3aed;" onclick="submitPin()">আনলক করুন</button>
-        <button style="background: #3a3f4b; margin-top: 8px;" onclick="closePinModal()">ফিরে যান</button>
-        <p id="pin-error" style="color: #ff6b6b; text-align: center; font-size: 13px; margin-bottom: 0;"></p>
+        <button style="background:#7c3aed;" onclick="submitPin()">আনলক করুন</button>
+        <button style="background:#3a3f4b; margin-top: 8px;" onclick="closePinModal()">ফিরে যান</button>
+        <p id="pin-error" style="color:#ff6b6b; text-align:center; font-size:13px; margin-bottom:0;"></p>
     </div>
 </div>
 
@@ -113,7 +113,7 @@
             <div class="brand-text">
                 <h3>আমার শখের খামার</h3>
                 <p>প্রকৃতির নির্মল ছোঁয়ায় গড়ে ওঠা স্বপ্নের ঠিকানা</p>
-                <span style="display:inline-block; margin-top:3px; font-size:11px; color:#fbbf24; font-weight:600;">👤 স্বত্বাধিকারী: Muhammad Jarirul Haque</span>
+                <span style="display:inline-block; margin-top:3px; font-size:11px; color:#fbbf24; font-weight:600;">স্বত্বাধিকারী: Muhammad Jarirul Haque</span>
             </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -204,7 +204,6 @@
                     <button class="btn-danger" onclick="deleteSeason()">🗑️ ডিলিট</button>
                 </div>
             </div>
-
             <div class="card" style="border-left: 4px solid #34d399;">
                 <div style="font-weight:bold; color:#34d399; font-size:13.5px; margin-bottom:8px;">📊 সর্বমোট সারসংক্ষেপ (সব সিজন মিলিয়ে):</div>
                 <div class="summary-grid" style="margin-bottom:8px;">
@@ -217,44 +216,40 @@
                 </div>
                 <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom:8px;">
                     <div class="summary-item"><span>মোট বীজ ডিম বাবদ খরচ</span><strong id="all-sn-egg-cost" style="color:#f87171;">0 ৳</strong></div>
-                    <div class="summary-item"><span>মোট বাচ্চা ফোটার মূল্য</span><strong id="all-sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
+                    <div class="summary-item"><span>বাচ্চা ফোটার মূল্যে</span><strong id="all-sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
                 </div>
                 <div style="background:#065f46; border:1px solid #10b981; padding:8px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:13px; font-weight:bold; color:#ecfdf5;">🐓 খামারে বর্তমান জীবিত সংখ্যা:</span>
+                    <span style="font-size:13px; font-weight:bold; color:#ecfdf5;">🐣 খামারে বর্তমান জীবিত সংখ্যা:</span>
                     <strong id="all-sn-live" style="font-size:17px; color:#34d399;">0 টি</strong>
                 </div>
             </div>
-
             <div class="card noprint" style="padding:10px 15px;">
                 <label style="font-size:12px; color:#94a3b8;">হিসাব দেখার জন্য সিজন নির্বাচন করুন:</label>
-                <select id="season-select" onchange="renderSeason();"></select>
+                <select id="season-select" onchange="renderSeason()"></select>
             </div>
-
             <div class="card" style="border-left: 4px solid #f59e0b;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                     <strong id="sn-header-title" style="color:#fbbf24; font-size:15px;">প্রথম সিজন</strong>
-                    <span id="sn-hatch-rate" style="background:#065f46; color:#34d399; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:bold;">ফোটার হার: ০%</span>
+                    <span id="sn-hatch-rate" style="background:#065f46; color:#34d399; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:bold;">ফোটার হার: 0%</span>
                 </div>
                 <div class="season-info-grid">
-                    <div><label>বীজ ডিম কেনা/বসানোর তারিখ:</label><input type="date" id="sn-set-date"></div>
-                    <div><label>বাচ্চা ফোটার তারিখ:</label><input type="date" id="sn-hatch-date"></div>
-                    <div><label>মোট বসানো বীজ ডিম (টি):</label><input type="number" id="sn-egg-qty" oninput="calcSeasonLive()" placeholder="যেমন: ১০০"></div>
+                    <div><label>বীজ ডিম ওমে/বসানোর তারিখ:</label><input type="date" id="sn-set-date"></div>
+                    <div><label>ডিম ফোটার তারিখ:</label><input type="date" id="sn-hatch-date"></div>
+                    <div><label>মোট বীজ ডিমের সংখ্যা (টি):</label><input type="number" id="sn-egg-qty" oninput="calcSeasonLive()" placeholder="যেমন: ১০০"></div>
                     <div><label>প্রতিটি বীজ ডিমের দর (৳):</label><input type="number" id="sn-egg-rate" oninput="calcSeasonLive()" placeholder="যেমন: ১৫"></div>
                     <div><label>মোট ফোটা বাচ্চার সংখ্যা (টি):</label><input type="number" id="sn-chick-qty" oninput="calcSeasonLive()" placeholder="যেমন: ৮৫"></div>
                     <div><label>প্রতিটি ফোটা বাচ্চার দর (৳):</label><input type="number" id="sn-chick-rate" oninput="calcSeasonLive()" placeholder="যেমন: ৫০"></div>
-                    <div><label>মৃত্যুর সংখ্যা (টি):</label><input type="number" id="sn-dead-qty" oninput="calcSeasonLive()" placeholder="০"></div>
-                    <div><label>বিক্রির সংখ্যা (টি):</label><input type="number" id="sn-sold-qty" oninput="calcSeasonLive()" placeholder="০"></div>
-                    <div style="grid-column: span 2;"><label>নিজের খাওয়া / হাদিয়ার সংখ্যা (টি):</label><input type="number" id="sn-eat-qty" oninput="calcSeasonLive()" placeholder="০"></div>
+                    <div><label>মৃত্যুর সংখ্যা (টি):</label><input type="number" id="sn-dead-qty" oninput="calcSeasonLive()" placeholder="0"></div>
+                    <div><label>বিক্রির সংখ্যা (টি):</label><input type="number" id="sn-sold-qty" oninput="calcSeasonLive()" placeholder="0"></div>
+                    <div style="grid-column: span 2;"><label>নিজের খাওয়া / হাদিয়ার সংখ্যা (টি):</label><input type="number" id="sn-eat-qty" oninput="calcSeasonLive()" placeholder="0"></div>
                 </div>
-
                 <div class="summary-grid" style="margin-top:12px; margin-bottom:8px;">
                     <div class="summary-item"><span>বীজ ডিম বাবদ খরচ</span><strong id="sn-egg-cost" style="color:#f87171;">0 ৳</strong></div>
-                    <div class="summary-item"><span>বাচ্চা ফোটা বাবদ মূল্য</span><strong id="sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
+                    <div class="summary-item"><span>বাচ্চা ফোটার মূল্যে</span><strong id="sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
                     <div class="summary-item" style="border:1px solid #34d399;"><span>এই সিজনের বর্তমান সংখ্যা</span><strong id="sn-cur-live">0 টি</strong></div>
                 </div>
                 <button class="btn-add noprint" style="background:#d97706; margin-top:6px; margin-bottom:0;" onclick="saveSeasonMeta()">💾 এই সিজনের হিসাব সেভ করুন</button>
             </div>
-
             <div class="table-responsive">
                 <table>
                     <thead><tr><th>সিজন</th><th>বীজ ডিম</th><th>ফোটা</th><th>মৃত্যু</th><th>বিক্রি</th><th>খাওয়া/হাদিয়া</th><th>বর্তমান</th><th>ডিম খরচ</th><th>বাচ্চার মূল্য</th></tr></thead>
@@ -266,12 +261,12 @@
             <div class="cat-header">
                 <strong id="rin-title" style="color:#34d399; font-size:16px;"></strong>
                 <div class="noprint" style="display:flex; gap:6px;">
-                    <button class="btn-lock" id="rin-lock-btn" onclick="toggleTabLock('rin')">🔒 লক করুন</button>
+                    <button class="btn-lock" id="rin-lock-btn" onclick="toggleTabLock('rin')">🔓 লক করুন</button>
                     <button class="btn-sm" onclick="renameMainTab('rin')">✎ নাম পরিবর্তন</button>
                 </div>
             </div>
             <div class="card noprint">
-                <label>ব্যক্তি নির্বাচন করুন (উপরের নাম আগে আদায়ের তালিকায় থাকবে):</label>
+                <label>ব্যক্তি নির্বাচন করুন (উপরের নাম অ্যাপের তালিকায় থাকবে):</label>
                 <div style="display:flex; gap:8px;">
                     <select id="person-select" onchange="cancelEdit(); renderRin();">
                         <option value="বড় ভাই">বড় ভাই</option>
@@ -281,7 +276,7 @@
                         <option value="বড়াম্মু">বড়াম্মু</option>
                         <option value="মেজো খালা">মেজো খালা</option>
                     </select>
-                    <button style="width:auto; margin:8px 0; padding:0 14px;" onclick="addNewPerson()">+ নতুন নাম</button>
+                    <button style="width:auto; margin:5px 0; padding:0 14px;" onclick="addNewPerson()">+ নতুন নাম</button>
                 </div>
                 <div class="person-tools">
                     <button class="btn-sm" style="background:#0f9d58;" onclick="movePerson(-1)">⬆️ উপরে নিন</button>
@@ -299,7 +294,7 @@
                 <input type="date" id="rn-date">
                 <input type="number" id="rn-loan" placeholder="ঋণের পরিমাণ">
                 <input type="number" id="rn-paid" placeholder="আদায়">
-                <input type="text" id="rn-reason" placeholder="বাবদ (যেমন: বিকাশে, ঔষধ, টিকিট)">
+                <input type="text" id="rn-reason" placeholder="বাবদ (যেমন: বিকাশ, ঔষধ, টিকিট)">
                 <button class="btn-add" id="rn-save-btn" onclick="addRin()">+ লেনদেন যোগ করুন</button>
                 <button class="btn-sm" id="rn-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল করুন</button>
             </div>
@@ -312,7 +307,7 @@
             <div class="cat-header">
                 <strong id="custom-title" style="color:#34d399; font-size:16px;"></strong>
                 <div class="noprint" style="display:flex; flex-wrap:wrap; gap:6px;">
-                    <button class="btn-lock" id="custom-lock-btn" onclick="toggleTabLock(activeTab)">🔒 লক করুন</button>
+                    <button class="btn-lock" id="custom-lock-btn" onclick="toggleTabLock(activeTab)">🔓 লক করুন</button>
                     <button class="btn-sm" onclick="renameMainTab(activeTab)">✎ নাম পরিবর্তন</button>
                     <button class="btn-danger" onclick="deleteCustomTab()">খাত মুছুন</button>
                 </div>
@@ -368,7 +363,7 @@ var meta = {
     mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
     farmSubs: { khamar: 'শখের খামার', khabar: 'খাবার খরচ ও ঔষধ', dim: 'ডিমের হিসাব' },
     seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
-        farmSubOrder: ['khamar', 'khabar', 'dim'],
+    farmSubOrder: ['khamar', 'khabar', 'dim'],
     privatePin: '',
     lockedTabs: {}
 };
@@ -377,6 +372,7 @@ function fmtDate(d) {
     var p = d.split('-');
     return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
 }
+
 function resetDates() {
     var today = new Date().toISOString().split('T')[0];
     ['f-date','dm-date','rn-date','c-date'].forEach(function(id) {
@@ -400,9 +396,18 @@ auth.onAuthStateChanged(function(user) {
 
 function loginUser() {
     var email = document.getElementById('email').value.trim(), pass = document.getElementById('password').value, errEl = document.getElementById('login-error');
-    if (!email || !pass) { errEl.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!"; return; }
+    if (!email || !pass) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!"; return; }
     errEl.style.color = "#34d399"; errEl.innerText = "লগইন হচ্ছে...";
-    auth.signInWithEmailAndPassword(email, pass).catch(function(e) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ভুল ইমেইল বা পাসওয়ার্ড!"; });
+    auth.signInWithEmailAndPassword(email, pass).catch(function(e) {
+        errEl.style.color = "#ff6b6b";
+        if (e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found' || e.code === 'auth/invalid-credential') {
+            errEl.innerText = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে!";
+        } else if (e.code === 'auth/unauthorized-domain') {
+            errEl.innerText = "Firebase-এ এই ওয়েবসাইটের ডোমেইন অনুমোদিত নয়!";
+        } else {
+            errEl.innerText = "সমস্যা: " + e.message;
+        }
+    });
 }
 
 function registerUser() {
@@ -414,9 +419,9 @@ function registerUser() {
 
 function resetUserPass() {
     var email = document.getElementById('email').value.trim(), errEl = document.getElementById('login-error');
-    if (!email) { errEl.style.color = "#ff6b6b"; errEl.innerText = "পাসওয়ার্ড রিসেট করতে উপরে আপনার ইমেইল লিখুন।"; return; }
+    if (!email) { errEl.style.color = "#ff6b6b"; errEl.innerText = "পাসওয়ার্ড রিসেট করতে ওপরে আপনার ইমেইল লিখুন!"; return; }
     auth.sendPasswordResetEmail(email).then(function() { errEl.style.color = "#34d399"; errEl.innerText = "✅ আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!"; })
-    .catch(function(e) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল পাঠানো যায়নি: " + e.message; });
+        .catch(function(e) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল পাঠানো যায়নি: " + e.message; });
 }
 
 function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
@@ -429,22 +434,21 @@ function initApp() {
             if (!meta.lockedTabs) meta.lockedTabs = {};
             if (!meta.privatePin) meta.privatePin = '';
             if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
-if (!meta.farmSubOrder || meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
+            if (!meta.farmSubOrder || meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
             if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true };
         }
         renderAllViews();
     });
 }
+
 function managePrivateLock() {
     if (!meta.privatePin) {
         var p = prompt("আপনার ব্যক্তিগত হিসাবের জন্য নতুন গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
         if (p && p.trim().length >= 4) {
             meta.privatePin = p.trim();
             db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
-            alert("✅ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔒 লক করুন' বাটনে চাপলেই খাতটি লক হয়ে যাবে।");
-        } else if (p !== null) {
-            alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!");
-        }
+            alert("✅ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔓 লক করুন' বাটনে চাপলেই খাতটি লক হয়ে যাবে।");
+        } else if (p !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
     } else {
         var oldP = prompt("বর্তমান ব্যক্তিগত পাসওয়ার্ড দিন:");
         if (oldP === meta.privatePin) {
@@ -454,9 +458,7 @@ function managePrivateLock() {
                 db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
                 alert("✅ ব্যক্তিগত পাসওয়ার্ড পরিবর্তিত হয়েছে!");
             }
-        } else if (oldP !== null) {
-            alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!");
-        }
+        } else if (oldP !== null) { alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!"); }
     }
 }
 
@@ -468,17 +470,15 @@ function toggleTabLock(key) {
         meta.privatePin = p.trim();
     }
     if (meta.lockedTabs[key]) {
-        if (confirm("আপনি কি এই খাতের পাসওয়ার্ড লক তুলে নিতে চান?")) {
-            delete meta.lockedTabs[key];
-            delete unlockedTabs[key];
+        if (confirm("আপনি কি এই খাতের পাসওয়ার্ড লক খুলে দিতে চান?")) {
+            delete meta.lockedTabs[key]; delete unlockedTabs[key];
             db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
             alert("🔓 এই খাতটি আনলক করা হয়েছে!");
         }
     } else {
-        meta.lockedTabs[key] = true;
-        delete unlockedTabs[key];
+        meta.lockedTabs[key] = true; delete unlockedTabs[key];
         db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
-        alert("🔒 খাতটি পাসওয়ার্ড দিয়ে লক করা হয়েছে! এখন থেকে পাসওয়ার্ড ছাড়া কেউ এই খাত দেখতে পারবে না।");
+        alert("🔒 খাতটি পাসওয়ার্ড দিয়ে লক করা হয়েছে। এখন থেকে পাসওয়ার্ড ছাড়া কেউ এই খাত দেখতে পারবে না।");
         openTab('dashboard');
     }
 }
@@ -494,10 +494,8 @@ function submitPin() {
     }
 }
 
-function closePinModal() {
-    pendingTabKey = null;
-    document.getElementById('pin-modal').style.display = 'none';
-}
+function closePinModal() { pendingTabKey = null; document.getElementById('pin-modal').style.display = 'none'; }
+
 function renderAllViews() {
     renderMainTabs();
     if (activeTab === 'dashboard') renderDashboard();
@@ -516,7 +514,7 @@ function renderMainTabs() {
 function openTab(key, keepEdit) {
     if (meta.lockedTabs && meta.lockedTabs[key] && !unlockedTabs[key]) {
         pendingTabKey = key;
-        document.getElementById('pin-title').innerText = '🔐 ' + meta.mainTabs[key].name;
+        document.getElementById('pin-title').innerText = '🔒 ' + meta.mainTabs[key].name;
         document.getElementById('pin-input').value = '';
         document.getElementById('pin-error').innerText = '';
         document.getElementById('pin-modal').style.display = 'flex';
@@ -536,15 +534,13 @@ function openTab(key, keepEdit) {
         document.getElementById('rin-title').innerText = meta.mainTabs.rin.name;
         document.getElementById('rin-lock-btn').innerText = (meta.lockedTabs && meta.lockedTabs.rin) ? '🔓 লক খুলুন' : '🔒 লক করুন';
         syncPersonDropdown(); renderRin();
-    }
-    else {
+    } else {
         document.getElementById('view-custom').style.display = 'block';
         document.getElementById('custom-title').innerText = meta.mainTabs[key].name;
         document.getElementById('custom-lock-btn').innerText = (meta.lockedTabs && meta.lockedTabs[key]) ? '🔓 লক খুলুন' : '🔒 লক করুন';
         renderCustom(key);
     }
 }
-
 function getAllSeasonTotals() {
     var snKeys = Object.keys(meta.seasons || {});
     var totEgg = 0, totHatch = 0, totDead = 0, totSold = 0, totEat = 0, totEggCost = 0, totChickVal = 0;
@@ -552,10 +548,8 @@ function getAllSeasonTotals() {
         var info = ((dbCache.seasons_data || {})[sk] || {}).info || {};
         var eq = Number(info.eggQty || 0), er = Number(info.eggRate || 0);
         var cq = Number(info.chickQty || 0), cr = Number(info.chickRate || 0);
-        totEgg += eq;
-        totHatch += cq;
-        totEggCost += (eq * er);
-        totChickVal += (cq * cr);
+        totEgg += eq; totHatch += cq;
+        totEggCost += (eq * er); totChickVal += (cq * cr);
         totDead += Number(info.deadQty || 0);
         totSold += Number(info.soldQty || 0);
         totEat += Number(info.eatQty || 0);
@@ -594,6 +588,7 @@ function renderDashboard() {
         }
     });
 }
+
 function syncSeasonDropdown() {
     var sel = document.getElementById('season-select'), cur = sel.value;
     var keys = Object.keys(meta.seasons || {});
@@ -624,8 +619,8 @@ function renameSeason() {
 function deleteSeason() {
     var id = document.getElementById('season-select').value;
     if (!id) return;
-    if (Object.keys(meta.seasons).length <= 1) { alert("অন্তত একটি সিজন থাকতে হবে!"); return; }
-    if (confirm("আপনি কি '" + meta.seasons[id] + "' এবং এর সব হিসাব স্থায়ীভাবে মুছে ফেলতে চান?")) {
+    if (Object.keys(meta.seasons).length <= 1) { alert('অন্তত একটি সিজন থাকতে হবে!'); return; }
+    if (confirm("আপনি কি '" + meta.seasons[id] + "'-এর সব হিসাব স্থায়ীভাবে মুছে ফেলতে চান?")) {
         delete meta.seasons[id];
         db.ref('users/' + currentUser.uid + '/seasons_data/' + id).remove();
         db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
@@ -642,11 +637,11 @@ function calcSeasonLive() {
     var eat = Number(document.getElementById('sn-eat-qty').value || 0);
 
     var rate = eggs > 0 ? Math.round((chicks / eggs) * 100) : 0;
-    document.getElementById('sn-hatch-rate').innerText = "ফোটার হার: " + rate + "% (" + chicks + "/" + eggs + ")";
-    document.getElementById('sn-egg-cost').innerText = (eggs * eggRate) + " ৳";
-    document.getElementById('sn-chick-val').innerText = (chicks * chickRate) + " ৳";
+    document.getElementById('sn-hatch-rate').innerText = 'ফোটার হার: ' + rate + '% (' + chicks + '/' + eggs + ')';
+    document.getElementById('sn-egg-cost').innerText = (eggs * eggRate) + ' ৳';
+    document.getElementById('sn-chick-val').innerText = (chicks * chickRate) + ' ৳';
     var live = Math.max(0, chicks - (dead + sold + eat));
-    document.getElementById('sn-cur-live').innerText = live + " টি";
+    document.getElementById('sn-cur-live').innerText = live + ' টি';
 }
 
 function saveSeasonMeta() {
@@ -664,19 +659,81 @@ function saveSeasonMeta() {
         eatQty: document.getElementById('sn-eat-qty').value
     };
     db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/info').set(info);
-    alert("✅ " + meta.seasons[id] + "-এর সব সংখ্যা ও দর সেভ হয়েছে!");
+    alert('✅ ' + meta.seasons[id] + '-এর সব সংখ্যা ও দর সেভ হয়েছে!');
 }
+
 function renderSeason() {
     var st = getAllSeasonTotals();
-    document.getElementById('all-sn-cnt').innerText = st.cnt + " টি";
-    document.getElementById('all-sn-egg').innerText = st.egg + " টি";
-    document.getElementById('all-sn-hatch').innerText = st.hatch + " টি";
-    document.getElementById('all-sn-dead').innerText = st.dead + " টি";
-    document.getElementById('all-sn-sold').innerText = st.sold + " টি";
-    document.getElementById('all-sn-eat').innerText = st.eat + " টি";
-    document.getElementById('all-sn-egg-cost').innerText = st.eggCost + " ৳";
-    document.getElementById('all-sn-chick-val').innerText = st.chickVal + " ৳";
-    document.getElementById('all-sn-live').innerText = st.live + " টি";
+    document.getElementById('all-sn-cnt').innerText = st.cnt + ' টি';
+    document.getElementById('all-sn-egg').innerText = st.egg + ' টি';
+    document.getElementById('all-sn-hatch').innerText = st.hatch + ' টি';
+    document.getElementById('all-sn-dead').innerText = st.dead + ' টি';
+    document.getElementById('all-sn-sold').innerText = st.sold + ' টি';
+    document.getElementById('all-sn-eat').innerText = st.eat + ' টি';
+    document.getElementById('all-sn-egg-cost').innerText = st.eggCost + ' ৳';
+    document.getElementById('all-sn-chick-val').innerText = st.chickVal + ' ৳';
+    document.getElementById('all-sn-live').innerText = st.live + ' টি';
+
+    var tbl = document.getElementById('sn-summary-table'); tbl.innerHTML = '';
+    Object.keys(meta.seasons || {}).forEach(function(sk) {
+        var inf = ((dbCache.seasons_data || {})[sk] || {}).info || {};
+        var eq = Number(inf.eggQty || 0), er = Number(inf.eggRate || 0);
+        var cq = Number(inf.chickQty || 0), cr = Number(inf.chickRate || 0);
+        var dq = Number(inf.deadQty || 0), sq = Number(inf.soldQty || 0), eatq = Number(inf.eatQty || 0);
+        var lv = Math.max(0, cq - (dq + sq + eatq));
+        tbl.innerHTML += '<tr><td><b>' + meta.seasons[sk] + '</b></td><td>' + eq + '</td><td>' + cq + '</td><td class="pos">' + dq + '</td><td>' + sq + '</td><td>' + eatq + '</td><td class="neg">' + lv + '</td><td>' + (eq * er) + ' ৳</td><td>' + (cq * cr) + ' ৳</td></tr>';
+    });
+
+    var id = document.getElementById('season-select').value;
+    if (!id || !meta.seasons[id]) return;
+    document.getElementById('sn-header-title').innerText = meta.seasons[id] + ' - ডিম ও বাচ্চার হিসাব';
+
+    var sData = (dbCache.seasons_data || {})[id] || {};
+    var info = sData.info || {};
+    document.getElementById('sn-set-date').value = info.setDate || '';
+    document.getElementById('sn-hatch-date').value = info.hatchDate || '';
+    document.getElementById('sn-egg-qty').value = info.eggQty || '';
+    document.getElementById('sn-egg-rate').value = info.eggRate || '';
+    document.getElementById('sn-chick-qty').value = info.chickQty || '';
+    document.getElementById('sn-chick-rate').value = info.chickRate || '';
+    document.getElementById('sn-dead-qty').value = info.deadQty || '';
+    document.getElementById('sn-sold-qty').value = info.soldQty || '';
+    document.getElementById('sn-eat-qty').value = info.eatQty || '';
+    calcSeasonLive();
+}
+    var live = Math.max(0, chicks - (dead + sold + eat));
+    document.getElementById('sn-cur-live').innerText = live + ' টি';
+}
+
+function saveSeasonMeta() {
+    var id = document.getElementById('season-select').value;
+    if (!id) return;
+    var info = {
+        setDate: document.getElementById('sn-set-date').value,
+        hatchDate: document.getElementById('sn-hatch-date').value,
+        eggQty: document.getElementById('sn-egg-qty').value,
+        eggRate: document.getElementById('sn-egg-rate').value,
+        chickQty: document.getElementById('sn-chick-qty').value,
+        chickRate: document.getElementById('sn-chick-rate').value,
+        deadQty: document.getElementById('sn-dead-qty').value,
+        soldQty: document.getElementById('sn-sold-qty').value,
+        eatQty: document.getElementById('sn-eat-qty').value
+    };
+    db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/info').set(info);
+    alert('✅ ' + meta.seasons[id] + '-এর সব সংখ্যা ও দর সেভ হয়েছে!');
+}
+
+function renderSeason() {
+    var st = getAllSeasonTotals();
+    document.getElementById('all-sn-cnt').innerText = st.cnt + ' টি';
+    document.getElementById('all-sn-egg').innerText = st.egg + ' টি';
+    document.getElementById('all-sn-hatch').innerText = st.hatch + ' টি';
+    document.getElementById('all-sn-dead').innerText = st.dead + ' টি';
+    document.getElementById('all-sn-sold').innerText = st.sold + ' টি';
+    document.getElementById('all-sn-eat').innerText = st.eat + ' টি';
+    document.getElementById('all-sn-egg-cost').innerText = st.eggCost + ' ৳';
+    document.getElementById('all-sn-chick-val').innerText = st.chickVal + ' ৳';
+    document.getElementById('all-sn-live').innerText = st.live + ' টি';
 
     var tbl = document.getElementById('sn-summary-table');
     tbl.innerHTML = '';
@@ -691,7 +748,7 @@ function renderSeason() {
 
     var id = document.getElementById('season-select').value;
     if (!id || !meta.seasons[id]) return;
-    document.getElementById('sn-header-title').innerText = meta.seasons[id] + " - ডিম ও বাচ্চার হিসাব";
+    document.getElementById('sn-header-title').innerText = meta.seasons[id] + ' - ডিম ও বাচ্চার হিসাব';
 
     var sData = (dbCache.seasons_data || {})[id] || {};
     var info = sData.info || {};
@@ -708,7 +765,7 @@ function renderSeason() {
 }
 function exportCurrentPDF() {
     if (typeof html2pdf === 'undefined') {
-        alert("PDF টুল লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন।");
+        alert('PDF টুল লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন!');
         return;
     }
     var area = document.getElementById('printable-area');
@@ -753,21 +810,30 @@ function exportCurrentPDF() {
             a.href = url;
             a.download = 'Amar_Shokher_Khamar.pdf';
             a.click();
-            alert("✅ A4 সাইজের PDF ডাউনলোড হয়েছে!");
+            alert('✅ A4 সাইজের PDF ডাউনলোড হয়েছে!');
         }
     });
 }
+
 function openFarmSub(subKey, keepEdit) {
     if (!keepEdit) cancelEdit();
     activeFarmSub = subKey;
     var order = (meta.farmSubOrder && meta.farmSubOrder.length) ? meta.farmSubOrder : Object.keys(meta.farmSubs);
     var bar = document.getElementById('farm-sub-bar');
     bar.innerHTML = order.map(function(k) {
-        return '<button class="sub-btn ' + (subKey===k?'active':'') + '" onclick="openFarmSub(\'' + k + '\')">' + meta.farmSubs[k] + '</button>';
+        return '<button class="sub-btn ' + (subKey === k ? 'active' : '') + '" onclick="openFarmSub(\'' + k + '\')">' + meta.farmSubs[k] + '</button>';
     }).join('');
     document.getElementById('farm-sub-title').innerText = meta.farmSubs[subKey];
-    if (subKey === 'dim') { document.getElementById('farm-ledger-area').style.display = 'none'; document.getElementById('farm-dim-area').style.display = 'block'; renderDim(); }
-    else { document.getElementById('farm-dim-area').style.display = 'none'; document.getElementById('farm-ledger-area').style.display = 'block'; document.getElementById('f-in-source').style.display = subKey === 'khabar' ? 'block' : 'none'; renderFarmLedger(subKey); }
+    if (subKey === 'dim') {
+        document.getElementById('farm-ledger-area').style.display = 'none';
+        document.getElementById('farm-dim-area').style.display = 'block';
+        renderDim();
+    } else {
+        document.getElementById('farm-dim-area').style.display = 'none';
+        document.getElementById('farm-ledger-area').style.display = 'block';
+        document.getElementById('f-in-source').style.display = subKey === 'khabar' ? 'block' : 'none';
+        renderFarmLedger(subKey);
+    }
 }
 
 function moveFarmSub(dir) {
@@ -782,20 +848,24 @@ function moveFarmSub(dir) {
     openFarmSub(activeFarmSub, true);
     db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
 }
-
 function syncPersonDropdown() {
     var sel = document.getElementById('person-select'), cur = sel.value;
     var list = dbCache.persons || ['বড় ভাই','জুহাইর','দিহান','শরীফ','বড়াম্মু','মেজো খালা'];
     sel.innerHTML = list.map(function(p) { return '<option value="' + p + '">' + p + '</option>'; }).join('');
     if (cur && list.indexOf(cur) !== -1) sel.value = cur;
 }
+
 function addNewPerson() {
     var name = prompt("নতুন ব্যক্তির নাম লিখুন:");
     if (name && name.trim()) {
         var list = Array.from(document.getElementById('person-select').options).map(function(o) { return o.value; });
-        if (list.indexOf(name.trim()) === -1) { list.unshift(name.trim()); db.ref('users/' + currentUser.uid + '/persons').set(list); }
+        if (list.indexOf(name.trim()) === -1) {
+            list.unshift(name.trim());
+            db.ref('users/' + currentUser.uid + '/persons').set(list);
+        }
     }
 }
+
 function movePerson(dir) {
     var sel = document.getElementById('person-select');
     var list = Array.from(sel.options).map(function(o) { return o.value; });
@@ -804,6 +874,7 @@ function movePerson(dir) {
     var tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
     db.ref('users/' + currentUser.uid + '/persons').set(list);
 }
+
 function renamePerson() {
     var oldName = document.getElementById('person-select').value;
     var newName = prompt("ব্যক্তির নতুন নাম লিখুন:", oldName);
@@ -815,6 +886,7 @@ function renamePerson() {
         db.ref('users/' + currentUser.uid + '/persons').set(list);
     }
 }
+
 function deletePerson() {
     var person = document.getElementById('person-select').value;
     if (person && confirm("আপনি কি '" + person + "'-এর নাম এবং তার সব ঋণের হিসাব তালিকা থেকে মুছে ফেলতে চান?")) {
@@ -823,6 +895,7 @@ function deletePerson() {
         db.ref('users/' + currentUser.uid + '/persons').set(list);
     }
 }
+
 function createNewCategory() {
     var name = prompt("নতুন হিসাবের খাতের নাম লিখুন (যেমন: ব্যক্তিগত হিসাব):");
     if (name && name.trim()) {
@@ -830,7 +903,7 @@ function createNewCategory() {
         meta.mainTabs[id] = { name: name.trim(), builtin: false };
         if (confirm("আপনি কি এই খাতটি পাসওয়ার্ড দিয়ে লক রাখতে চান?")) {
             if (!meta.privatePin) {
-                var p = prompt("ব্যক্তিগত গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
+                var p = prompt("ব্যক্তিগত খাতের পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
                 if (p && p.trim().length >= 4) meta.privatePin = p.trim();
             }
             if (meta.privatePin) { meta.lockedTabs[id] = true; unlockedTabs[id] = true; }
@@ -839,14 +912,23 @@ function createNewCategory() {
         openTab(id);
     }
 }
+
 function renameMainTab(key) {
     var newName = prompt("নতুন নাম লিখুন:", meta.mainTabs[key].name);
-    if (newName && newName.trim()) { meta.mainTabs[key].name = newName.trim(); db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta); }
+    if (newName && newName.trim()) {
+        meta.mainTabs[key].name = newName.trim();
+        db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+    }
 }
+
 function renameSubTab() {
-    var newName = prompt("এই ভাগের নতুন নাম লিখুন:", meta.farmSubs[activeFarmSub]);
-    if (newName && newName.trim()) { meta.farmSubs[activeFarmSub] = newName.trim(); db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta); }
+    var newName = prompt("এই অংশের নতুন নাম লিখুন:", meta.farmSubs[activeFarmSub]);
+    if (newName && newName.trim()) {
+        meta.farmSubs[activeFarmSub] = newName.trim();
+        db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+    }
 }
+
 function deleteCustomTab() {
     if (confirm("আপনি কি এই খাতটি স্থায়ীভাবে মুছে ফেলতে চান?")) {
         delete meta.mainTabs[activeTab];
@@ -856,41 +938,66 @@ function deleteCustomTab() {
         openTab('dashboard');
     }
 }
+
 function startEdit(section, id) {
     editState = { section: section, id: id };
     if (section === 'farm') {
         var d = (dbCache[activeFarmSub] || {})[id];
-        document.getElementById('f-date').value = d.date || ''; document.getElementById('f-reason').value = d.reason || ''; document.getElementById('f-in-exp').value = d.exp || ''; document.getElementById('f-in-inc').value = d.inc || ''; document.getElementById('f-in-source').value = d.source || '';
-        document.getElementById('f-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('f-cancel-btn').style.display = 'block';
+        document.getElementById('f-date').value = d.date || '';
+        document.getElementById('f-reason').value = d.reason || '';
+        document.getElementById('f-in-exp').value = d.exp || '';
+        document.getElementById('f-in-inc').value = d.inc || '';
+        document.getElementById('f-in-source').value = d.source || '';
+        document.getElementById('f-save-btn').innerText = '✔ আপডেট সেভ করুন';
+        document.getElementById('f-cancel-btn').style.display = 'block';
     } else if (section === 'dim') {
         var d = (dbCache.dim || {})[id];
-        document.getElementById('dm-date').value = d.date || ''; document.getElementById('dm-qty').value = d.qty || ''; document.getElementById('dm-rate').value = d.rate || ''; document.getElementById('dm-reason').value = d.reason || ''; document.getElementById('dm-food').value = d.food || '';
-        document.getElementById('dm-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('dm-cancel-btn').style.display = 'block';
+        document.getElementById('dm-date').value = d.date || '';
+        document.getElementById('dm-qty').value = d.qty || '';
+        document.getElementById('dm-rate').value = d.rate || '';
+        document.getElementById('dm-reason').value = d.reason || '';
+        document.getElementById('dm-food').value = d.food || '';
+        document.getElementById('dm-save-btn').innerText = '✔ আপডেট সেভ করুন';
+        document.getElementById('dm-cancel-btn').style.display = 'block';
     } else if (section === 'rin') {
-        var p = document.getElementById('person-select').value, d = ((dbCache.rin || {})[p] || {})[id];
-        document.getElementById('rn-date').value = d.date || ''; document.getElementById('rn-loan').value = d.loan || ''; document.getElementById('rn-paid').value = d.paid || ''; document.getElementById('rn-reason').value = d.reason || '';
-        document.getElementById('rn-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('rn-cancel-btn').style.display = 'block';
+        var p = document.getElementById('person-select').value;
+        var d = ((dbCache.rin || {})[p] || {})[id];
+        document.getElementById('rn-date').value = d.date || '';
+        document.getElementById('rn-loan').value = d.loan || '';
+        document.getElementById('rn-paid').value = d.paid || '';
+        document.getElementById('rn-reason').value = d.reason || '';
+        document.getElementById('rn-save-btn').innerText = '✔ আপডেট সেভ করুন';
+        document.getElementById('rn-cancel-btn').style.display = 'block';
     } else if (section === 'custom') {
         var d = (dbCache[activeTab] || {})[id];
-        document.getElementById('c-date').value = d.date || ''; document.getElementById('c-reason').value = d.reason || ''; document.getElementById('c-in-exp').value = d.exp || ''; document.getElementById('c-in-inc').value = d.inc || '';
-        document.getElementById('c-save-btn').innerText = '✔ আপডেট সেভ করুন'; document.getElementById('c-cancel-btn').style.display = 'block';
+        document.getElementById('c-date').value = d.date || '';
+        document.getElementById('c-reason').value = d.reason || '';
+        document.getElementById('c-in-exp').value = d.exp || '';
+        document.getElementById('c-in-inc').value = d.inc || '';
+        document.getElementById('c-save-btn').innerText = '✔ আপডেট সেভ করুন';
+        document.getElementById('c-cancel-btn').style.display = 'block';
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function cancelEdit() {
     editState = null; resetDates();
-    ['f-reason','f-in-exp','f-in-inc','f-in-source','dm-qty','dm-food','dm-reason','rn-loan','rn-paid','rn-reason','c-reason','c-in-exp','c-in-inc'].forEach(function(id) {
+    ['f-reason','f-in-exp','f-in-inc','f-in-source','dm-qty','dm-reason','dm-food','rn-loan','rn-paid','rn-reason','c-reason','c-in-exp','c-in-inc'].forEach(function(id) {
         var el = document.getElementById(id); if(el) el.value = '';
     });
-    document.getElementById('f-save-btn').innerText = '+ হিসাব যোগ করুন'; document.getElementById('dm-save-btn').innerText = '+ ডিমের হিসাব যোগ করুন';
-    document.getElementById('rn-save-btn').innerText = '+ লেনদেন যোগ করুন'; document.getElementById('c-save-btn').innerText = '+ নতুন হিসাব যোগ করুন';
+    document.getElementById('f-save-btn').innerText = '+ হিসাব যোগ করুন';
+    document.getElementById('dm-save-btn').innerText = '+ ডিমের হিসাব যোগ করুন';
+    document.getElementById('rn-save-btn').innerText = '+ লেনদেন যোগ করুন';
+    document.getElementById('c-save-btn').innerText = '+ নতুন হিসাব যোগ করুন';
     ['f-cancel-btn','dm-cancel-btn','rn-cancel-btn','c-cancel-btn'].forEach(function(id) {
         var el = document.getElementById(id); if(el) el.style.display = 'none';
     });
 }
 function renderFarmLedger(subKey) {
     var hasSource = subKey === 'khabar';
-    document.getElementById('f-thead').innerHTML = hasSource ? '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th>উৎস</th><th class="noprint">অ্যাকশন</th></tr>' : '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th class="noprint">অ্যাকশন</th></tr>';
+    document.getElementById('f-thead').innerHTML = hasSource
+        ? '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th>উৎস</th><th class="noprint">অ্যাকশন</th></tr>'
+        : '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th class="noprint">অ্যাকশন</th></tr>';
     var list = document.getElementById('f-list'); list.innerHTML = '';
     var tExp = 0, tInc = 0, data = dbCache[subKey] || {};
     Object.keys(data).forEach(function(id) {
@@ -898,14 +1005,28 @@ function renderFarmLedger(subKey) {
         tExp += exp; tInc += inc;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + d.reason + '</td><td>' + exp + '</td><td>' + inc + '</td><td class="' + (due>0?'pos':'neg') + '">' + due + '</td>' + (hasSource?'<td>'+(d.source||'-')+'</td>':'') + '<td class="noprint"><button class="btn-edit" onclick="startEdit(\'farm\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'' + subKey + '\',\'' + id + '\')">X</button></td></tr>';
     });
-    document.getElementById('f-exp').innerText = tExp; document.getElementById('f-inc').innerText = tInc; document.getElementById('f-due').innerText = tExp - tInc;
+    document.getElementById('f-exp').innerText = tExp;
+    document.getElementById('f-inc').innerText = tInc;
+    document.getElementById('f-due').innerText = tExp - tInc;
 }
+
 function addFarmItem() {
-    var p = { date: document.getElementById('f-date').value, reason: document.getElementById('f-reason').value, exp: document.getElementById('f-in-exp').value, inc: document.getElementById('f-in-inc').value, source: document.getElementById('f-in-source').value };
+    var reason = document.getElementById('f-reason').value.trim();
+    var exp = document.getElementById('f-in-exp').value;
+    var inc = document.getElementById('f-in-inc').value;
+    if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
+    var p = {
+        date: document.getElementById('f-date').value,
+        reason: reason || '-',
+        exp: exp,
+        inc: inc,
+        source: document.getElementById('f-in-source').value.trim()
+    };
     if (editState && editState.section === 'farm') db.ref('users/' + currentUser.uid + '/' + activeFarmSub + '/' + editState.id).update(p);
     else db.ref('users/' + currentUser.uid + '/' + activeFarmSub).push(p);
     cancelEdit();
 }
+
 function renderDim() {
     var list = document.getElementById('dim-list'); list.innerHTML = '';
     var tQty = 0, tAmt = 0, tFood = 0, data = dbCache.dim || {};
@@ -914,21 +1035,43 @@ function renderDim() {
         tQty += qty; tAmt += total; tFood += food;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason||'-') + '</td><td>' + food + '</td><td>' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
     });
-    document.getElementById('dim-qty-total').innerText = tQty; document.getElementById('dim-amt-total').innerText = tAmt; document.getElementById('dim-net-total').innerText = tAmt - tFood;
+    document.getElementById('dim-qty-total').innerText = tQty;
+    document.getElementById('dim-amt-total').innerText = tAmt;
+    document.getElementById('dim-net-total').innerText = tAmt - tFood;
 }
+
 function addDim() {
-    var p = { date: document.getElementById('dm-date').value, qty: document.getElementById('dm-qty').value, rate: document.getElementById('dm-rate').value, reason: document.getElementById('dm-reason').value, food: document.getElementById('dm-food').value };
+    var qty = document.getElementById('dm-qty').value;
+    var food = document.getElementById('dm-food').value;
+    if (!qty && !food) { alert("দয়া করে ডিমের পরিমাণ অথবা খাবার খরচ লিখুন!"); return; }
+    var p = {
+        date: document.getElementById('dm-date').value,
+        qty: qty,
+        rate: document.getElementById('dm-rate').value,
+        reason: document.getElementById('dm-reason').value.trim(),
+        food: food
+    };
     if (editState && editState.section === 'dim') db.ref('users/' + currentUser.uid + '/dim/' + editState.id).update(p);
     else db.ref('users/' + currentUser.uid + '/dim').push(p);
     cancelEdit();
 }
+
 function addRin() {
     var person = document.getElementById('person-select').value;
-    var p = { date: document.getElementById('rn-date').value, loan: document.getElementById('rn-loan').value, paid: document.getElementById('rn-paid').value, reason: document.getElementById('rn-reason').value };
+    var loan = document.getElementById('rn-loan').value;
+    var paid = document.getElementById('rn-paid').value;
+    if (!loan && !paid) { alert("দয়া করে ঋণ অথবা আদায়ের পরিমাণ লিখুন!"); return; }
+    var p = {
+        date: document.getElementById('rn-date').value,
+        loan: loan,
+        paid: paid,
+        reason: document.getElementById('rn-reason').value.trim()
+    };
     if (editState && editState.section === 'rin') db.ref('users/' + currentUser.uid + '/rin/' + person + '/' + editState.id).update(p);
     else db.ref('users/' + currentUser.uid + '/rin/' + person).push(p);
     cancelEdit();
 }
+
 function renderRin() {
     var person = document.getElementById('person-select').value;
     var list = document.getElementById('rin-list'); list.innerHTML = '';
@@ -938,8 +1081,11 @@ function renderRin() {
         tLoan += loan; tPaid += paid;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + loan + '</td><td>' + paid + '</td><td class="' + (due>0?'pos':'neg') + '">' + due + '</td><td>' + (d.reason||'-') + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'rin\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delRin(\'' + person + '\',\'' + id + '\')">X</button></td></tr>';
     });
-    document.getElementById('rin-loan').innerText = tLoan; document.getElementById('rin-paid').innerText = tPaid; document.getElementById('rin-due').innerText = tLoan - tPaid;
+    document.getElementById('rin-loan').innerText = tLoan;
+    document.getElementById('rin-paid').innerText = tPaid;
+    document.getElementById('rin-due').innerText = tLoan - tPaid;
 }
+
 function renderCustom(key) {
     var list = document.getElementById('c-list'); list.innerHTML = '';
     var tExp = 0, tInc = 0, data = dbCache[key] || {};
@@ -948,14 +1094,27 @@ function renderCustom(key) {
         tExp += exp; tInc += inc;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + d.reason + '</td><td>' + exp + '</td><td>' + inc + '</td><td class="' + (due>0?'pos':'neg') + '">' + due + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'custom\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'' + key + '\',\'' + id + '\')">X</button></td></tr>';
     });
-    document.getElementById('c-exp').innerText = tExp; document.getElementById('c-inc').innerText = tInc; document.getElementById('c-due').innerText = tExp - tInc;
+    document.getElementById('c-exp').innerText = tExp;
+    document.getElementById('c-inc').innerText = tInc;
+    document.getElementById('c-due').innerText = tExp - tInc;
 }
+
 function addCustomItem() {
-    var p = { date: document.getElementById('c-date').value, reason: document.getElementById('c-reason').value, exp: document.getElementById('c-in-exp').value, inc: document.getElementById('c-in-inc').value };
+    var reason = document.getElementById('c-reason').value.trim();
+    var exp = document.getElementById('c-in-exp').value;
+    var inc = document.getElementById('c-in-inc').value;
+    if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
+    var p = {
+        date: document.getElementById('c-date').value,
+        reason: reason || '-',
+        exp: exp,
+        inc: inc
+    };
     if (editState && editState.section === 'custom') db.ref('users/' + currentUser.uid + '/' + activeTab + '/' + editState.id).update(p);
     else db.ref('users/' + currentUser.uid + '/' + activeTab).push(p);
     cancelEdit();
 }
+
 function delItem(path, key) { if (confirm("মুছে ফেলতে চান?")) db.ref('users/' + currentUser.uid + '/' + path + '/' + key).remove(); }
 function delRin(person, key) { if (confirm("মুছে ফেলতে চান?")) db.ref('users/' + currentUser.uid + '/rin/' + person + '/' + key).remove(); }
 </script>
