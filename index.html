@@ -147,9 +147,13 @@
                 <button class="btn-sm noprint" onclick="renameMainTab('farm_group')">✎ শিরোনাম বদলান</button>
             </div>
             <div class="sub-tabs" id="farm-sub-bar"></div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <span id="farm-sub-title" style="font-weight:bold; color:#fff;"></span>
-                <button class="btn-sm noprint" onclick="renameSubTab()">✎ এই ভাগের নাম বদলান</button>
+                <div class="noprint" style="display:flex; gap:5px;">
+                    <button class="btn-sm" style="background:#0f9d58;" onclick="moveFarmSub(-1)">⬅️ সামনে</button>
+                    <button class="btn-sm" style="background:#1a73e8;" onclick="moveFarmSub(1)">➡️ পেছনে</button>
+                    <button class="btn-sm" onclick="renameSubTab()">✎ নাম বদলান</button>
+                </div>
             </div>
             <div id="farm-ledger-area">
                 <div class="summary-grid">
@@ -761,6 +765,20 @@ function openFarmSub(subKey, keepEdit) {
     document.getElementById('farm-sub-title').innerText = meta.farmSubs[subKey];
     if (subKey === 'dim') { document.getElementById('farm-ledger-area').style.display = 'none'; document.getElementById('farm-dim-area').style.display = 'block'; renderDim(); }
     else { document.getElementById('farm-dim-area').style.display = 'none'; document.getElementById('farm-ledger-area').style.display = 'block'; document.getElementById('f-in-source').style.display = subKey === 'khabar' ? 'block' : 'none'; renderFarmLedger(subKey); }
+}
+
+function moveFarmSub(dir) {
+    var keys = Object.keys(meta.farmSubs);
+    var idx = keys.indexOf(activeFarmSub);
+    var target = idx + dir;
+    if (idx < 0 || target < 0 || target >= keys.length) return;
+    var tmp = keys[idx];
+    keys[idx] = keys[target];
+    keys[target] = tmp;
+    var newSubs = {};
+    keys.forEach(function(k) { newSubs[k] = meta.farmSubs[k]; });
+    meta.farmSubs = newSubs;
+    db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
 }
 
 function syncPersonDropdown() {
