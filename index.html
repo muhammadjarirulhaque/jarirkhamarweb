@@ -203,7 +203,7 @@
 
             <div class="card" style="border-left: 4px solid #34d399;">
                 <div style="font-weight:bold; color:#34d399; font-size:13.5px; margin-bottom:8px;">📊 সর্বমোট সারসংক্ষেপ (সব সিজন মিলিয়ে):</div>
-                <div class="summary-grid" style="margin-bottom:0;">
+                <div class="summary-grid" style="margin-bottom:8px;">
                     <div class="summary-item"><span>মোট সিজন</span><strong id="all-sn-cnt">0 টি</strong></div>
                     <div class="summary-item"><span>মোট বীজ ডিম</span><strong id="all-sn-egg" style="color:#fbbf24;">0 টি</strong></div>
                     <div class="summary-item"><span>মোট ফোটার সংখ্যা</span><strong id="all-sn-hatch">0 টি</strong></div>
@@ -211,7 +211,11 @@
                     <div class="summary-item"><span>মোট বিক্রির সংখ্যা</span><strong id="all-sn-sold" style="color:#60a5fa;">0 টি</strong></div>
                     <div class="summary-item"><span>খাওয়া / হাদিয়া</span><strong id="all-sn-eat" style="color:#c084fc;">0 টি</strong></div>
                 </div>
-                <div style="background:#065f46; border:1px solid #10b981; padding:8px 12px; border-radius:8px; margin-top:8px; display:flex; justify-content:space-between; align-items:center;">
+                <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom:8px;">
+                    <div class="summary-item"><span>মোট বীজ ডিম বাবদ খরচ</span><strong id="all-sn-egg-cost" style="color:#f87171;">0 ৳</strong></div>
+                    <div class="summary-item"><span>মোট বাচ্চা ফোটার মূল্য</span><strong id="all-sn-chick-val" style="color:#34d399;">0 ৳</strong></div>
+                </div>
+                <div style="background:#065f46; border:1px solid #10b981; padding:8px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:13px; font-weight:bold; color:#ecfdf5;">🐓 খামারে বর্তমান জীবিত সংখ্যা:</span>
                     <strong id="all-sn-live" style="font-size:17px; color:#34d399;">0 টি</strong>
                 </div>
@@ -537,17 +541,21 @@ function openTab(key, keepEdit) {
 
 function getAllSeasonTotals() {
     var snKeys = Object.keys(meta.seasons || {});
-    var totEgg = 0, totHatch = 0, totDead = 0, totSold = 0, totEat = 0;
+    var totEgg = 0, totHatch = 0, totDead = 0, totSold = 0, totEat = 0, totEggCost = 0, totChickVal = 0;
     snKeys.forEach(function(sk) {
         var info = ((dbCache.seasons_data || {})[sk] || {}).info || {};
-        totEgg += Number(info.eggQty || 0);
-        totHatch += Number(info.chickQty || 0);
+        var eq = Number(info.eggQty || 0), er = Number(info.eggRate || 0);
+        var cq = Number(info.chickQty || 0), cr = Number(info.chickRate || 0);
+        totEgg += eq;
+        totHatch += cq;
+        totEggCost += (eq * er);
+        totChickVal += (cq * cr);
         totDead += Number(info.deadQty || 0);
         totSold += Number(info.soldQty || 0);
         totEat += Number(info.eatQty || 0);
     });
     var live = Math.max(0, totHatch - (totDead + totSold + totEat));
-    return { cnt: snKeys.length, egg: totEgg, hatch: totHatch, dead: totDead, sold: totSold, eat: totEat, live: live };
+    return { cnt: snKeys.length, egg: totEgg, hatch: totHatch, dead: totDead, sold: totSold, eat: totEat, live: live, eggCost: totEggCost, chickVal: totChickVal };
 }
 
 function renderDashboard() {
@@ -558,7 +566,7 @@ function renderDashboard() {
     box.innerHTML += '<div class="dash-card" onclick="openTab(\'farm_group\')"><h4>' + meta.mainTabs.farm_group.name + '</h4><p>খরচ: ' + fExp + ' ৳ | আয়: ' + fInc + ' ৳</p><p>ডিম: ' + dQty + ' টি (নীট: ' + dNet + ' ৳)</p></div>';
 
     var st = getAllSeasonTotals();
-    box.innerHTML += '<div class="dash-card" style="border-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + st.cnt + ' টি | ফোটা: ' + st.hatch + ' টি</p><p>বর্তমান জীবিত: <b style="color:#34d399;">' + st.live + ' টি</b></p></div>';
+    box.innerHTML += '<div class="dash-card" style="border-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + st.cnt + ' টি | জীবিত: <b style="color:#34d399;">' + st.live + ' টি</b></p><p>ডিম খরচ: <b style="color:#f87171;">' + st.eggCost + ' ৳</b> | বাচ্চার মূল্য: <b style="color:#34d399;">' + st.chickVal + ' ৳</b></p></div>';
 
     if (meta.lockedTabs && meta.lockedTabs.rin) {
         box.innerHTML += '<div class="dash-card" style="border-color:#7c3aed;" onclick="openTab(\'rin\')"><h4>🔒 ' + meta.mainTabs.rin.name + '</h4><p style="color:#a78bfa;">পাসওয়ার্ড দিয়ে সুরক্ষিত</p></div>';
@@ -660,6 +668,8 @@ function renderSeason() {
     document.getElementById('all-sn-dead').innerText = st.dead + " টি";
     document.getElementById('all-sn-sold').innerText = st.sold + " টি";
     document.getElementById('all-sn-eat').innerText = st.eat + " টি";
+    document.getElementById('all-sn-egg-cost').innerText = st.eggCost + " ৳";
+    document.getElementById('all-sn-chick-val').innerText = st.chickVal + " ৳";
     document.getElementById('all-sn-live').innerText = st.live + " টি";
 
     var tbl = document.getElementById('sn-summary-table');
