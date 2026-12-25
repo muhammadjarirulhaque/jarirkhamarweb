@@ -334,11 +334,7 @@
       🌿 আমার শখের খামার ম্যানেজমেন্ট | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">Muhammad Jarirul Haque</b>
     </div>
   </div>
-<script src="https://cloudflare.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-  <script>
+<script>
   var firebaseConfig = {
     apiKey: "AIzaSyD4imYXP0SLsNhkBkuKg1HeBAs1filj0bM",
     authDomain: ["amar-3a91b", "firebaseapp", "com"].join("."),
@@ -348,30 +344,37 @@
     messagingSenderId: "342347485020",
     appId: "1:342347485020:web:e55b5c3f9b82a5b3b9fb99"
   };
+
+  var auth, db;
+  var currentUser = null, activeTab = 'dashboard', activeFarmSub = 'khamar', editState = null, dbCache = {};
+  var unlockedTabs = {}, pendingTabKey = null;
+  var meta = {
+    mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🌾 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
+    farmSubs: { khamar: 'শখের খামার', khabar: 'খাবার খরচ ও ঔষধ', dim: 'ডিসেম্বরের ডিমের হিসাব' },
+    seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
+    farmSubOrder: ['khamar', 'khabar', 'dim'],
+    privatePin: '',
+    lockedTabs: {}
+  };
+
+  function fmtDate(d) {
+    if (!d || d.indexOf('-') === -1) return d || '-';
+    var p = d.split('-');
+    return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
+  }
+
+  function resetDates() {
+    var today = new Date().toISOString().split('T')[0];
+    ['f-date', 'dm-date', 'rn-date', 'c-date'].forEach(function(id) {
+      var el = document.getElementById(id); if (el) el.value = today;
+    });
+  }
+
+  function startMyApp() {
     firebase.initializeApp(firebaseConfig);
-    var auth = firebase.auth();
-    var db = firebase.database();
-    var currentUser = null, activeTab = 'dashboard', activeFarmSub = 'khamar', editState = null, dbCache = {};
-    var unlockedTabs = {}, pendingTabKey = null;
-    var meta = {
-      mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
-      farmSubs: { khamar: 'শখের খামার', khabar: 'খাবার খরচ ও ঔষধ', dim: 'ডিসেম্বরের ডিমের হিসাব' },
-      seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
-      farmSubOrder: ['khamar', 'khabar', 'dim'],
-      privatePin: '',
-      lockedTabs: {}
-    };
-    function fmtDate(d) {
-      if (!d || d.indexOf('-') === -1) return d || '-';
-      var p = d.split('-');
-      return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
-    }
-    function resetDates() {
-      var today = new Date().toISOString().split('T')[0];
-      ['f-date', 'dn-date', 'rn-date', 'c-date'].forEach(function(id) {
-        var el = document.getElementById(id); if (el) el.value = today;
-      });
-    }
+    auth = firebase.auth();
+    db = firebase.database();
+
     auth.onAuthStateChanged(function(user) {
       if (user) {
         currentUser = user;
@@ -385,6 +388,27 @@
         document.getElementById('app-screen').style.display = 'none';
       }
     });
+  }
+
+  (function() {
+    var urls = [
+      "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
+      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-app.js",
+      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-auth.js",
+      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-database.js"
+    ];
+    function loadNext(i) {
+      if (i >= urls.length) {
+        startMyApp();
+        return;
+      }
+      var s = document.createElement("script");
+      s.src = urls[i];
+      s.onload = function() { loadNext(i + 1); };
+      document.head.appendChild(s);
+    }
+    loadNext(0);
+  })();
     function loginUser() {
       var email = document.getElementById('email').value.trim(), pass = document.getElementById('password').value, errEl = document.getElementById('login-error');
       if (!email || !pass) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!"; return; }
