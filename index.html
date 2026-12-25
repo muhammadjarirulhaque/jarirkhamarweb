@@ -159,31 +159,32 @@
           </div>
         </div>
         <div id="farm-ledger-area">
-          <div class="summary-grid">
-            <div class="summary-item"><span>খরচ</span><strong id="f-exp">0</strong></div>
-            <div class="summary-item"><span>আয়</span><strong id="f-inc">0</strong></div>
-            <div class="summary-item"><span>বাকী</span><strong id="f-due">0</strong></div>
-          </div>
-          <div class="card noprint">
-            <input type="date" id="f-date">
-            <input type="text" id="f-reason" placeholder="বিবরণ">
-            <input type="number" id="f-in-exp" placeholder="খরচ">
-            <input type="number" id="f-in-inc" placeholder="আয়">
-            <input type="text" id="f-in-source" placeholder="উৎস" style="display:none;">
-            <button class="btn-add" id="f-save-btn" onclick="addFarmItem()">+ যোগ করুন</button>
-            <button class="btn-sm" id="f-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল</button>
-          </div>
-          <div class="table-responsive">
-            <table><thead><tr id="f-thead"></tr></thead><tbody id="f-list"></tbody></table>
-          </div>
-        </div>
-        <div id="farm-dim-area" style="display:none;">
-            <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
-    <div class="summary-item"><span>মোট ডিম</span><strong id="dim-qty-total">0</strong></div>
-    <div class="summary-item"><span>ডিমের আয় (+)</span><strong id="dim-amt-total" style="color:#4ade80;">0</strong></div>
-    <div class="summary-item"><span>খাবার খরচ (-)</span><strong id="dim-food-total" style="color:#f87171;">0</strong></div>
-    <div class="summary-item"><span>নিট লাভ / ঘাটতি</span><strong id="dim-net-total">0</strong></div>
-            </div>
+            <div class="summary-grid">
+    <div class="summary-item"><span>খরচ (-)</span><strong id="f-exp" style="color:#f87171;">0 ৳</strong></div>
+    <div class="summary-item"><span>আয় (+)</span><strong id="f-inc" style="color:#4ade80;">0 ৳</strong></div>
+    <div class="summary-item"><span id="f-due-lbl">লাভ / ঘাটতি</span><strong id="f-due">0 ৳</strong></div>
+  </div>
+</div>
+<div class="card noprint">
+  <input type="date" id="f-date">
+  <input type="text" id="f-reason" placeholder="বিবরণ">
+  <input type="number" id="f-in-exp" placeholder="খরচ">
+  <input type="number" id="f-in-inc" placeholder="আয়">
+  <input type="text" id="f-in-source" placeholder="উৎস" style="display:none;">
+  <button class="btn-add" id="f-save-btn" onclick="addFarmItem()">+ যোগ করুন</button>
+  <button class="btn-sm" id="f-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল</button>
+</div>
+<div class="table-responsive">
+  <table><thead><tr id="f-thead"></tr></thead><tbody id="f-list"></tbody></table>
+</div>
+</div>
+<div id="view-dim-area" style="display:none;">
+  <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="summary-item"><span>মোট ডিম</span><strong id="dim-qty-total">0 টি</strong></div>
+    <div class="summary-item"><span>ডিমের আয় (+)</span><strong id="dim-amt-total" style="color:#4ade80;">0 ৳</strong></div>
+    <div class="summary-item"><span>খাবার খরচ (-)</span><strong id="dim-food-total" style="color:#f87171;">0 ৳</strong></div>
+    <div class="summary-item"><span id="dim-net-lbl">লাভ / ঘাটতি</span><strong id="dim-net-total">0 ৳</strong></div>
+  </div>
           <div class="card noprint">
             <input type="date" id="dm-date">
             <input type="number" id="dm-qty" placeholder="ডিম (টি)">
@@ -918,42 +919,47 @@
         tExp += exp; tInc += inc;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + d.reason + '</td><td>' + exp + '</td><td>' + inc + '</td><td class="' + (due > 0 ? 'pos' : 'neg') + '">' + due + '</td>' + (hasSource ? '<td>' + (d.source || '-') + '</td>' : '') + '<td class="noprint"><button class="btn-edit" onclick="startEdit(\'farm\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'' + subKey + '\',\'' + id + '\')">X</button></td></tr>';
       });
-      document.getElementById('f-exp').innerText = tExp;
-      document.getElementById('f-inc').innerText = tInc;
-      document.getElementById('f-due').innerText = tExp - tInc;
-    }
-    function addFarmItem() {
-      var reason = document.getElementById('f-reason').value.trim();
-      var exp = document.getElementById('f-in-exp').value;
-      var inc = document.getElementById('f-in-inc').value;
-      if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
-      var p = {
-        date: document.getElementById('f-date').value,
-        reason: reason || '-',
-        exp: exp,
-        inc: inc,
-        source: document.getElementById('f-in-source').value.trim()
-      };
-      if (editState && editState.section === 'farm') db.ref('users/' + currentUser.uid + '/' + activeFarmSub + '/' + editState.id).update(p);
-      else db.ref('users/' + currentUser.uid + '/' + activeFarmSub).push(p);
-      cancelEdit();
-    }
-    function renderDim() {
-      var list = document.getElementById('dim-list'); list.innerHTML = '';
-      var tQty = 0, tAmt = 0, tFood = 0, data = dbCache.dim || {};
-      Object.keys(data).forEach(function(id) {
-        var d = data[id], qty = Number(d.qty || 0), rate = Number(d.rate || 0), food = Number(d.food || 0), total = qty * rate, net = total - food;
-        tQty += qty; tAmt += total; tFood += food;
-        list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason || '-') + '</td><td>' + food + '</td><td>' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
-      });
-        var net = tAmt - tFood;
+        var fNet = tInc - tExp;
+  document.getElementById('f-exp').innerText = '- ' + tExp + ' ৳';
+  document.getElementById('f-inc').innerText = '+ ' + tInc + ' ৳';
+  document.getElementById('f-due-lbl').innerText = fNet >= 0 ? 'নিট লাভ' : 'ঘাটতি';
+  var fDueEl = document.getElementById('f-due');
+  fDueEl.innerText = (fNet >= 0 ? '+ ' : '') + fNet + ' ৳';
+  fDueEl.style.color = fNet >= 0 ? '#4ade80' : '#f87171';
+}
+function addFarmItem() {
+  var reason = document.getElementById('f-reason').value.trim();
+  var exp = document.getElementById('f-in-exp').value;
+  var inc = document.getElementById('f-in-inc').value;
+  if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
+  var p = {
+    date: document.getElementById('f-date').value,
+    reason: reason || '-',
+    exp: exp,
+    inc: inc,
+    source: document.getElementById('f-in-source').value.trim()
+  };
+  if (editState && editState.section === 'farm') db.ref('users/' + currentUser.uid + '/' + activeFarmSub + '/' + editState.id).update(p);
+  else db.ref('users/' + currentUser.uid + '/' + activeFarmSub).push(p);
+  cancelEdit();
+}
+function renderDim() {
+  var list = document.getElementById('dim-list'); list.innerHTML = '';
+  var tQty = 0, tAmt = 0, tFood = 0, data = dbCache.dim || {};
+  Object.keys(data).forEach(function(id) {
+    var d = data[id], qty = Number(d.qty || 0), rate = Number(d.rate || 0), food = Number(d.food || 0), total = qty * rate, net = total - food;
+    tQty += qty; tAmt += total; tFood += food;
+    list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason || '-') + '</td><td>' + food + '</td><td>' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
+  });
+  var net = tAmt - tFood;
   document.getElementById('dim-qty-total').innerText = tQty + ' টি';
   document.getElementById('dim-amt-total').innerText = '+ ' + tAmt + ' ৳';
   document.getElementById('dim-food-total').innerText = '- ' + tFood + ' ৳';
+  document.getElementById('dim-net-lbl').innerText = net >= 0 ? 'নিট লাভ' : 'ঘাটতি';
   var netEl = document.getElementById('dim-net-total');
   netEl.innerText = (net >= 0 ? '+ ' : '') + net + ' ৳';
   netEl.style.color = net >= 0 ? '#4ade80' : '#f87171';
-    }
+}
     function addDim() {
       var qty = document.getElementById('dm-qty').value;
       var food = document.getElementById('dm-food').value;
