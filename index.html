@@ -441,36 +441,41 @@
         errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল পাঠানো যায়নি: " + e.message;
       });
     }
-    function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
-    function initApp() {
-      db.ref('users/' + currentUser.uid).on('value', function(snap) {
-        dbCache = snap.val() || {};
-        if (dbCache.app_meta_v2) {
-          meta = dbCache.app_meta_v2;
-          if (!meta.lockedTabs) meta.lockedTabs = {};
-          if (!meta.privatePin) meta.privatePin = '';
-          if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
-          if (!meta.farmSubOrder || meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
-          if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true };
-        }
-        <script src="https://cloudflare.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-          alert("✅ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔒 লক করুন' বাটন চাপলেই খাতটি লক হয়ে যাবে।");
-        } else if (p !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
-      } else {
-        var oldP = prompt("বর্তমান ব্যক্তিগত পাসওয়ার্ড দিন:");
-        if (oldP === meta.privatePin) {
-          var newP = prompt("নতুন ব্যক্তিগত পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):");
-          if (newP && newP.trim().length >= 4) {
-            meta.privatePin = newP.trim();
-            db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
-            alert("✅ ব্যক্তিগত পাসওয়ার্ড পরিবর্তিত হয়েছে!");
-          }
-        } else if (oldP !== null) { alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!"); }
+      function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
+  function initApp() {
+    db.ref('users/' + currentUser.uid).on('value', function(snap) {
+      dbCache = snap.val() || {};
+      if (dbCache.app_meta_v2) {
+        meta = dbCache.app_meta_v2;
+        if (!meta.lockedTabs) meta.lockedTabs = {};
+        if (!meta.privatePin) meta.privatePin = '';
+        if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
+        if (!meta.farmSubOrder || !meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
+        if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🌾 সিজন / ব্যাচ হিসাব', builtin: true };
       }
+      renderMainTabs();
+      renderAllViews();
+    });
+  }
+  function managePrivateLock() {
+    if (!meta.privatePin) {
+      var p = prompt("ব্যক্তিগত গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
+      if (!p || p.trim().length < 4) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); return; }
+      meta.privatePin = p.trim();
+      db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+      alert("✔ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔒 লক করুন' বাটন চাপলেই খাতটি লক হয়ে যাবে।");
+    } else {
+      var oldP = prompt("বর্তমান ব্যক্তিগত পাসওয়ার্ড দিন:");
+      if (oldP === meta.privatePin) {
+        var newP = prompt("নতুন ব্যক্তিগত পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):");
+        if (newP && newP.trim().length >= 4) {
+          meta.privatePin = newP.trim();
+          db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+          alert("✔ ব্যক্তিগত পাসওয়ার্ড পরিবর্তিত হয়েছে!");
+        } else if (newP !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
+      } else if (oldP !== null) { alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!"); }
     }
+  }
     function toggleTabLock(key) {
       if (key === 'farm_group' || key === 'season_group') return;
       if (!meta.privatePin) {
