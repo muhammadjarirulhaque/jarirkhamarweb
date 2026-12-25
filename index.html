@@ -434,15 +434,10 @@
           if (!meta.farmSubOrder || meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
           if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true };
         }
-        renderAllViews();
-      });
-    }
-    function managePrivateLock() {
-      if (!meta.privatePin) {
-        var p = prompt("আপনার ব্যক্তিগত হিসাবের জন্য নতুন গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
-        if (p && p.trim().length >= 4) {
-          meta.privatePin = p.trim();
-          db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+        <script src="https://cloudflare.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
           alert("✅ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔒 লক করুন' বাটন চাপলেই খাতটি লক হয়ে যাবে।");
         } else if (p !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
       } else {
