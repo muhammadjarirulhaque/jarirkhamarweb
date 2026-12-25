@@ -178,11 +178,12 @@
           </div>
         </div>
         <div id="farm-dim-area" style="display:none;">
-          <div class="summary-grid">
-            <div class="summary-item"><span>ডিম</span><strong id="dim-qty-total">0</strong></div>
-            <div class="summary-item"><span>টাকা</span><strong id="dim-amt-total">0</strong></div>
-            <div class="summary-item"><span>বাকী</span><strong id="dim-net-total">0</strong></div>
-          </div>
+            <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="summary-item"><span>মোট ডিম</span><strong id="dim-qty-total">0</strong></div>
+    <div class="summary-item"><span>ডিমের আয় (+)</span><strong id="dim-amt-total" style="color:#4ade80;">0</strong></div>
+    <div class="summary-item"><span>খাবার খরচ (-)</span><strong id="dim-food-total" style="color:#f87171;">0</strong></div>
+    <div class="summary-item"><span>নিট লাভ / ঘাটতি</span><strong id="dim-net-total">0</strong></div>
+            </div>
           <div class="card noprint">
             <input type="date" id="dm-date">
             <input type="number" id="dm-qty" placeholder="ডিম (টি)">
@@ -945,9 +946,13 @@
         tQty += qty; tAmt += total; tFood += food;
         list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason || '-') + '</td><td>' + food + '</td><td>' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
       });
-      document.getElementById('dim-qty-total').innerText = tQty;
-      document.getElementById('dim-amt-total').innerText = tAmt;
-      document.getElementById('dim-net-total').innerText = tAmt - tFood;
+        var net = tAmt - tFood;
+  document.getElementById('dim-qty-total').innerText = tQty + ' টি';
+  document.getElementById('dim-amt-total').innerText = '+ ' + tAmt + ' ৳';
+  document.getElementById('dim-food-total').innerText = '- ' + tFood + ' ৳';
+  var netEl = document.getElementById('dim-net-total');
+  netEl.innerText = (net >= 0 ? '+ ' : '') + net + ' ৳';
+  netEl.style.color = net >= 0 ? '#4ade80' : '#f87171';
     }
     function addDim() {
       var qty = document.getElementById('dm-qty').value;
