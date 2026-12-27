@@ -140,6 +140,7 @@
         <h2 style="margin:0;">আমার শখের খামার</h2>
         <small style="font-style:italic;">প্রকৃতির নির্মল ছোঁয়ায় গড়ে ওঠা স্বপ্নের ঠিকানা</small><br>
         <strong style="font-size:12px; display:inline-block; margin-top:3px;">স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক | মোবাইল: 01776755579</strong>
+        <div id="print-date-bar" style="font-size:12.5px; color:#047857; margin-top:5px; font-weight:bold;"></div>
       </div>
       <div id="view-dashboard">
         <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
@@ -363,6 +364,8 @@
             <button id="fc-btn-kg" class="fc-mode-btn active" onclick="fcSetMode('kg')">⚖️ কেজি দিয়ে হিসাব</button>
             <button id="fc-btn-budget" class="fc-mode-btn" onclick="fcSetMode('budget')">💰 টাকা (বাজেট) দিয়ে</button>
           </div>
+          <label style="font-size:12px; color:#94a3b8;">খাবার আনার তারিখ (অটোমেটিক আজকের তারিখ):</label>
+          <input type="date" id="fc-date" onchange="fcRender()" style="margin-bottom:8px;">
           <label style="font-size:12px; color:#94a3b8;">কোন পাখির খাবার তৈরি করবেন?</label>
           <select id="fc-cat-select" onchange="fcRender()"></select>
           <div id="fc-box-kg" style="margin-top:8px;">
@@ -425,7 +428,7 @@
 
     function resetDates() {
       var today = new Date().toISOString().split('T')[0];
-      ['f-date', 'dm-date', 'rn-date', 'c-date'].forEach(function(id) {
+      ['f-date', 'dm-date', 'rn-date', 'c-date', 'fc-date'].forEach(function(id) {
         var el = document.getElementById(id); if (el) el.value = today;
       });
     }
@@ -1116,6 +1119,8 @@
       return fcBn(Math.round(kg * 1000)) + " গ্রাম";
     }
     function fcInit() {
+      var dEl = document.getElementById('fc-date');
+      if (dEl && !dEl.value) dEl.value = new Date().toISOString().split('T')[0];
       db.ref('users/' + currentUser.uid + '/feed_recipes').once('value', function(snap) {
         if (snap.val()) fcData = snap.val();
         var sel = document.getElementById('fc-cat-select'), cur = sel.value;
@@ -1136,6 +1141,10 @@
     function fcRender() {
       var cat = document.getElementById('fc-cat-select').value;
       if (!cat || !fcData[cat]) return;
+      var rawDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
+      var fDate = fmtDate(rawDate);
+      document.getElementById('print-date-bar').innerText = '📅 তারিখ: ' + fcBn(fDate) + ' | 📦 ধরন: ' + cat;
+
       var items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
       var targetKg = 0;
       if (fcMode === 'kg') {
@@ -1150,7 +1159,7 @@
       items.forEach(function(item, idx) {
         var r = item.kg / baseKg, pct = (r * 100).toFixed(1).replace(/\.0$/, ''), w = targetKg * r, c = w * item.price;
         totCost += c;
-        tbody.innerHTML += '<tr><td><strong>' + item.name + '</strong><br><small style="color:#94a3b8;">(' + fcBn(pct) + '%)</small></td><td style="color:#34d399; font-weight:bold;">' + fcWeight(w) + '</td><td><input type="number" class="fc-price-in" value="' + item.price + '" oninput="fcUpdPrice(\'' + cat + '\',' + idx + ',this.value)"></td><td id="fc-c-' + idx + '" style="font-weight:bold;">' + fcBn(Math.round(c)) + ' ৳</td></tr>';
+        tbody.innerHTML += '<tr><td><strong>' + item.name + '</strong><br><small style="color:#94a3b8;">(' + fcBn(pct) + '%)</small></td><td style="color:#34d399; font-weight:bold;">' + fcWeight(w) + '</td><td><input type="number" class="fc-price-in" value="' + item.price + '" oninput="fcUpdPrice(\'' + cat + '\',' + idx + ',this.value)"><span class="print-head" style="border:none; margin:0; padding:0;">' + fcBn(item.price) + ' ৳</span></td><td id="fc-c-' + idx + '" style="font-weight:bold;">' + fcBn(Math.round(c)) + ' ৳</td></tr>';
       });
       fcLastKg = targetKg; fcLastCost = Math.round(totCost);
       document.getElementById('fc-res-kg').innerText = fcWeight(targetKg);
@@ -1186,16 +1195,17 @@
     }
     function fcSaveToExpense() {
       var cat = document.getElementById('fc-cat-select').value;
+      var selDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
       if (fcLastCost <= 0) { alert("খরচের পরিমাণ ০ টাকার বেশি হতে হবে!"); return; }
-      if (confirm(cat + ' (' + fcWeight(fcLastKg) + ') বাবদ ' + fcLastCost + ' টাকা খামারের খাবার খরচে যোগ করবেন?')) {
-        var today = new Date().toISOString().split('T')[0];
-        db.ref('users/' + currentUser.uid + '/khabar').push({ date: today, reason: cat + ' (' + fcWeight(fcLastKg) + ')', exp: fcLastCost, inc: 0, source: 'ফিড ক্যালকুলেটর' });
+      if (confirm(fmtDate(selDate) + ' তারিখে ' + cat + ' (' + fcWeight(fcLastKg) + ') বাবদ ' + fcLastCost + ' টাকা খামারের খাবার খরচে যোগ করবেন?')) {
+        db.ref('users/' + currentUser.uid + '/khabar').push({ date: selDate, reason: cat + ' (' + fcWeight(fcLastKg) + ')', exp: fcLastCost, inc: 0, source: 'ফিড ক্যালকুলেটর' });
         alert("✅ খামারের খাবার খরচের খাতায় সেভ হয়েছে!");
       }
     }
     function fcShareWA() {
       var cat = document.getElementById('fc-cat-select').value, items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
-      var txt = "🌿 *আমার শখের খামার*\n👤 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📦 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n----------------\n";
+      var rawDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
+      var txt = "🌿 *আমার শখের খামার*\n👤 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📅 তারিখ: *" + fcBn(fmtDate(rawDate)) + "*\n📦 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n----------------\n";
       items.forEach(function(i) { var w = fcLastKg * (i.kg / baseKg); txt += "▪️ " + i.name + ": *" + fcWeight(w) + "* (" + fcBn(Math.round(w * i.price)) + " ৳)\n"; });
       txt += "----------------\n💰 *মোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
       window.open("https://" + "wa.me/?text=" + encodeURIComponent(txt), "_blank");
