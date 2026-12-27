@@ -402,7 +402,7 @@
           <label style="font-size:12px; color:#94a3b8;">খাবার আনার তারিখ (অটোমেটিক আজকের তারিখ):</label>
           <input type="date" id="fc-date" onchange="fcRender()" style="margin-bottom:8px;">
           <label style="font-size:12px; color:#94a3b8;">কোন পাখির খাবার তৈরি করবেন? (উপর-নিচ বা নাম পরিবর্তন করুন)</label>
-          <select id="fc-cat-select" onchange="fcRender()"></select>
+          <select id="fc-cat-select" onchange="fcOnCatChange()"></select>
           <div class="person-tools" style="margin-top:6px; margin-bottom:8px;">
             <button class="btn-sm" style="background:#0f9d58;" onclick="fcMoveCat(-1)">▲ উপরে</button>
             <button class="btn-sm" style="background:#1a73e8;" onclick="fcMoveCat(1)">▼ নিচে</button>
@@ -411,11 +411,11 @@
           </div>
           <div id="fc-box-kg" style="margin-top:8px;">
             <label style="font-size:12px; color:#94a3b8;">মোট কত কেজি খাবার বানাবেন?</label>
-            <input type="number" id="fc-total-kg" value="5" min="0.1" step="0.1" oninput="fcRender()">
+            <input type="number" id="fc-total-kg" value="5" min="0.1" step="0.1" oninput="fcSaveInputAmt()">
           </div>
           <div id="fc-box-budget" style="display:none; margin-top:8px;">
             <label style="font-size:12px; color:#94a3b8;">আপনার হাতে মোট কত টাকা আছে?</label>
-            <input type="number" id="fc-total-budget" value="500" min="10" step="10" oninput="fcRender()">
+            <input type="number" id="fc-total-budget" value="500" min="10" step="10" oninput="fcSaveInputAmt()">
           </div>
         </div>
         <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
@@ -436,10 +436,10 @@
           </div>
         </div>
       </div>
-      <div class="print-foot">Software Design & Development by: <b>মুহাম্মদ জারিরুল হক (01776755579)</b></div>
+      <div class="print-foot">Software Design & Development by: <b>মুহাম্মাদ জারীরুল হক (01776755579)</b></div>
     </div>
     <div class="noprint" style="text-align:center; padding:14px 10px; margin-top:20px; font-size:12px; color:#94a3b8; border-top:1px solid #2e3440; background:#181b24;">
-      🌿 <b>আমার শখের খামার ম্যানেজমেন্ট</b> | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">মুহাম্মদ জারিরুল হক (01776755579)</b>
+      🌿 <b>আমার শখের খামার ম্যানেজমেন্ট</b> | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">মুহাম্মাদ জারীরুল হক (01776755579)</b>
     </div>
   </div>
   <script>
@@ -527,7 +527,7 @@
       });
     }
     function registerUser() {
-      var secret = prompt("নতুন অ্যাকাউন্ট খোলার জন্য অ্যাডমিন (মুহাম্মদ জারিরুল হক) প্রদত্ত গোপন কোডটি দিন:");
+      var secret = prompt("নতুন অ্যাকাউন্ট খোলার জন্য অ্যাডমিন (মুহাম্মাদ জারীরুল হক) প্রদত্ত গোপন কোডটি দিন:");
       if (secret !== "JARIR2026") {
         alert("দুঃখিত! সঠিক গোপন কোড ছাড়া নতুন অ্যাকাউন্ট খোলা যাবে না। কোডের জন্য যোগাযোগ করুন: 01776755579");
         return;
@@ -1180,7 +1180,7 @@
         { name: "সরিষা ও মিহি গম", kg: 1, price: 60 }
       ]
     };
-    var fcData = fcDefaultData, fcOrder = [], fcMode = 'kg', fcLastKg = 0, fcLastCost = 0;
+    var fcData = fcDefaultData, fcOrder = [], fcCatAmounts = {}, fcMode = 'kg', fcLastKg = 0, fcLastCost = 0;
     function fcBn(n) { return n.toString().replace(/\d/g, function(x) { return ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][x]; }); }
     function fcWeight(kg) {
       if (kg >= 1) {
@@ -1195,6 +1195,9 @@
       if (del && !del.value) del.value = new Date().toISOString().split('T')[0];
       db.ref('users/' + currentUser.uid + '/feed_guide_html').once('value', function(gSnap) {
         document.getElementById('fc-guide-content').innerHTML = gSnap.val() || fcDefaultGuideHTML;
+      });
+      db.ref('users/' + currentUser.uid + '/feed_amounts').once('value', function(aSnap) {
+        fcCatAmounts = aSnap.val() || {};
       });
       db.ref('users/' + currentUser.uid + '/feed_recipes').once('value', function(snap) {
         if (snap.val()) {
@@ -1211,13 +1214,14 @@
           var sel = document.getElementById('fc-cat-select'), cur = selectCat || sel.value;
           sel.innerHTML = fcOrder.map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
           if (cur && fcData[cur]) sel.value = cur;
-          fcRender();
+          fcOnCatChange();
         });
       });
     }
     function fcSaveCloud() {
       db.ref('users/' + currentUser.uid + '/feed_recipes').set(fcData);
       if (fcOrder.length) db.ref('users/' + currentUser.uid + '/feed_order').set(fcOrder);
+      db.ref('users/' + currentUser.uid + '/feed_amounts').set(fcCatAmounts);
     }
     function fcSetMode(m) {
       fcMode = m;
@@ -1225,6 +1229,24 @@
       document.getElementById('fc-btn-budget').classList.toggle('active', m === 'budget');
       document.getElementById('fc-box-kg').style.display = m === 'kg' ? 'block' : 'none';
       document.getElementById('fc-box-budget').style.display = m === 'budget' ? 'block' : 'none';
+      fcRender();
+    }
+    function fcOnCatChange() {
+      var cat = document.getElementById('fc-cat-select').value;
+      if (!cat) return;
+      var saved = fcCatAmounts[cat] || {};
+      document.getElementById('fc-total-kg').value = saved.kg !== undefined ? saved.kg : 5;
+      document.getElementById('fc-total-budget').value = saved.budget !== undefined ? saved.budget : 500;
+      fcRender();
+    }
+    function fcSaveInputAmt() {
+      var cat = document.getElementById('fc-cat-select').value;
+      if (cat) {
+        if (!fcCatAmounts[cat]) fcCatAmounts[cat] = {};
+        fcCatAmounts[cat].kg = document.getElementById('fc-total-kg').value;
+        fcCatAmounts[cat].budget = document.getElementById('fc-total-budget').value;
+        db.ref('users/' + currentUser.uid + '/feed_amounts/' + cat).set(fcCatAmounts[cat]);
+      }
       fcRender();
     }
     function fcRender() {
@@ -1278,6 +1300,10 @@
         var trimmed = newCat.trim();
         fcData[trimmed] = fcData[oldCat];
         delete fcData[oldCat];
+        if (fcCatAmounts[oldCat]) {
+          fcCatAmounts[trimmed] = fcCatAmounts[oldCat];
+          delete fcCatAmounts[oldCat];
+        }
         var idx = fcOrder.indexOf(oldCat);
         if (idx !== -1) fcOrder[idx] = trimmed;
         fcSaveCloud();
@@ -1342,6 +1368,7 @@
       if (Object.keys(fcData).length <= 1) { alert("কমপক্ষে একটি তালিকা থাকতে হবে!"); return; }
       if (confirm("'" + cat + "' তালিকাটি মুছে ফেলবেন?")) {
         delete fcData[cat];
+        delete fcCatAmounts[cat];
         fcOrder = fcOrder.filter(function(k) { return k !== cat; });
         fcSaveCloud(); fcInit();
       }
@@ -1358,7 +1385,7 @@
     function fcShareWA() {
       var cat = document.getElementById('fc-cat-select').value, items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
       var rawDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
-      var txt = "🌿 *আমার শখের খামার*\n📞 স্বত্বাধিকারী: মুহাম্মদ জারিরুল হক (01776755579)\n📅 তারিখ: *" + fcBn(fmtDate(rawDate)) + "*\n🌾 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n\n";
+      var txt = "🌿 *আমার শখের খামার*\n📞 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📅 তারিখ: *" + fcBn(fmtDate(rawDate)) + "*\n🌾 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n\n";
       items.forEach(function(i) { var w = fcLastKg * (i.kg / baseKg); txt += "• " + i.name + ": *" + fcWeight(w) + "* (" + fcBn(Math.round(w * i.price)) + " ৳)\n"; });
       txt += "\n💰 *সর্বমোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
       window.open("https://" + ["wa", "me"].join(".") + "/?text=" + encodeURIComponent(txt), "_blank");
