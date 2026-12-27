@@ -513,25 +513,50 @@
         var el = document.getElementById(id); if (el) el.value = today;
       });
     }
+    function openOfflineFallback() {
+      var cachedUid = localStorage.getItem('khamar_last_uid');
+      var cachedData = localStorage.getItem('khamar_offline_db');
+      if (cachedUid && cachedData) {
+        currentUser = { uid: cachedUid };
+        try {
+          dbCache = JSON.parse(cachedData);
+          if (dbCache.app_meta_v2) meta = dbCache.app_meta_v2;
+        } catch (e) {}
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-screen').style.display = 'block';
+        resetDates();
+        renderMainTabs();
+        renderAllViews();
+      }
+    }
     function startMyApp() {
+      if (typeof firebase === 'undefined') {
+        openOfflineFallback();
+        return;
+      }
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth();
       db = firebase.database();
       auth.onAuthStateChanged(function(user) {
         if (user) {
           currentUser = user;
+          localStorage.setItem('khamar_last_uid', user.uid);
           document.getElementById('login-screen').style.display = 'none';
           document.getElementById('app-screen').style.display = 'block';
           resetDates();
           initApp();
         } else {
           currentUser = null; unlockedTabs = {};
+          localStorage.removeItem('khamar_last_uid');
           document.getElementById('login-screen').style.display = 'flex';
           document.getElementById('app-screen').style.display = 'none';
         }
       });
     }
     (function() {
+      if (!navigator.onLine) {
+        openOfflineFallback();
+      }
       var urls = [
         "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
         "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-app.js",
@@ -546,6 +571,7 @@
         var s = document.createElement("script");
         s.src = urls[i];
         s.onload = function() { loadNext(i + 1); };
+        s.onerror = function() { openOfflineFallback(); };
         document.head.appendChild(s);
       }
       loadNext(0);
@@ -587,10 +613,11 @@
         errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল পাঠানো যায়নি: " + e.message;
       });
     }
-    function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
+    function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; localStorage.removeItem('khamar_last_uid'); auth.signOut(); } }
     function initApp() {
       db.ref('users/' + currentUser.uid).on('value', function(snap) {
         dbCache = snap.val() || {};
+        try { localStorage.setItem('khamar_offline_db', JSON.stringify(dbCache)); } catch (e) {}
         if (dbCache.app_meta_v2) {
           meta = dbCache.app_meta_v2;
           if (!meta.lockedTabs) meta.lockedTabs = {};
@@ -866,7 +893,7 @@
       var area = document.getElementById('printable-area');
       area.classList.add('pdf-clean-mode');
       var opt = {
-        margin:,
+        margin: 5,
         filename: 'Amar_Shokher_Khamar.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 820 },
@@ -1226,31 +1253,24 @@
     function fcInit(selectCat) {
       var del = document.getElementById('fc-date');
       if (del && !del.value) del.value = new Date().toISOString().split('T')[0];
-      db.ref('users/' + currentUser.uid + '/feed_guide_html').once('value', function(gSnap) {
-        document.getElementById('fc-guide-content').innerHTML = gSnap.val() || fcDefaultGuideHTML;
-      });
-      db.ref('users/' + currentUser.uid + '/feed_amounts').once('value', function(aSnap) {
-        fcCatAmounts = aSnap.val() || {};
-      });
-      db.ref('users/' + currentUser.uid + '/feed_recipes').once('value', function(snap) {
-        if (snap.val()) {
-          fcData = snap.val();
-        } else {
-          fcData = fcDefaultData;
-          fcSaveCloud();
-        }
-        db.ref('users/' + currentUser.uid + '/feed_order').once('value', function(oSnap) {
-          var savedOrder = oSnap.val() || [];
-          var allKeys = Object.keys(fcData);
-          fcOrder = savedOrder.filter(function(k) { return allKeys.indexOf(k) !== -1; });
-          allKeys.forEach(function(k) { if (fcOrder.indexOf(k) === -1) fcOrder.push(k); });
-          var sel = document.getElementById('fc-cat-select'), cur = selectCat || sel.value;
-          sel.innerHTML = fcOrder.map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
-          if (cur && fcData[cur]) sel.value = cur;
-          fcBuildAllInputs();
-          fcOnCatChange();
-        });
-      });
+      if (dbCache.feed_guide_html) document.getElementById('fc-guide-content').innerHTML = dbCache.feed_guide_html;
+      else document.getElementById('fc-guide-content').innerHTML = fcDefaultGuideHTML;
+      if (dbCache.feed_amounts) fcCatAmounts = dbCache.feed_amounts;
+      if (dbCache.feed_recipes) {
+        fcData = dbCache.feed_recipes;
+      } else {
+        fcData = fcDefaultData;
+        if (navigator.onLine) fcSaveCloud();
+      }
+      var savedOrder = dbCache.feed_order || [];
+      var allKeys = Object.keys(fcData);
+      fcOrder = savedOrder.filter(function(k) { return allKeys.indexOf(k) !== -1; });
+      allKeys.forEach(function(k) { if (fcOrder.indexOf(k) === -1) fcOrder.push(k); });
+      var sel = document.getElementById('fc-cat-select'), cur = selectCat || sel.value;
+      sel.innerHTML = fcOrder.map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
+      if (cur && fcData[cur]) sel.value = cur;
+      fcBuildAllInputs();
+      fcOnCatChange();
     }
     function fcBuildAllInputs() {
       var box = document.getElementById('fc-all-inputs');
@@ -1266,13 +1286,21 @@
     function fcUpdateAllCatKg(cat, val) {
       if (!fcCatAmounts[cat]) fcCatAmounts[cat] = {};
       fcCatAmounts[cat].kg = val;
-      db.ref('users/' + currentUser.uid + '/feed_amounts/' + cat).set(fcCatAmounts[cat]);
+      dbCache.feed_amounts = fcCatAmounts;
+      try { localStorage.setItem('khamar_offline_db', JSON.stringify(dbCache)); } catch (e) {}
+      if (db && navigator.onLine) db.ref('users/' + currentUser.uid + '/feed_amounts/' + cat).set(fcCatAmounts[cat]);
       fcRender();
     }
     function fcSaveCloud() {
-      db.ref('users/' + currentUser.uid + '/feed_recipes').set(fcData);
-      if (fcOrder.length) db.ref('users/' + currentUser.uid + '/feed_order').set(fcOrder);
-      db.ref('users/' + currentUser.uid + '/feed_amounts').set(fcCatAmounts);
+      dbCache.feed_recipes = fcData;
+      dbCache.feed_order = fcOrder;
+      dbCache.feed_amounts = fcCatAmounts;
+      try { localStorage.setItem('khamar_offline_db', JSON.stringify(dbCache)); } catch (e) {}
+      if (db && navigator.onLine) {
+        db.ref('users/' + currentUser.uid + '/feed_recipes').set(fcData);
+        if (fcOrder.length) db.ref('users/' + currentUser.uid + '/feed_order').set(fcOrder);
+        db.ref('users/' + currentUser.uid + '/feed_amounts').set(fcCatAmounts);
+      }
     }
     function fcSetMode(m) {
       fcMode = m;
@@ -1300,7 +1328,9 @@
         if (!fcCatAmounts[cat]) fcCatAmounts[cat] = {};
         fcCatAmounts[cat].kg = document.getElementById('fc-total-kg').value;
         fcCatAmounts[cat].budget = document.getElementById('fc-total-budget').value;
-        db.ref('users/' + currentUser.uid + '/feed_amounts/' + cat).set(fcCatAmounts[cat]);
+        dbCache.feed_amounts = fcCatAmounts;
+        try { localStorage.setItem('khamar_offline_db', JSON.stringify(dbCache)); } catch (e) {}
+        if (db && navigator.onLine) db.ref('users/' + currentUser.uid + '/feed_amounts/' + cat).set(fcCatAmounts[cat]);
         fcBuildAllInputs();
       }
       fcRender();
@@ -1394,7 +1424,10 @@
       g.style.display = g.style.display === 'none' ? 'block' : 'none';
     }
     function fcSaveGuide() {
-      db.ref('users/' + currentUser.uid + '/feed_guide_html').set(document.getElementById('fc-guide-content').innerHTML);
+      var html = document.getElementById('fc-guide-content').innerHTML;
+      dbCache.feed_guide_html = html;
+      try { localStorage.setItem('khamar_offline_db', JSON.stringify(dbCache)); } catch (e) {}
+      if (db && navigator.onLine) db.ref('users/' + currentUser.uid + '/feed_guide_html').set(html);
       alert("✅ খাদ্য তালিকা সেভ হয়েছে!");
     }
     function fcToggleManage() {
@@ -1453,6 +1486,7 @@
       var title = fcMode === 'all' ? 'সম্মিলিত পাখির খাবার' : document.getElementById('fc-cat-select').value;
       var selDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
       if (fcLastCost <= 0) { alert("খাবারের পরিমাণ ও বাজারদর বেশি হতে হবে!"); return; }
+      if (!db || !navigator.onLine) { alert("⚠️ খরচের খাতায় স্থায়ীভাবে সেভ করতে ইন্টারনেট সংযোগ চালু করুন!"); return; }
       if (confirm(fmtDate(selDate) + " তারিখে '" + title + "' (" + fcWeight(fcLastKg) + ") বাবদ " + fcLastCost + " টাকা খামারের খাবার খরচে যোগ করবেন?")) {
         db.ref('users/' + currentUser.uid + '/khabar').push({
           date: selDate,
@@ -1468,6 +1502,7 @@
       var title = fcMode === 'all' ? 'সম্মিলিত পাখির খাবার' : document.getElementById('fc-cat-select').value;
       var selDate = document.getElementById('fc-date').value || new Date().toISOString().split('T')[0];
       if (fcLastCost <= 0) { alert("খাবারের পরিমাণ ও বাজারদর বেশি হতে হবে!"); return; }
+      if (!db || !navigator.onLine) { alert("⚠️ ডিমের হিসাবের খরচে স্থায়ীভাবে সেভ করতে ইন্টারনেট সংযোগ চালু করুন!"); return; }
       if (confirm(fmtDate(selDate) + " তারিখে '" + title + "' (" + fcWeight(fcLastKg) + ") বাবদ " + fcLastCost + " টাকা ডিমের হিসাবের খাবার খরচে যোগ করবেন?")) {
         db.ref('users/' + currentUser.uid + '/dim').push({
           date: selDate,
@@ -1508,7 +1543,7 @@
       txt += "💰 *সর্বমোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
       window.open("https://" + ["wa", "me"].join(".") + "/?text=" + encodeURIComponent(txt), "_blank");
     }
-      if ('serviceWorker' in navigator) {
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
         navigator.serviceWorker.register('./sw.js').catch(function() {});
       });
