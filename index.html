@@ -1508,6 +1508,12 @@
       txt += "💰 *সর্বমোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
       window.open("https://" + ["wa", "me"].join(".") + "/?text=" + encodeURIComponent(txt), "_blank");
     }
+      if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
   </script>
 </body>
 </html>
+
