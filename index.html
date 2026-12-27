@@ -397,7 +397,7 @@
   </div>
   <script>
     var firebaseConfig = {
-            apiKey: "AIzaSyD4lmVXPQ5LhNKbuKg1HeBAs1f1lj0bM",
+      apiKey: "AIzaSyD4imYXP0SLsNhkBkuKg1HeBAs1filj0bM",
       authDomain: ["amar-3a91b", "firebaseapp", "com"].join("."),
       databaseURL: "https://" + ["amar-3a91b-default-rtdb", "firebaseio", "com"].join("."),
       projectId: "amar-3a91b",
@@ -867,7 +867,7 @@
       var tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
       db.ref('users/' + currentUser.uid + '/persons').set(list);
     }
-       function renamePerson() {
+    function renamePerson() {
       var oldName = document.getElementById('person-select').value;
       var newName = prompt("ব্যক্তির নতুন নাম লিখুন:", oldName);
       if (newName && newName.trim() && newName.trim() !== oldName) {
@@ -1193,7 +1193,7 @@
         alert("✅ খামারের খাবার খরচের খাতায় সেভ হয়েছে!");
       }
     }
-        function fcShareWA() {
+    function fcShareWA() {
       var cat = document.getElementById('fc-cat-select').value, items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
       var txt = "🌿 *আমার শখের খামার*\n👤 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📦 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n----------------\n";
       items.forEach(function(i) { var w = fcLastKg * (i.kg / baseKg); txt += "▪️ " + i.name + ": *" + fcWeight(w) + "* (" + fcBn(Math.round(w * i.price)) + " ৳)\n"; });
@@ -1203,4 +1203,3 @@
   </script>
 </body>
 </html>
-
