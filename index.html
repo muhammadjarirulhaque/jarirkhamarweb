@@ -74,30 +74,46 @@
     .guide-item p { margin: 2px 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
     .fc-cat-hdr td { background: #064e3b !important; color: #fbbf24 !important; font-weight: bold; font-size: 13.5px; }
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
+      @page { size: A4 portrait; margin: 6mm; }
       body { background: white !important; color: black !important; }
       .noprint, .tabs, header, .sub-tabs, .person-tools, button, input, select { display: none !important; }
       #app-screen { display: block !important; padding: 0 !important; }
       .container { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      .print-head, .print-foot { display: block !important; }
+      .print-head { display: block !important; padding-bottom: 4px !important; margin-bottom: 6px !important; }
+      .print-head h2 { font-size: 16px !important; }
+      .print-foot { display: block !important; margin-top: 6px !important; padding-top: 4px !important; font-size: 10px !important; }
       .print-val { display: inline !important; color: black !important; font-weight: bold; }
-      .card, .cat-header, .summary-item, .dash-card { background: white !important; color: black !important; border: 1px solid #ccc !important; box-shadow: none !important; }
-      th { background: #047857 !important; color: white !important; -webkit-print-color-adjust: exact; }
-      .fc-cat-hdr td { background: #d1fae5 !important; color: #065f46 !important; -webkit-print-color-adjust: exact; }
-      td, th { border: 1px solid #999 !important; color: black !important; }
+      .card, .cat-header, .summary-item, .dash-card { background: white !important; color: black !important; border: 1px solid #ccc !important; box-shadow: none !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
+      .summary-grid { gap: 5px !important; margin-bottom: 6px !important; }
+      .summary-item { padding: 4px !important; }
+      .summary-item strong { font-size: 13px !important; color: #047857 !important; }
+      .cat-header strong { font-size: 13.5px !important; color: #047857 !important; }
+      table { margin-top: 2px !important; font-size: 11px !important; }
+      th { background: #047857 !important; color: white !important; -webkit-print-color-adjust: exact; padding: 4px 5px !important; }
+      .fc-cat-hdr td { background: #d1fae5 !important; color: #065f46 !important; -webkit-print-color-adjust: exact; padding: 3px 5px !important; font-size: 11.5px !important; }
+      td { border: 1px solid #999 !important; color: black !important; padding: 2.5px 5px !important; line-height: 1.2 !important; }
+      td small { font-size: 9.5px !important; }
+      tr { page-break-inside: avoid; break-inside: avoid; }
       tr:nth-child(even) { background: #f0fdf4 !important; }
-      .summary-item strong, .cat-header strong { color: #047857 !important; }
     }
-    .pdf-clean-mode { background: white !important; color: black !important; padding: 15px !important; }
-    .pdf-clean-mode .print-head, .pdf-clean-mode .print-foot { display: block !important; color: black !important; }
+    .pdf-clean-mode { background: white !important; color: black !important; padding: 8px 12px !important; }
+    .pdf-clean-mode .print-head { display: block !important; color: black !important; padding-bottom: 4px !important; margin-bottom: 6px !important; }
+    .pdf-clean-mode .print-head h2 { font-size: 16px !important; }
+    .pdf-clean-mode .print-foot { display: block !important; color: black !important; margin-top: 6px !important; padding-top: 4px !important; font-size: 10px !important; }
     .pdf-clean-mode .print-val { display: inline !important; color: black !important; font-weight: bold; }
     .pdf-clean-mode .fc-price-in, .pdf-clean-mode .noprint { display: none !important; }
-    .pdf-clean-mode .card, .pdf-clean-mode .cat-header, .pdf-clean-mode .summary-item { background: white !important; color: black !important; border: 1px solid #ccc !important; }
-    .pdf-clean-mode th { background: #047857 !important; color: white !important; }
-    .pdf-clean-mode .fc-cat-hdr td { background: #d1fae5 !important; color: #065f46 !important; }
-    .pdf-clean-mode td, .pdf-clean-mode th { border: 1px solid #999 !important; color: black !important; }
+    .pdf-clean-mode .card, .pdf-clean-mode .cat-header, .pdf-clean-mode .summary-item { background: white !important; color: black !important; border: 1px solid #ccc !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
+    .pdf-clean-mode .summary-grid { gap: 5px !important; margin-bottom: 6px !important; }
+    .pdf-clean-mode .summary-item { padding: 4px !important; }
+    .pdf-clean-mode .summary-item strong { font-size: 13px !important; color: #047857 !important; }
+    .pdf-clean-mode .cat-header strong { font-size: 13.5px !important; color: #047857 !important; }
+    .pdf-clean-mode table { margin-top: 2px !important; font-size: 11px !important; }
+    .pdf-clean-mode th { background: #047857 !important; color: white !important; padding: 4px 5px !important; }
+    .pdf-clean-mode .fc-cat-hdr td { background: #d1fae5 !important; color: #065f46 !important; padding: 3px 5px !important; font-size: 11.5px !important; }
+    .pdf-clean-mode td { border: 1px solid #999 !important; color: black !important; padding: 2.5px 5px !important; line-height: 1.2 !important; }
+    .pdf-clean-mode td small { font-size: 9.5px !important; }
+    .pdf-clean-mode tr { page-break-inside: avoid; break-inside: avoid; }
     .pdf-clean-mode tr:nth-child(even) { background: #f0fdf4 !important; }
-    .pdf-clean-mode .summary-item strong, .pdf-clean-mode .cat-header strong { color: #047857 !important; }
   </style>
 </head>
 <body>
@@ -850,10 +866,12 @@
       var area = document.getElementById('printable-area');
       area.classList.add('pdf-clean-mode');
       var opt = {
-        margin: 8, filename: 'Amar_Shokher_Khamar.pdf',
+        margin:,
+        filename: 'Amar_Shokher_Khamar.pdf',
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 780 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 820 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
       };
       html2pdf().set(opt).from(area).outputPdf('blob').then(function(pdfBlob) {
         area.classList.remove('pdf-clean-mode');
