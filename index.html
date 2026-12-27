@@ -1193,13 +1193,14 @@
         alert("✅ খামারের খাবার খরচের খাতায় সেভ হয়েছে!");
       }
     }
-    function fcShareWA() {
+        function fcShareWA() {
       var cat = document.getElementById('fc-cat-select').value, items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
       var txt = "🌿 *আমার শখের খামার*\n👤 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📦 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n----------------\n";
       items.forEach(function(i) { var w = fcLastKg * (i.kg / baseKg); txt += "▪️ " + i.name + ": *" + fcWeight(w) + "* (" + fcBn(Math.round(w * i.price)) + " ৳)\n"; });
       txt += "----------------\n💰 *মোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
-      window.open("https://wa.me" + encodeURIComponent(txt), "_blank");
+      window.open("https://" + "wa.me/?text=" + encodeURIComponent(txt), "_blank");
     }
   </script>
 </body>
 </html>
+
