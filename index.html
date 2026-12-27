@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আমার শখের খামার | Muhammad Jarirul Haque</title>
+<title>আমার শখের খামার | মুহাম্মাদ জারীরুল হক</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -24,7 +24,7 @@
   .btn-add { background: #0f9d58; margin-bottom: 10px; }
   .btn-sm { width: auto; padding: 7px 11px; font-size: 12.5px; margin: 0; background: #2e3440; }
   .btn-lock { background: #7c3aed; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
-  .btn-pdf { background: #d946ef; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
+  .btn-pdf { background: #db4437; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
   .btn-prt { background: #0284c7; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
   #app-screen { display: none; padding-bottom: 40px; }
   header { background: linear-gradient(135deg, #1e222d 0%, #10242f 100%); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e3440; position: sticky; top: 0; z-index: 100; }
@@ -34,7 +34,7 @@
   .brand-text p { margin: 2px 0 0; font-size: 11.5px; color: #94a3b8; font-style: italic; }
   .logout-btn { background: #d93025; width: auto; padding: 7px 11px; margin: 0; font-size: 12px; }
   .tabs { display: flex; overflow-x: auto; background: #181b24; border-bottom: 1px solid #2e3440; }
-  .tab-btn { flex: 0 0 auto; padding: 12px 15px; background: none; border: none; color: #aaa; font-size: 13.5px; border-radius: 0; margin: 0; white-space: nowrap; }
+  .tab-btn { flex: 0 0 auto; padding: 12px 13px; background: none; border: none; color: #aaa; font-size: 13.5px; border-radius: 0; margin: 0; white-space: nowrap; }
   .tab-btn.active { color: #34d399; border-bottom: 3px solid #34d399; font-weight: bold; background: #1e222d; }
   .sub-tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; }
   .sub-btn { flex: 1; padding: 10px; background: #262b38; border: 1px solid #3a3f4b; color: #ccc; border-radius: 8px; font-size: 13px; margin: 0; white-space: nowrap; }
@@ -62,6 +62,12 @@
   .person-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .print-head { display: none; text-align: center; border-bottom: 2px solid #047857; padding-bottom: 8px; margin-bottom: 12px; }
   .print-foot { display: none; text-align: center; font-size: 11px; color: #64748b; margin-top: 20px; padding-top: 8px; border-top: 1px dashed #999; }
+  .fc-mode-box { display: flex; gap: 6px; background: #12151c; padding: 5px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #2e3440; }
+  .fc-mode-btn { flex: 1; padding: 8px; margin: 0; background: transparent; color: #aaa; font-size: 13px; border-radius: 6px; }
+  .fc-mode-btn.active { background: #10b981; color: #fff; }
+  .fc-price-in { width: 65px !important; padding: 5px !important; text-align: center; margin: 0 !important; font-size: 13px !important; }
+  .fc-ing-row { display: flex; gap: 5px; margin-bottom: 6px; }
+  .fc-ing-row input { margin: 0 !important; padding: 7px !important; font-size: 13px !important; }
   @media print {
     @page { size: A4 portrait; margin: 10mm; }
     body { background: white !important; color: black !important; }
@@ -94,7 +100,9 @@
       <p id="login-error" style="color: #ff6b6b; text-align: center; font-size: 13px; margin: 8px 0 0;"></p>
       <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #3a3f4b; text-align:center; font-size:11.5px; color:#94a3b8;">
         সফটওয়্যার ডিজাইন ও ডেভেলপমেন্ট:<br>
-        <b style="color:#fbbf24; font-size:12.5px;">Muhammad Jarirul Haque</b>
+        <strong style="color:#fbbf24; font-size:13px;">মুহাম্মাদ জারীরুল হক (Muhammad Jarirul Haque)</strong><br>
+        <a href="tel:01776755579" style="display:inline-block; margin-top:5px; color:#34d399; font-weight:bold; text-decoration:none;">📞 যোগাযোগ: 01776755579</a><br>
+        <small style="color:#888; font-size:10px;">© সর্বস্বত্ব সংরক্ষিত | অনুমোদিত ব্যবহারকারীদের জন্য</small>
       </div>
     </div>
   </div>
@@ -115,7 +123,7 @@
         <div class="brand-text">
           <h3>আমার শখের খামার</h3>
           <p>প্রকৃতির নির্মল ছোঁয়ায় গড়ে ওঠা স্বপ্নের ঠিকানা</p>
-          <span style="display:inline-block; margin-top:3px; font-size:11px; color:#fbbf24; font-weight:600;">স্বত্বাধিকারী: Muhammad Jarirul Haque</span>
+          <span style="display:inline-block; margin-top:3px; font-size:11px; color:#fbbf24; font-weight:600;">স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক | 📞 01776755579</span>
         </div>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:6px;">
@@ -131,7 +139,7 @@
         <div style="font-size:22px; margin-bottom:2px;">🌿</div>
         <h2 style="margin:0;">আমার শখের খামার</h2>
         <small style="font-style:italic;">প্রকৃতির নির্মল ছোঁয়ায় গড়ে ওঠা স্বপ্নের ঠিকানা</small><br>
-        <strong style="font-size:12px; display:inline-block; margin-top:3px;">স্বত্বাধিকারী: Muhammad Jarirul Haque</strong>
+        <strong style="font-size:12px; display:inline-block; margin-top:3px;">স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক | মোবাইল: 01776755579</strong>
       </div>
       <div id="view-dashboard">
         <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
@@ -206,14 +214,14 @@
           <div class="noprint" style="display:flex; gap:6px;">
             <button class="btn-sm" style="background:#0f9d58;" onclick="addSeason()">+ সিজন</button>
             <button class="btn-sm" onclick="renameSeason()">✎</button>
-            <button class="btn-danger" onclick="deleteSeason()">🗑</button>
+            <button class="btn-danger" onclick="deleteSeason()">🗑️</button>
           </div>
         </div>
         <div class="card" style="border-left: 4px solid #34d399;">
           <div class="summary-grid">
             <div class="summary-item"><span>সিজন</span><strong id="all-sn-cnt">0</strong></div>
-            <div class="summary-item"><span>বীজ ডিম</span><strong id="all-sn-egg">0</strong></div>
-            <div class="summary-item"><span>ফোটে</span><strong id="all-sn-hatch">0</strong></div>
+            <div class="summary-item"><span>মোট ডিম</span><strong id="all-sn-egg">0</strong></div>
+            <div class="summary-item"><span>ফুটেছে</span><strong id="all-sn-hatch">0</strong></div>
             <div class="summary-item"><span>মৃত্যু</span><strong id="all-sn-dead">0</strong></div>
             <div class="summary-item"><span>বিক্রি</span><strong id="all-sn-sold">0</strong></div>
             <div class="summary-item"><span>খাওয়া</span><strong id="all-sn-eat">0</strong></div>
@@ -248,13 +256,13 @@
           <div class="summary-grid" style="margin-top:10px;">
             <div class="summary-item"><span>ডিম খরচ</span><strong id="sn-egg-cost">0</strong></div>
             <div class="summary-item"><span>বাচ্চার মূল্য</span><strong id="sn-chick-val">0</strong></div>
-            <div class="summary-item"><span>বর্তমান</span><strong id="sn-cur-live">0</strong></div>
+            <div class="summary-item"><span>জীবিত</span><strong id="sn-cur-live">0</strong></div>
           </div>
           <button class="btn-add noprint" style="background:#d97706;" onclick="saveSeasonMeta()">💾 সেভ করুন</button>
         </div>
         <div class="table-responsive">
           <table>
-            <thead><tr><th>সিজন</th><th>ডিম</th><th>ফোটে</th><th>মৃত্যু</th><th>বিক্রি</th><th>খাওয়া</th><th>জীবিত</th><th>ডিম খরচ</th><th>বাচ্চার মূল্য</th></tr></thead>
+            <thead><tr><th>সিজন</th><th>ডিম</th><th>ফুটেছে</th><th>মৃত্যু</th><th>বিক্রি</th><th>খাওয়া</th><th>জীবিত</th><th>ডিম খরচ</th><th>বাচ্চার মূল্য</th></tr></thead>
             <tbody id="sn-summary-table"></tbody>
           </table>
         </div>
@@ -263,7 +271,7 @@
         <div class="cat-header">
           <strong id="rin-title" style="color:#34d399; font-size:16px;"></strong>
           <div class="noprint" style="display:flex; gap:6px;">
-            <button class="btn-lock" id="rin-lock-btn" onclick="toggleTabLock('rin')">🔒 লক</button>
+            <button class="btn-lock" id="rin-lock-btn" onclick="toggleTabLock('rin')">🔒 লক করুন</button>
             <button class="btn-sm" onclick="renameMainTab('rin')">✎</button>
           </div>
         </div>
@@ -273,10 +281,10 @@
             <button style="width:auto; margin:0; padding:0 14px;" onclick="addNewPerson()">+</button>
           </div>
           <div class="person-tools">
-            <button class="btn-sm" style="background:#0f9d58;" onclick="movePerson(-1)">⬆</button>
-            <button class="btn-sm" style="background:#1a73e8;" onclick="movePerson(1)">⬇</button>
+            <button class="btn-sm" style="background:#0f9d58;" onclick="movePerson(-1)">⬅</button>
+            <button class="btn-sm" style="background:#1a73e8;" onclick="movePerson(1)">➡</button>
             <button class="btn-sm" style="background:#f59e0b; color:#000;" onclick="renamePerson()">✎</button>
-            <button class="btn-danger" onclick="deletePerson()">🗑</button>
+            <button class="btn-danger" onclick="deletePerson()">🗑️</button>
           </div>
         </div>
         <div class="summary-grid">
@@ -303,9 +311,9 @@
         <div class="cat-header">
           <strong id="custom-title" style="color:#34d399; font-size:16px;"></strong>
           <div class="noprint" style="display:flex; gap:6px;">
-            <button class="btn-lock" id="custom-lock-btn" onclick="toggleTabLock(activeTab)">🔒 লক</button>
+            <button class="btn-lock" id="custom-lock-btn" onclick="toggleTabLock(activeTab)">🔒 লক করুন</button>
             <button class="btn-sm" onclick="renameMainTab(activeTab)">✎</button>
-            <button class="btn-danger" onclick="deleteCustomTab()">🗑</button>
+            <button class="btn-danger" onclick="deleteCustomTab()">🗑️</button>
           </div>
         </div>
         <div class="summary-grid">
@@ -328,87 +336,139 @@
           </table>
         </div>
       </div>
-      <div class="print-foot">Software Design & Development by: <b>Muhammad Jarirul Haque</b></div>
+      <div id="view-feedcalc" style="display:none;">
+        <div class="cat-header">
+          <strong style="color:#fbbf24; font-size:16px;">🌾 স্মার্ট ফিড ও রেশিও ক্যালকুলেটর</strong>
+          <button class="btn-sm noprint" style="background:#f59e0b; color:#000;" onclick="fcToggleManage()">⚙️ তালিকা যোগ/পরিবর্তন</button>
+        </div>
+        <div id="fc-manage-panel" class="card noprint" style="display:none; border-left: 4px solid #f59e0b;">
+          <h4 style="margin:0 0 8px 0; color:#fbbf24;">➕ নতুন খাবারের তালিকা তৈরি (ক্লাউড সেভ)</h4>
+          <input type="text" id="fc-new-cat" placeholder="ক্যাটাগরির নাম (যেমন: দেশি মুরগির বাচ্চা)">
+          <small style="color:#94a3b8; display:block; margin:6px 0;">উপাদান ও অনুপাতের কেজি লিখুন:</small>
+          <div id="fc-ing-container">
+            <div class="fc-ing-row">
+              <input type="text" placeholder="উপাদানের নাম" class="fc-in-name" style="flex:2;">
+              <input type="number" placeholder="কেজি" class="fc-in-kg" style="flex:1;" step="0.1">
+              <input type="number" placeholder="দর/কেজি" class="fc-in-price" style="flex:1;">
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <button class="btn-sm" style="background:#1a73e8;" onclick="fcAddRow()">+ আরও উপাদান</button>
+            <button class="btn-sm" style="background:#0f9d58;" onclick="fcSaveCat()">💾 সেভ করুন</button>
+            <button class="btn-sm btn-danger" onclick="fcDeleteCat()">🗑️ বর্তমান তালিকা মুছুন</button>
+          </div>
+        </div>
+        <div class="card noprint">
+          <div class="fc-mode-box">
+            <button id="fc-btn-kg" class="fc-mode-btn active" onclick="fcSetMode('kg')">⚖️ কেজি দিয়ে হিসাব</button>
+            <button id="fc-btn-budget" class="fc-mode-btn" onclick="fcSetMode('budget')">💰 টাকা (বাজেট) দিয়ে</button>
+          </div>
+          <label style="font-size:12px; color:#94a3b8;">কোন পাখির খাবার তৈরি করবেন?</label>
+          <select id="fc-cat-select" onchange="fcRender()"></select>
+          <div id="fc-box-kg" style="margin-top:8px;">
+            <label style="font-size:12px; color:#94a3b8;">মোট কত কেজি খাবার বানাবেন?</label>
+            <input type="number" id="fc-total-kg" value="5" min="0.1" step="0.1" oninput="fcRender()">
+          </div>
+          <div id="fc-box-budget" style="display:none; margin-top:8px;">
+            <label style="font-size:12px; color:#94a3b8;">আপনার হাতে মোট কত টাকা আছে?</label>
+            <input type="number" id="fc-total-budget" value="500" min="10" step="10" oninput="fcRender()">
+          </div>
+        </div>
+        <div class="summary-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="summary-item"><span>মোট খাবারের ওজন</span><strong id="fc-res-kg" style="color:#34d399;">০ কেজি</strong></div>
+          <div class="summary-item"><span>সর্বমোট খরচ</span><strong id="fc-res-cost" style="color:#fbbf24;">০ ৳</strong></div>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>উপাদান (%)</th><th>পরিমাণ</th><th>দর (৳)</th><th>মোট দাম</th></tr></thead>
+            <tbody id="fc-tbody"></tbody>
+          </table>
+        </div>
+        <div class="card noprint" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+          <button style="flex:1; background:#0f9d58; margin:0; font-size:13px;" onclick="fcSaveToExpense()">✅ খামারের খরচে সেভ করুন</button>
+          <button style="flex:1; background:#25D366; margin:0; font-size:13px;" onclick="fcShareWA()">💬 হোয়াটসঅ্যাপে পাঠান</button>
+        </div>
+      </div>
+      <div class="print-foot">Software Design & Development by: <b>মুহাম্মাদ জারীরুল হক (01776755579)</b></div>
     </div>
     <div class="noprint" style="text-align:center; padding:14px 10px; margin-top:20px; font-size:12px; color:#94a3b8; border-top:1px solid #2e3440; background:#181b24;">
-      🌿 আমার শখের খামার ম্যানেজমেন্ট | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">Muhammad Jarirul Haque</b>
+      🌿 আমার শখের খামার ম্যানেজমেন্ট | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">মুহাম্মাদ জারীরুল হক (01776755579)</b>
     </div>
   </div>
-<script>
-  var firebaseConfig = {
-    apiKey: "AIzaSyD4imYXP0SLsNhkBkuKg1HeBAs1filj0bM",
-    authDomain: ["amar-3a91b", "firebaseapp", "com"].join("."),
-    databaseURL: "https://" + ["amar-3a91b-default-rtdb", "firebaseio", "com"].join("."),
-    projectId: "amar-3a91b",
-    storageBucket: ["amar-3a91b", "firebasestorage", "app"].join("."),
-    messagingSenderId: "342347485020",
-    appId: "1:342347485020:web:e55b5c3f9b82a5b3b9fb99"
-  };
+  <script>
+    var firebaseConfig = {
+      apiKey: "AIzaSyD4ImVXPQ5LhNKbuKg1HeBAs1f1lj0bM",
+      authDomain: ["amar-3a91b", "firebaseapp", "com"].join("."),
+      databaseURL: "https://" + ["amar-3a91b-default-rtdb", "firebaseio", "com"].join("."),
+      projectId: "amar-3a91b",
+      storageBucket: ["amar-3a91b", "firebasestorage", "app"].join("."),
+      messagingSenderId: "342347485020",
+      appId: "1:342347485020:web:e55b5c3f9b82a5b3b9fb99"
+    };
+    var auth, db;
+    var currentUser = null, activeTab = 'dashboard', activeFarmSub = 'khamar', editState = null, dbCache = {};
+    var unlockedTabs = {}, pendingTabKey = null;
+    var meta = {
+      mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
+      farmSubs: { khamar: 'খামার খরচ', khabar: 'খাবার খরচ ও উৎস', dim: 'ডিমের হিসাব' },
+      seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
+      farmSubOrder: ['khamar', 'khabar', 'dim'],
+      privatePin: '',
+      lockedTabs: {}
+    };
 
-  var auth, db;
-  var currentUser = null, activeTab = 'dashboard', activeFarmSub = 'khamar', editState = null, dbCache = {};
-  var unlockedTabs = {}, pendingTabKey = null;
-  var meta = {
-    mainTabs: { farm_group: { name: 'খামারের আয়-ব্যয়', builtin: true }, season_group: { name: '🌾 সিজন / ব্যাচ হিসাব', builtin: true }, rin: { name: 'ঋণের হিসাব', builtin: true } },
-    farmSubs: { khamar: 'শখের খামার', khabar: 'খাবার খরচ ও ঔষধ', dim: 'ডিসেম্বরের ডিমের হিসাব' },
-    seasons: { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' },
-    farmSubOrder: ['khamar', 'khabar', 'dim'],
-    privatePin: '',
-    lockedTabs: {}
-  };
-
-  function fmtDate(d) {
-    if (!d || d.indexOf('-') === -1) return d || '-';
-    var p = d.split('-');
-    return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
-  }
-
-  function resetDates() {
-    var today = new Date().toISOString().split('T')[0];
-    ['f-date', 'dm-date', 'rn-date', 'c-date'].forEach(function(id) {
-      var el = document.getElementById(id); if (el) el.value = today;
-    });
-  }
-
-  function startMyApp() {
-    firebase.initializeApp(firebaseConfig);
-    auth = firebase.auth();
-    db = firebase.database();
-
-    auth.onAuthStateChanged(function(user) {
-      if (user) {
-        currentUser = user;
-        document.getElementById('login-screen').style.display = 'none';
-        document.getElementById('app-screen').style.display = 'block';
-        resetDates();
-        initApp();
-      } else {
-        currentUser = null; unlockedTabs = {};
-        document.getElementById('login-screen').style.display = 'flex';
-        document.getElementById('app-screen').style.display = 'none';
-      }
-    });
-  }
-
-  (function() {
-    var urls = [
-      "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
-      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-app.js",
-      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-auth.js",
-      "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-database.js"
-    ];
-    function loadNext(i) {
-      if (i >= urls.length) {
-        startMyApp();
-        return;
-      }
-      var s = document.createElement("script");
-      s.src = urls[i];
-      s.onload = function() { loadNext(i + 1); };
-      document.head.appendChild(s);
+    function fmtDate(d) {
+      if (!d || d.indexOf('-') === -1) return d || '-';
+      var p = d.split('-');
+      return p.length === 3 ? (p[2] + '-' + p[1] + '-' + p[0]) : d;
     }
-    loadNext(0);
-  })();
+
+    function resetDates() {
+      var today = new Date().toISOString().split('T')[0];
+      ['f-date', 'dm-date', 'rn-date', 'c-date'].forEach(function(id) {
+        var el = document.getElementById(id); if (el) el.value = today;
+      });
+    }
+
+    function startMyApp() {
+      firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.database();
+
+      auth.onAuthStateChanged(function(user) {
+        if (user) {
+          currentUser = user;
+          document.getElementById('login-screen').style.display = 'none';
+          document.getElementById('app-screen').style.display = 'block';
+          resetDates();
+          initApp();
+        } else {
+          currentUser = null; unlockedTabs = {};
+          document.getElementById('login-screen').style.display = 'flex';
+          document.getElementById('app-screen').style.display = 'none';
+        }
+      });
+    }
+
+    (function() {
+      var urls = [
+        "https://" + ["cdnjs", "cloudflare", "com"].join(".") + "/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js",
+        "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-app.js",
+        "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-auth.js",
+        "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/8.10.1/firebase-database.js"
+      ];
+      function loadNext(i) {
+        if (i >= urls.length) {
+          startMyApp();
+          return;
+        }
+        var s = document.createElement("script");
+        s.src = urls[i];
+        s.onload = function() { loadNext(i + 1); };
+        document.head.appendChild(s);
+      }
+      loadNext(0);
+    })();
     function loginUser() {
       var email = document.getElementById('email').value.trim(), pass = document.getElementById('password').value, errEl = document.getElementById('login-error');
       if (!email || !pass) { errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল এবং পাসওয়ার্ড দিন!"; return; }
@@ -425,6 +485,11 @@
       });
     }
     function registerUser() {
+      var secret = prompt("নতুন অ্যাকাউন্ট খোলার জন্য অ্যাডমিন (মুহাম্মাদ জারীরুল হক) প্রদত্ত গোপন কোডটি দিন:");
+      if (secret !== "JARIR2026") {
+        alert("দুঃখিত! সঠিক গোপন কোড ছাড়া নতুন অ্যাকাউন্ট খোলা যাবে না। কোডের জন্য যোগাযোগ করুন: 01776755579");
+        return;
+      }
       var email = document.getElementById('email').value.trim(), pass = document.getElementById('password').value, errEl = document.getElementById('login-error');
       if (!email || pass.length < 6) { errEl.style.color = "#ff6b6b"; errEl.innerText = "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!"; return; }
       errEl.style.color = "#34d399"; errEl.innerText = "নতুন অ্যাকাউন্ট তৈরি হচ্ছে...";
@@ -434,52 +499,52 @@
     }
     function resetUserPass() {
       var email = document.getElementById('email').value.trim(), errEl = document.getElementById('login-error');
-      if (!email) { errEl.style.color = "#ff6b6b"; errEl.innerText = "পাসওয়ার্ড রিসেট করতে ওপরে আপনার ইমেইল লিখুন!"; return; }
+      if (!email) { errEl.style.color = "#ff6b6b"; errEl.innerText = "পাসওয়ার্ড রিসেট করতে উপরে আপনার ইমেইল লিখুন!"; return; }
       auth.sendPasswordResetEmail(email).then(function() {
-        errEl.style.color = "#34d399"; errEl.innerText = "✅ আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!";
+        errEl.style.color = "#34d399"; errEl.innerText = "আপনার ইমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!";
       }).catch(function(e) {
         errEl.style.color = "#ff6b6b"; errEl.innerText = "ইমেইল পাঠানো যায়নি: " + e.message;
       });
     }
-      function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
-  function initApp() {
-    db.ref('users/' + currentUser.uid).on('value', function(snap) {
-      dbCache = snap.val() || {};
-      if (dbCache.app_meta_v2) {
-        meta = dbCache.app_meta_v2;
-        if (!meta.lockedTabs) meta.lockedTabs = {};
-        if (!meta.privatePin) meta.privatePin = '';
-        if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
-        if (!meta.farmSubOrder || !meta.farmSubOrder.length === 0) meta.farmSubOrder = Object.keys(meta.farmSubs);
-        if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🌾 সিজন / ব্যাচ হিসাব', builtin: true };
-      }
-      renderMainTabs();
-      renderAllViews();
-    });
-  }
-  function managePrivateLock() {
-    if (!meta.privatePin) {
-      var p = prompt("ব্যক্তিগত গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
-      if (!p || p.trim().length < 4) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); return; }
-      meta.privatePin = p.trim();
-      db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
-      alert("✔ ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে! এখন যেকোনো খাতের ভেতরে ঢুকে '🔒 লক করুন' বাটন চাপলেই খাতটি লক হয়ে যাবে।");
-    } else {
-      var oldP = prompt("বর্তমান ব্যক্তিগত পাসওয়ার্ড দিন:");
-      if (oldP === meta.privatePin) {
-        var newP = prompt("নতুন ব্যক্তিগত পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):");
-        if (newP && newP.trim().length >= 4) {
-          meta.privatePin = newP.trim();
-          db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
-          alert("✔ ব্যক্তিগত পাসওয়ার্ড পরিবর্তিত হয়েছে!");
-        } else if (newP !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
-      } else if (oldP !== null) { alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!"); }
+    function logoutUser() { if (confirm("লগআউট করতে চান?")) { unlockedTabs = {}; auth.signOut(); } }
+    function initApp() {
+      db.ref('users/' + currentUser.uid).on('value', function(snap) {
+        dbCache = snap.val() || {};
+        if (dbCache.app_meta_v2) {
+          meta = dbCache.app_meta_v2;
+          if (!meta.lockedTabs) meta.lockedTabs = {};
+          if (!meta.privatePin) meta.privatePin = '';
+          if (!meta.seasons) meta.seasons = { s1: 'প্রথম সিজন', s2: 'দ্বিতীয় সিজন' };
+          if (!meta.farmSubOrder || !meta.farmSubOrder.length) meta.farmSubOrder = Object.keys(meta.farmSubs);
+          if (!meta.mainTabs.season_group) meta.mainTabs.season_group = { name: '🐣 সিজন / ব্যাচ হিসাব', builtin: true };
+        }
+        renderMainTabs();
+        renderAllViews();
+      });
     }
-  }
+    function managePrivateLock() {
+      if (!meta.privatePin) {
+        var p = prompt("ব্যক্তিগত গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
+        if (!p || p.trim().length < 4) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); return; }
+        meta.privatePin = p.trim();
+        db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+        alert("ব্যক্তিগত পাসওয়ার্ড সেট হয়েছে। এখন যেকোনো খাতের ভেতরে ঢুকে 🔒 লক করুন বাটন চাপলেই খাতটি লক হয়ে যাবে!");
+      } else {
+        var oldP = prompt("বর্তমান ব্যক্তিগত পাসওয়ার্ড দিন:");
+        if (oldP === meta.privatePin) {
+          var newP = prompt("নতুন ব্যক্তিগত পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):");
+          if (newP && newP.trim().length >= 4) {
+            meta.privatePin = newP.trim();
+            db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
+            alert("ব্যক্তিগত পাসওয়ার্ড পরিবর্তিত হয়েছে!");
+          } else if (newP !== null) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); }
+        } else if (oldP !== null) { alert("❌ বর্তমান পাসওয়ার্ড ভুল হয়েছে!"); }
+      }
+    }
     function toggleTabLock(key) {
       if (key === 'farm_group' || key === 'season_group') return;
       if (!meta.privatePin) {
-        var p = prompt("এই খাতটি লক করার আগে আপনার গোপন পাসওয়ার্ড তৈরি করুন (কমপক্ষে ৪ অক্ষর):");
+        var p = prompt("এই খাতটি লক করার আগে আপনার গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
         if (!p || p.trim().length < 4) { alert("কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন!"); return; }
         meta.privatePin = p.trim();
       }
@@ -503,7 +568,7 @@
         document.getElementById('pin-modal').style.display = 'none';
         openTab(pendingTabKey);
       } else {
-        document.getElementById('pin-error').innerText = "❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।";
+        document.getElementById('pin-error').innerText = "❌ ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন";
       }
     }
     function closePinModal() { pendingTabKey = null; document.getElementById('pin-modal').style.display = 'none'; }
@@ -519,6 +584,7 @@
         var lockIcon = (meta.lockedTabs && meta.lockedTabs[k]) ? '🔒 ' : '';
         bar.innerHTML += '<button class="tab-btn ' + (activeTab === k ? 'active' : '') + '" onclick="openTab(\'' + k + '\')">' + lockIcon + meta.mainTabs[k].name + '</button>';
       });
+      bar.innerHTML += '<button class="tab-btn ' + (activeTab === 'feedcalc' ? 'active' : '') + '" onclick="openTab(\'feedcalc\')">🌾 ফিড ক্যালকুলেটর</button>';
     }
     function openTab(key, keepEdit) {
       if (meta.lockedTabs && meta.lockedTabs[key] && !unlockedTabs[key]) {
@@ -534,7 +600,7 @@
       if (!keepEdit) cancelEdit();
       activeTab = key;
       renderMainTabs();
-      ['view-dashboard', 'view-farm', 'view-season', 'view-rin', 'view-custom'].forEach(function(id) {
+      ['view-dashboard', 'view-farm', 'view-season', 'view-rin', 'view-custom', 'view-feedcalc'].forEach(function(id) {
         document.getElementById(id).style.display = 'none';
       });
       if (key === 'dashboard') { document.getElementById('view-dashboard').style.display = 'block'; renderDashboard(); }
@@ -550,6 +616,9 @@
         document.getElementById('rin-title').innerText = meta.mainTabs.rin.name;
         document.getElementById('rin-lock-btn').innerText = (meta.lockedTabs && meta.lockedTabs.rin) ? '🔓 লক খুলুন' : '🔒 লক করুন';
         syncPersonDropdown(); renderRin();
+      } else if (key === 'feedcalc') {
+        document.getElementById('view-feedcalc').style.display = 'block';
+        fcInit();
       } else {
         document.getElementById('view-custom').style.display = 'block';
         document.getElementById('custom-title').innerText = meta.mainTabs[key].name;
@@ -580,23 +649,21 @@
         Object.values(dbCache[k] || {}).forEach(function(d) { fExp += Number(d.exp || 0); fInc += Number(d.inc || 0); });
       });
       Object.values(dbCache.dim || {}).forEach(function(d) {
-        dQty += Number(d.qty || 0); dNet += (Number(d.qty || 0) * Number(d.rate || 0) - Number(d.food || 0));
+        dQty += Number(d.qty || 0); dNet += ((Number(d.qty || 0) * Number(d.rate || 0)) - Number(d.food || 0));
       });
       box.innerHTML += '<div class="dash-card" onclick="openTab(\'farm_group\')"><h4>' + meta.mainTabs.farm_group.name + '</h4><p>খরচ: ' + fExp + ' ৳ | আয়: ' + fInc + ' ৳</p><p>ডিম: ' + dQty + ' টি (নেট: ' + dNet + ' ৳)</p></div>';
-
+      box.innerHTML += '<div class="dash-card" style="border-left-color:#fbbf24;" onclick="openTab(\'feedcalc\')"><h4 style="color:#fbbf24;">🌾 ফিড ও রেশিও ক্যালকুলেটর</h4><p>মোরগ, কবুতর, কোয়েল ও বাচ্চার খাবার অনুপাত (%) এবং খরচ হিসাব</p></div>';
       var st = getAllSeasonTotals();
-      box.innerHTML += '<div class="dash-card" style="border-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + st.cnt + ' টি | জীবিত: <b style="color:#34d399;">' + st.live + ' টি</b></p><p>ডিম খরচ: <b style="color:#ff6b6b;">' + st.eggCost + ' ৳</b> | বাচ্চার মূল্য: <b style="color:#34d399;">' + st.chickVal + ' ৳</b></p></div>';
-
+      box.innerHTML += '<div class="dash-card" style="border-left-color:#f59e0b;" onclick="openTab(\'season_group\')"><h4>🐣 সিজন / ব্যাচ হিসাব</h4><p>মোট সিজন: ' + st.cnt + ' টি | জীবিত: <b style="color:#34d399;">' + st.live + ' টি</b></p><p>ডিম খরচ: <b style="color:#ff6b6b;">' + st.eggCost + ' ৳</b> | বাচ্চার মূল্য: <b style="color:#34d399;">' + st.chickVal + ' ৳</b></p></div>';
       if (meta.lockedTabs && meta.lockedTabs.rin) {
         box.innerHTML += '<div class="dash-card" style="border-color:#7c3aed;" onclick="openTab(\'rin\')"><h4>🔒 ' + meta.mainTabs.rin.name + '</h4><p style="color:#a78bfa;">পাসওয়ার্ড দিয়ে সুরক্ষিত</p></div>';
       } else {
         var rDue = 0;
         Object.values(dbCache.rin || {}).forEach(function(pObj) {
-          Object.values(pObj || {}).forEach(function(d) { rDue += Number(d.loan || 0) - Number(d.paid || 0); });
+          Object.values(pObj || {}).forEach(function(d) { rDue += (Number(d.loan || 0) - Number(d.paid || 0)); });
         });
-        box.innerHTML += '<div class="dash-card" onclick="openTab(\'rin\')"><h4>' + meta.mainTabs.rin.name + '</h4><p>অবশিষ্ট বাকী: <b>' + rDue + ' ৳</b></p></div>';
+        box.innerHTML += '<div class="dash-card" onclick="openTab(\'rin\')"><h4>' + meta.mainTabs.rin.name + '</h4><p>সর্বমোট বাকী: <b>' + rDue + ' ৳</b></p></div>';
       }
-
       Object.keys(meta.mainTabs).forEach(function(k) {
         if (!meta.mainTabs[k].builtin) {
           if (meta.lockedTabs && meta.lockedTabs[k]) {
@@ -637,7 +704,7 @@
       var id = document.getElementById('season-select').value;
       if (!id) return;
       if (Object.keys(meta.seasons).length <= 1) { alert("অন্তত একটি সিজন থাকতে হবে!"); return; }
-      if (confirm("আপনি কি '" + meta.seasons[id] + "'-এর সব হিসাব স্থায়ীভাবে মুছে ফেলতে চান?")) {
+      if (confirm('আপনি কি "' + meta.seasons[id] + '"-এর সব হিসাব স্থায়ীভাবে মুছে ফেলতে চান?')) {
         delete meta.seasons[id];
         db.ref('users/' + currentUser.uid + '/seasons_data/' + id).remove();
         db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
@@ -674,7 +741,7 @@
         eatQty: document.getElementById('sn-eat-qty').value
       };
       db.ref('users/' + currentUser.uid + '/seasons_data/' + id + '/info').set(info);
-      alert("✅ '" + meta.seasons[id] + "'-এর সব তথ্য ও দর সেভ হয়েছে!");
+      alert('"' + meta.seasons[id] + '"-এর সব তথ্য ও দর সেভ হয়েছে!');
     }
     function renderSeason() {
       var st = getAllSeasonTotals();
@@ -696,13 +763,12 @@
         var cq = Number(info.chickQty || 0), cr = Number(info.chickRate || 0);
         var dq = Number(info.deadQty || 0), sq = Number(info.soldQty || 0), eatq = Number(info.eatQty || 0);
         var lv = Math.max(0, cq - (dq + sq + eatq));
-        tbl.innerHTML += '<tr><td><b>' + meta.seasons[sk] + '</b></td><td>' + eq + '</td><td>' + cq + '</td><td class="pos">' + dq + '</td><td>' + sq + '</td><td>' + eatq + '</td><td class="neg">' + lv + '</td><td>' + (eq * er) + ' ৳</td><td>' + (cq * cr) + ' ৳</td></tr>';
+        tbl.innerHTML += '<tr><td><b>' + meta.seasons[sk] + '</b></td><td>' + eq + '</td><td>' + cq + '</td><td class="pos">' + dq + '</td><td>' + sq + '</td><td>' + eatq + '</td><td class="neg">' + lv + '</td><td>' + (eq * er) + '</td><td>' + (cq * cr) + '</td></tr>';
       });
 
       var id = document.getElementById('season-select').value;
       if (!id || !meta.seasons[id]) return;
       document.getElementById('sn-header-title').innerText = meta.seasons[id] + ' - ডিম ও বাচ্চার হিসাব';
-
       var sData = (dbCache.seasons_data || {})[id] || {};
       var info = sData.info || {};
       document.getElementById('sn-set-date').value = info.setDate || '';
@@ -730,7 +796,7 @@
       var opt = {
         margin: 8, filename: 'Amar_Shokher_Khamar.pdf',
         image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 760 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 780 },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
       html2pdf().set(opt).from(area).outputPdf('blob').then(function(pdfBlob) {
@@ -743,7 +809,7 @@
         } else {
           var url = URL.createObjectURL(pdfBlob);
           var a = document.createElement('a'); a.href = url; a.download = 'Amar_Shokher_Khamar.pdf'; a.click();
-          alert('✅ A4 সাইজের PDF ডাউনলোড হয়েছে!');
+          alert('✅ A4 সাইজের PDF ফাইল ডাউনলোড হয়েছে!');
         }
       });
     }
@@ -779,7 +845,7 @@
     }
     function syncPersonDropdown() {
       var sel = document.getElementById('person-select'), cur = sel.value;
-      var list = dbCache.persons || ['বড় ভাই', 'মুরব্বি', 'নিহান', 'শরীফ', 'রুকনু', 'মেজো খালা'];
+      var list = dbCache.persons || ['বড় ভাই', 'মুরব্বী', 'মিজান', 'শরিফ', 'জামাল', 'অন্যান্য খাতা'];
       sel.innerHTML = list.map(function(p) { return '<option value="' + p + '">' + p + '</option>'; }).join('');
       if (cur && list.indexOf(cur) !== -1) sel.value = cur;
     }
@@ -801,7 +867,7 @@
       var tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
       db.ref('users/' + currentUser.uid + '/persons').set(list);
     }
-    function renamePerson() {
+       function renamePerson() {
       var oldName = document.getElementById('person-select').value;
       var newName = prompt("ব্যক্তির নতুন নাম লিখুন:", oldName);
       if (newName && newName.trim() && newName.trim() !== oldName) {
@@ -814,7 +880,7 @@
     }
     function deletePerson() {
       var person = document.getElementById('person-select').value;
-      if (person && confirm("আপনি কি '" + person + "'-এর নাম এবং তার সব ঋণের হিসাব তালিকা থেকে মুছে ফেলতে চান?")) {
+      if (person && confirm('আপনি কি "' + person + '"-এর নাম এবং তার সব ঋণের হিসাব তালিকা থেকে মুছে ফেলতে চান?')) {
         var list = Array.from(document.getElementById('person-select').options).map(function(o) { return o.value; }).filter(function(p) { return p !== person; });
         db.ref('users/' + currentUser.uid + '/rin/' + person).remove();
         db.ref('users/' + currentUser.uid + '/persons').set(list);
@@ -827,7 +893,7 @@
         meta.mainTabs[id] = { name: name.trim(), builtin: false };
         if (confirm("আপনি কি এই খাতটি পাসওয়ার্ড দিয়ে লক রাখতে চান?")) {
           if (!meta.privatePin) {
-            var p = prompt("ব্যক্তিগত খাতের পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
+            var p = prompt("ব্যক্তিগত গোপন পাসওয়ার্ড সেট করুন (কমপক্ষে ৪ অক্ষর):");
             if (p && p.trim().length >= 4) meta.privatePin = p.trim();
           }
           if (meta.privatePin) { meta.lockedTabs[id] = true; unlockedTabs[id] = true; }
@@ -915,8 +981,8 @@
     function renderFarmLedger(subKey) {
       var hasSource = subKey === 'khabar';
       document.getElementById('f-thead').innerHTML = hasSource
-        ? '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th>উৎস</th><th class="noprint">অ্যাকশন</th></tr>'
-        : '<tr><th>তারিখ</th><th>বাবদ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th class="noprint">অ্যাকশন</th></tr>';
+        ? '<tr><th>তারিখ</th><th>বিবরণ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th>উৎস</th><th class="noprint">অ্যাকশন</th></tr>'
+        : '<tr><th>তারিখ</th><th>বিবরণ</th><th>খরচ</th><th>আয়</th><th>বাকী</th><th class="noprint">অ্যাকশন</th></tr>';
       var list = document.getElementById('f-list'); list.innerHTML = '';
       var tExp = 0, tInc = 0, data = dbCache[subKey] || {};
       Object.keys(data).forEach(function(id) {
@@ -936,7 +1002,7 @@
       var reason = document.getElementById('f-reason').value.trim();
       var exp = document.getElementById('f-in-exp').value;
       var inc = document.getElementById('f-in-inc').value;
-      if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
+      if (!reason && !exp && !inc) { alert("দয়া করে কারণ অথবা টাকার পরিমাণ লিখুন!"); return; }
       var p = {
         date: document.getElementById('f-date').value,
         reason: reason || '-',
@@ -954,7 +1020,7 @@
       Object.keys(data).forEach(function(id) {
         var d = data[id], qty = Number(d.qty || 0), rate = Number(d.rate || 0), food = Number(d.food || 0), total = qty * rate, net = total - food;
         tQty += qty; tAmt += total; tFood += food;
-        list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason || '-') + '</td><td>' + food + '</td><td>' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
+        list.innerHTML += '<tr><td>' + fmtDate(d.date) + '</td><td>' + qty + '</td><td>' + rate + '</td><td>' + total + '</td><td>' + (d.reason || '-') + '</td><td>' + food + '</td><td class="' + (net >= 0 ? 'neg' : 'pos') + '">' + net + '</td><td class="noprint"><button class="btn-edit" onclick="startEdit(\'dim\',\'' + id + '\')">✎</button><button class="btn-danger" onclick="delItem(\'dim\',\'' + id + '\')">X</button></td></tr>';
       });
       var net = tAmt - tFood;
       document.getElementById('dim-qty-total').innerText = tQty + ' টি';
@@ -1024,7 +1090,7 @@
       var reason = document.getElementById('c-reason').value.trim();
       var exp = document.getElementById('c-in-exp').value;
       var inc = document.getElementById('c-in-inc').value;
-      if (!reason && !exp && !inc) { alert("দয়া করে বাবদ অথবা টাকার পরিমাণ লিখুন!"); return; }
+      if (!reason && !exp && !inc) { alert("দয়া করে কারণ অথবা টাকার পরিমাণ লিখুন!"); return; }
       var p = { date: document.getElementById('c-date').value, reason: reason || '-', exp: exp, inc: inc };
       if (editState && editState.section === 'custom') db.ref('users/' + currentUser.uid + '/' + activeTab + '/' + editState.id).update(p);
       else db.ref('users/' + currentUser.uid + '/' + activeTab).push(p);
@@ -1032,6 +1098,108 @@
     }
     function delItem(path, key) { if (confirm("মুছে ফেলতে চান?")) db.ref('users/' + currentUser.uid + '/' + path + '/' + key).remove(); }
     function delRin(person, key) { if (confirm("মুছে ফেলতে চান?")) db.ref('users/' + currentUser.uid + '/rin/' + person + '/' + key).remove(); }
+    var fcDefaultData = {
+      "মোরগের মিক্স খাবার": [{ name: "লেয়ার লেয়ার-১", kg: 10, price: 60 }, { name: "গম", kg: 5, price: 45 }, { name: "ধান", kg: 5, price: 38 }, { name: "ভাঙ্গা ভুট্টা", kg: 5, price: 42 }],
+      "কবুতরের মিক্স খাবার": [{ name: "মিক্সার", kg: 2, price: 70 }, { name: "গম", kg: 2, price: 45 }, { name: "ধান", kg: 1, price: 38 }],
+      "বাজরিগারের মিক্স খাবার": [{ name: "মিক্সার", kg: 2, price: 80 }, { name: "ধান", kg: 1, price: 38 }],
+      "কোয়েলের খাবার": [{ name: "স্টার্টার ফিড", kg: 2, price: 65 }, { name: "ধান", kg: 1, price: 38 }, { name: "গম", kg: 1, price: 45 }]
+    };
+    var fcData = fcDefaultData, fcMode = 'kg', fcLastKg = 0, fcLastCost = 0;
+
+    function fcBn(n) { return n.toString().replace(/\d/g, function(x) { return ['০','১','২','৩','৪','৫','৬','৭','৮','৯'][x]; }); }
+    function fcWeight(kg) {
+      if (kg >= 1) {
+        var w = Math.floor(kg), g = Math.round((kg - w) * 1000);
+        if (g === 1000) { w++; g = 0; }
+        return g === 0 ? fcBn(w) + " কেজি" : fcBn(w) + " কেজি " + fcBn(g) + " গ্রাম";
+      }
+      return fcBn(Math.round(kg * 1000)) + " গ্রাম";
+    }
+    function fcInit() {
+      db.ref('users/' + currentUser.uid + '/feed_recipes').once('value', function(snap) {
+        if (snap.val()) fcData = snap.val();
+        var sel = document.getElementById('fc-cat-select'), cur = sel.value;
+        sel.innerHTML = Object.keys(fcData).map(function(k) { return '<option value="' + k + '">' + k + '</option>'; }).join('');
+        if (cur && fcData[cur]) sel.value = cur;
+        fcRender();
+      });
+    }
+    function fcSaveCloud() { db.ref('users/' + currentUser.uid + '/feed_recipes').set(fcData); }
+    function fcSetMode(m) {
+      fcMode = m;
+      document.getElementById('fc-btn-kg').classList.toggle('active', m === 'kg');
+      document.getElementById('fc-btn-budget').classList.toggle('active', m === 'budget');
+      document.getElementById('fc-box-kg').style.display = m === 'kg' ? 'block' : 'none';
+      document.getElementById('fc-box-budget').style.display = m === 'budget' ? 'block' : 'none';
+      fcRender();
+    }
+    function fcRender() {
+      var cat = document.getElementById('fc-cat-select').value;
+      if (!cat || !fcData[cat]) return;
+      var items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
+      var targetKg = 0;
+      if (fcMode === 'kg') {
+        targetKg = Number(document.getElementById('fc-total-kg').value) || 0;
+      } else {
+        var bdg = Number(document.getElementById('fc-total-budget').value) || 0, avg = 0;
+        items.forEach(function(i) { avg += (i.kg / baseKg) * i.price; });
+        targetKg = avg > 0 ? (bdg / avg) : 0;
+      }
+      var tbody = document.getElementById('fc-tbody'); tbody.innerHTML = '';
+      var totCost = 0;
+      items.forEach(function(item, idx) {
+        var r = item.kg / baseKg, pct = (r * 100).toFixed(1).replace(/\.0$/, ''), w = targetKg * r, c = w * item.price;
+        totCost += c;
+        tbody.innerHTML += '<tr><td><strong>' + item.name + '</strong><br><small style="color:#94a3b8;">(' + fcBn(pct) + '%)</small></td><td style="color:#34d399; font-weight:bold;">' + fcWeight(w) + '</td><td><input type="number" class="fc-price-in" value="' + item.price + '" oninput="fcUpdPrice(\'' + cat + '\',' + idx + ',this.value)"></td><td id="fc-c-' + idx + '" style="font-weight:bold;">' + fcBn(Math.round(c)) + ' ৳</td></tr>';
+      });
+      fcLastKg = targetKg; fcLastCost = Math.round(totCost);
+      document.getElementById('fc-res-kg').innerText = fcWeight(targetKg);
+      document.getElementById('fc-res-cost').innerText = fcBn(fcLastCost) + ' ৳';
+    }
+    function fcUpdPrice(cat, idx, val) {
+      fcData[cat][idx].price = Number(val) || 0;
+      fcSaveCloud(); fcRender();
+    }
+    function fcToggleManage() {
+      var p = document.getElementById('fc-manage-panel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    }
+    function fcAddRow() {
+      document.getElementById('fc-ing-container').innerHTML += '<div class="fc-ing-row"><input type="text" placeholder="উপাদানের নাম" class="fc-in-name" style="flex:2;"><input type="number" placeholder="কেজি" class="fc-in-kg" style="flex:1;" step="0.1"><input type="number" placeholder="দর/কেজি" class="fc-in-price" style="flex:1;"></div>';
+    }
+    function fcSaveCat() {
+      var name = document.getElementById('fc-new-cat').value.trim();
+      if (!name) { alert("ক্যাটাগরির নাম লিখুন!"); return; }
+      var ns = document.querySelectorAll('.fc-in-name'), ks = document.querySelectorAll('.fc-in-kg'), ps = document.querySelectorAll('.fc-in-price'), arr = [];
+      for (var i = 0; i < ns.length; i++) {
+        if (ns[i].value.trim() && Number(ks[i].value) > 0) arr.push({ name: ns[i].value.trim(), kg: Number(ks[i].value), price: Number(ps[i].value) || 0 });
+      }
+      if (!arr.length) { alert("সঠিক উপাদান ও কেজি দিন!"); return; }
+      fcData[name] = arr; fcSaveCloud(); fcInit();
+      document.getElementById('fc-new-cat').value = ''; fcToggleManage();
+      alert("✅ নতুন খাবারের তালিকা ক্লাউডে সেভ হয়েছে!");
+    }
+    function fcDeleteCat() {
+      var cat = document.getElementById('fc-cat-select').value;
+      if (Object.keys(fcData).length <= 1) { alert("কমপক্ষে একটি তালিকা রাখতে হবে!"); return; }
+      if (confirm('"' + cat + '" তালিকাটি মুছে ফেলবেন?')) { delete fcData[cat]; fcSaveCloud(); fcInit(); }
+    }
+    function fcSaveToExpense() {
+      var cat = document.getElementById('fc-cat-select').value;
+      if (fcLastCost <= 0) { alert("খরচের পরিমাণ ০ টাকার বেশি হতে হবে!"); return; }
+      if (confirm(cat + ' (' + fcWeight(fcLastKg) + ') বাবদ ' + fcLastCost + ' টাকা খামারের খাবার খরচে যোগ করবেন?')) {
+        var today = new Date().toISOString().split('T')[0];
+        db.ref('users/' + currentUser.uid + '/khabar').push({ date: today, reason: cat + ' (' + fcWeight(fcLastKg) + ')', exp: fcLastCost, inc: 0, source: 'ফিড ক্যালকুলেটর' });
+        alert("✅ খামারের খাবার খরচের খাতায় সেভ হয়েছে!");
+      }
+    }
+    function fcShareWA() {
+      var cat = document.getElementById('fc-cat-select').value, items = fcData[cat], baseKg = items.reduce(function(s, i) { return s + Number(i.kg); }, 0);
+      var txt = "🌿 *আমার শখের খামার*\n👤 স্বত্বাধিকারী: মুহাম্মাদ জারীরুল হক (01776755579)\n📦 ধরন: *" + cat + "*\n⚖️ মোট ওজন: *" + fcWeight(fcLastKg) + "*\n----------------\n";
+      items.forEach(function(i) { var w = fcLastKg * (i.kg / baseKg); txt += "▪️ " + i.name + ": *" + fcWeight(w) + "* (" + fcBn(Math.round(w * i.price)) + " ৳)\n"; });
+      txt += "----------------\n💰 *মোট খরচ: " + fcBn(fcLastCost) + " টাকা*";
+      window.open("https://wa.me" + encodeURIComponent(txt), "_blank");
+    }
   </script>
 </body>
 </html>
