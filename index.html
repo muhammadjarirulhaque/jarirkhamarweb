@@ -73,9 +73,11 @@
   .guide-item h4 { margin: 0 0 4px 0; font-size: 13.5px; color: #fbbf24; }
   .guide-item p { margin: 2px 0; font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
   .fc-cat-hdr td { background: #064e3b !important; color: #fbbf24 !important; font-weight: bold; font-size: 13.5px; }
-  .rin-dash-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-  .rin-dash-item { display: flex; justify-content: space-between; align-items: center; background: #262b38; padding: 11px 14px; border-radius: 8px; border-left: 3px solid #34d399; cursor: pointer; transition: 0.2s; }
-  .rin-dash-item:hover { background: #2e3440; }
+  .rin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  .rin-card { background: #1e222d; padding: 14px 12px; border-radius: 10px; border-left: 4px solid #34d399; cursor: pointer; transition: 0.2s; }
+  .rin-card:hover { background: #262b38; }
+  .rin-card h4 { margin: 0 0 6px 0; font-size: 15px; color: #fff; }
+  .rin-card p { margin: 0; font-size: 13px; font-weight: bold; }
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: white !important; color: black !important; }
@@ -86,7 +88,7 @@
     .print-head h2 { font-size: 16px !important; }
     .print-foot { display: block !important; margin-top: 6px !important; padding-top: 4px !important; font-size: 10px !important; }
     .print-val { display: inline !important; color: black !important; font-weight: bold; }
-    .card, .cat-header, .summary-item, .dash-card { background: white !important; color: black !important; border: 1px solid #ccc !important; box-shadow: none !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
+    .card, .cat-header, .summary-item, .dash-card, .rin-card { background: white !important; color: black !important; border: 1px solid #ccc !important; box-shadow: none !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
     .summary-grid { gap: 5px !important; margin-bottom: 6px !important; }
     .summary-item { padding: 4px !important; }
     .summary-item strong { font-size: 13px !important; color: #047857 !important; }
@@ -105,7 +107,7 @@
   .pdf-clean-mode .print-foot { display: block !important; color: black !important; margin-top: 6px !important; padding-top: 4px !important; font-size: 10px !important; }
   .pdf-clean-mode .print-val { display: inline !important; color: black !important; font-weight: bold; }
   .pdf-clean-mode .fc-price-in, .pdf-clean-mode .noprint { display: none !important; }
-  .pdf-clean-mode .card, .pdf-clean-mode .cat-header, .pdf-clean-mode .summary-item, .pdf-clean-mode .dash-card { background: white !important; color: black !important; border: 1px solid #ccc !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
+  .pdf-clean-mode .card, .pdf-clean-mode .cat-header, .pdf-clean-mode .summary-item, .pdf-clean-mode .dash-card, .pdf-clean-mode .rin-card { background: white !important; color: black !important; border: 1px solid #ccc !important; padding: 6px 8px !important; margin-bottom: 6px !important; }
   .pdf-clean-mode .summary-grid { gap: 5px !important; margin-bottom: 6px !important; }
   .pdf-clean-mode .summary-item { padding: 4px !important; }
   .pdf-clean-mode .summary-item strong { font-size: 13px !important; color: #047857 !important; }
@@ -186,18 +188,6 @@
         <button class="btn-add" style="width:auto; margin:0; padding:8px 14px; font-size:14px;" onclick="createNewCategory()">+ নতুন খাত</button>
       </div>
       <div class="dash-grid" id="dashboard-cards"></div>
-      <div class="card" id="dashboard-rin-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <div>
-            <h3 style="margin:0; color:#34d399; font-size:16px;">🤝 এক নজরে সবার ঋণ ও বকেয়া</h3>
-            <small style="color:#aaa;">যেকোনো নামে ক্লিক করলে তার বিস্তারিত হিসাব খুলবে</small>
-          </div>
-          <button class="btn-sm" style="background:#0f9d58; color:#fff;" onclick="openTab('rin'); setTimeout(addNewPerson, 100);">+ নতুন নাম</button>
-        </div>
-        <div id="dashboard-rin-summary" class="summary-grid"></div>
-        <input type="text" id="dash-rin-search" placeholder="🔍 নাম লিখে দ্রুত খুঁজুন..." oninput="renderDashboardRin()" style="margin-bottom:8px;">
-        <div id="dashboard-rin-list" class="rin-dash-list"></div>
-      </div>
     </div>
     <div id="view-farm" style="display:none;">
       <div class="cat-header">
@@ -338,36 +328,50 @@
           <button class="btn-sm" onclick="renameMainTab('rin')">✏️ নাম</button>
         </div>
       </div>
-      <div class="card noprint">
-        <div style="display:flex; gap:8px;">
-          <select id="person-select" onchange="cancelEdit(); renderRin();"></select>
-          <button style="width:auto; margin:0; padding:0 14px;" onclick="addNewPerson()">+</button>
+      <div id="rin-cards-view">
+        <div class="summary-grid">
+          <div class="summary-item"><span>সর্বমোট ঋণ</span><strong id="all-rin-loan" style="color:#fbbf24;">0 ৳</strong></div>
+          <div class="summary-item"><span>সর্বমোট আদায়</span><strong id="all-rin-paid" style="color:#4ade80;">0 ৳</strong></div>
+          <div class="summary-item"><span>সর্বমোট বাকি</span><strong id="all-rin-due" style="color:#ff6b6b;">0 ৳</strong></div>
         </div>
-        <div class="person-tools">
-          <button class="btn-sm" style="background:#0f9d58;" onclick="movePerson(-1)">▲</button>
-          <button class="btn-sm" style="background:#1a73e8;" onclick="movePerson(1)">▼</button>
-          <button class="btn-sm" style="background:#f59e0b; color:#000;" onclick="renamePerson()">✏️ নাম</button>
-          <button class="btn-danger" onclick="deletePerson()">🗑️</button>
+        <div class="card noprint" style="padding:10px;">
+          <input type="text" id="rin-search" placeholder="🔍 নাম লিখে দ্রুত খুঁজুন..." oninput="renderRin()" style="margin:0;">
         </div>
+        <div class="rin-grid" id="rin-person-cards"></div>
       </div>
-      <div class="summary-grid">
-        <div class="summary-item"><span>ঋণ</span><strong id="rin-loan">0</strong></div>
-        <div class="summary-item"><span>আদায়</span><strong id="rin-paid">0</strong></div>
-        <div class="summary-item"><span>বাকি</span><strong id="rin-due">0</strong></div>
-      </div>
-      <div class="card noprint">
-        <input type="date" id="rn-date">
-        <input type="number" id="rn-loan" placeholder="ঋণ">
-        <input type="number" id="rn-paid" placeholder="আদায়">
-        <input type="text" id="rn-reason" placeholder="কারণ">
-        <button class="btn-add" id="rn-save-btn" onclick="addRin()">+ যোগ করুন</button>
-        <button class="btn-sm" id="rn-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল</button>
-      </div>
-      <div class="table-responsive">
-        <table>
-          <thead><tr><th>তারিখ</th><th>ঋণ</th><th>আদায়</th><th>বাকি</th><th>কারণ</th><th class="noprint">অ্যাকশন</th></tr></thead>
-          <tbody id="rin-list"></tbody>
-        </table>
+      <div id="rin-detail-view" style="display:none;">
+        <div class="card noprint" style="padding:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <button class="btn-sm" style="background:#334155;" onclick="backToRinCards()">⬅️ সবার তালিকা</button>
+            <strong id="selected-person-title" style="font-size:16px; color:#fbbf24;"></strong>
+          </div>
+          <input type="hidden" id="person-select">
+          <div class="person-tools" style="justify-content:center;">
+            <button class="btn-sm" style="background:#0f9d58;" onclick="movePerson(-1)">▲ উপরে</button>
+            <button class="btn-sm" style="background:#1a73e8;" onclick="movePerson(1)">▼ নিচে</button>
+            <button class="btn-sm" style="background:#f59e0b; color:#000;" onclick="renamePerson()">✏️ নাম</button>
+            <button class="btn-danger" onclick="deletePerson()">🗑️</button>
+          </div>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-item"><span>ঋণ</span><strong id="rin-loan">0</strong></div>
+          <div class="summary-item"><span>আদায়</span><strong id="rin-paid">0</strong></div>
+          <div class="summary-item"><span>বাকি</span><strong id="rin-due">0</strong></div>
+        </div>
+        <div class="card noprint">
+          <input type="date" id="rn-date">
+          <input type="number" id="rn-loan" placeholder="ঋণ">
+          <input type="number" id="rn-paid" placeholder="আদায়">
+          <input type="text" id="rn-reason" placeholder="কারণ">
+          <button class="btn-add" id="rn-save-btn" onclick="addRin()">+ যোগ করুন</button>
+          <button class="btn-sm" id="rn-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল</button>
+        </div>
+        <div class="table-responsive">
+          <table>
+            <thead><tr><th>তারিখ</th><th>ঋণ</th><th>আদায়</th><th>বাকি</th><th>কারণ</th><th class="noprint">অ্যাকশন</th></tr></thead>
+            <tbody id="rin-list"></tbody>
+          </table>
+        </div>
       </div>
     </div>
     <div id="view-custom" style="display:none;">
@@ -738,6 +742,10 @@
       document.getElementById('view-rin').style.display = 'block';
       document.getElementById('rin-title').innerText = meta.mainTabs.rin.name;
       document.getElementById('rin-lock-btn').innerText = (meta.lockedTabs && meta.lockedTabs.rin) ? '🔓 লক খুলুন' : '🔒 লক করুন';
+      if (!keepEdit) {
+        document.getElementById('rin-cards-view').style.display = 'block';
+        document.getElementById('rin-detail-view').style.display = 'none';
+      }
       syncPersonDropdown(); renderRin();
     } else if (key === 'feedcalc') {
       document.getElementById('view-feedcalc').style.display = 'block';
@@ -798,54 +806,6 @@
         }
       }
     });
-    renderDashboardRin();
-  }
-  function openPersonFromDash(name) {
-    openTab('rin');
-    setTimeout(function() {
-      var sel = document.getElementById('person-select');
-      if (sel) { sel.value = name; cancelEdit(); renderRin(); }
-    }, 50);
-  }
-  function renderDashboardRin() {
-    var rinBox = document.getElementById('dashboard-rin-box');
-    if (!rinBox) return;
-    if (meta.lockedTabs && meta.lockedTabs.rin) {
-      rinBox.style.display = 'none';
-      return;
-    }
-    rinBox.style.display = 'block';
-    var persons = dbCache.persons || ['বন্ধু তারেক', 'মুরগী', 'মিতা', 'মালিক', 'অন্যান্য খাতা'];
-    var rinData = dbCache.rin || {};
-    Object.keys(rinData).forEach(function(k) {
-      if (persons.indexOf(k) === -1) persons.push(k);
-    });
-    var grandLoan = 0, grandPaid = 0, rowsHtml = '';
-    var search = (document.getElementById('dash-rin-search') ? document.getElementById('dash-rin-search').value.trim().toLowerCase() : '');
-    persons.forEach(function(p) {
-      var pLoan = 0, pPaid = 0;
-      objectValues(rinData[p] || {}).forEach(function(d) {
-        pLoan += Number(d.loan || 0);
-        pPaid += Number(d.paid || 0);
-      });
-      grandLoan += pLoan;
-      grandPaid += pPaid;
-      var pDue = pLoan - pPaid;
-      if (!search || p.toLowerCase().indexOf(search) !== -1) {
-        var dueColor = pDue > 0 ? '#ff6b6b' : '#34d399';
-        var dueText = pDue > 0 ? (pDue + ' ৳ বাকি') : (pDue < 0 ? (Math.abs(pDue) + ' ৳ অগ্রিম') : 'পরিশোধিত (0 ৳)');
-        rowsHtml += '<div class="rin-dash-item" style="border-left-color:' + dueColor + ';" onclick="openPersonFromDash(\'' + p.replace(/'/g, "\\'") + '\')">' +
-          '<div><strong style="font-size:14.5px; color:#fff;">' + p + '</strong><br><small style="color:#94a3b8;">ঋণ: ' + pLoan + ' ৳ | আদায়: ' + pPaid + ' ৳</small></div>' +
-          '<div style="text-align:right;"><strong style="font-size:15px; color:' + dueColor + ';">' + dueText + '</strong><br><small style="color:#aaa;">বিস্তারিত ❯</small></div>' +
-        '</div>';
-      }
-    });
-    var grandDue = grandLoan - grandPaid;
-    document.getElementById('dashboard-rin-summary').innerHTML =
-      '<div class="summary-item"><span>সর্বমোট ঋণ</span><strong style="color:#fbbf24;">' + grandLoan + ' ৳</strong></div>' +
-      '<div class="summary-item"><span>সর্বমোট আদায়</span><strong style="color:#4ade80;">' + grandPaid + ' ৳</strong></div>' +
-      '<div class="summary-item"><span>সর্বমোট বাকি</span><strong style="color:#ff6b6b;">' + grandDue + ' ৳</strong></div>';
-    document.getElementById('dashboard-rin-list').innerHTML = rowsHtml || '<p style="text-align:center; color:#888; font-size:13px;">কোনো নাম পাওয়া যায়নি</p>';
   }
   function objectValues(obj) { return Object.keys(obj || {}).map(function(k) { return obj[k]; }); }
   function syncSeasonDropdown() {
@@ -1005,16 +965,41 @@
     openFarmSub(activeFarmSub, true);
     db.ref('users/' + currentUser.uid + '/app_meta_v2').set(meta);
   }
+  var selectedRinPerson = '';
+  function getRinPersonList() {
+    var list = (dbCache.persons || ['বন্ধু তারেক', 'মুরগী', 'মিতা', 'মালিক', 'অন্যান্য খাতা']).slice();
+    Object.keys(dbCache.rin || {}).forEach(function(k) {
+      if (list.indexOf(k) === -1) list.push(k);
+    });
+    return list;
+  }
   function syncPersonDropdown() {
-    var sel = document.getElementById('person-select'), cur = sel.value;
-    var list = dbCache.persons || ['বন্ধু তারেক', 'মুরগী', 'মিতা', 'মালিক', 'অন্যান্য খাতা'];
-    sel.innerHTML = list.map(function(p) { return '<option value="' + p + '">' + p + '</option>'; }).join('');
-    if (cur && list.indexOf(cur) !== -1) sel.value = cur;
+    var list = getRinPersonList();
+    if (!selectedRinPerson || list.indexOf(selectedRinPerson) === -1) {
+      selectedRinPerson = list[0] || '';
+    }
+    var sel = document.getElementById('person-select');
+    if (sel) sel.value = selectedRinPerson;
+  }
+  function openRinPerson(name) {
+    selectedRinPerson = name;
+    document.getElementById('person-select').value = name;
+    document.getElementById('selected-person-title').innerText = '👤 ' + name;
+    document.getElementById('rin-cards-view').style.display = 'none';
+    document.getElementById('rin-detail-view').style.display = 'block';
+    cancelEdit();
+    renderRinDetail();
+  }
+  function backToRinCards() {
+    cancelEdit();
+    document.getElementById('rin-detail-view').style.display = 'none';
+    document.getElementById('rin-cards-view').style.display = 'block';
+    renderRin();
   }
   function addNewPerson() {
     var name = prompt("নতুন ব্যক্তির নাম লিখুন:");
     if (name && name.trim()) {
-      var list = Array.from(document.getElementById('person-select').options).map(function(o) { return o.value; });
+      var list = getRinPersonList();
       if (list.indexOf(name.trim()) === -1) {
         list.unshift(name.trim());
         db.ref('users/' + currentUser.uid + '/persons').set(list);
@@ -1022,30 +1007,34 @@
     }
   }
   function movePerson(dir) {
-    var sel = document.getElementById('person-select');
-    var list = Array.from(sel.options).map(function(o) { return o.value; });
-    var idx = list.indexOf(sel.value), target = idx + dir;
+    var list = getRinPersonList();
+    var idx = list.indexOf(selectedRinPerson), target = idx + dir;
     if (idx < 0 || target < 0 || target >= list.length) return;
     var tmp = list[idx]; list[idx] = list[target]; list[target] = tmp;
     db.ref('users/' + currentUser.uid + '/persons').set(list);
   }
   function renamePerson() {
-    var oldName = document.getElementById('person-select').value;
+    var oldName = selectedRinPerson;
     var newName = prompt("ব্যক্তির নতুন নাম লিখুন:", oldName);
     if (newName && newName.trim() && newName.trim() !== oldName) {
-      var list = Array.from(document.getElementById('person-select').options).map(function(o) { return o.value === oldName ? newName.trim() : o.value; });
+      var trimmed = newName.trim();
+      var list = getRinPersonList().map(function(p) { return p === oldName ? trimmed : p; });
       var oldData = (dbCache.rin || {})[oldName] || null;
-      if (oldData) db.ref('users/' + currentUser.uid + '/rin/' + newName.trim()).set(oldData);
+      if (oldData) db.ref('users/' + currentUser.uid + '/rin/' + trimmed).set(oldData);
       db.ref('users/' + currentUser.uid + '/rin/' + oldName).remove();
+      selectedRinPerson = trimmed;
+      document.getElementById('person-select').value = trimmed;
+      document.getElementById('selected-person-title').innerText = '👤 ' + trimmed;
       db.ref('users/' + currentUser.uid + '/persons').set(list);
     }
   }
   function deletePerson() {
-    var person = document.getElementById('person-select').value;
+    var person = selectedRinPerson;
     if (person && confirm("আপনি কি '" + person + "'-এর নাম এবং সব বকেয়া হিসাব চিরতরে মুছে ফেলতে চান?")) {
-      var list = Array.from(document.getElementById('person-select').options).map(function(o) { return o.value; }).filter(function(p) { return p !== person; });
+      var list = getRinPersonList().filter(function(p) { return p !== person; });
       db.ref('users/' + currentUser.uid + '/rin/' + person).remove();
       db.ref('users/' + currentUser.uid + '/persons').set(list);
+      backToRinCards();
     }
   }
   function createNewCategory() {
@@ -1108,7 +1097,7 @@
       document.getElementById('dn-save-btn').innerText = '✔ আপডেট সেভ করুন';
       document.getElementById('dn-cancel-btn').style.display = 'block';
     } else if (section === 'rin') {
-      var p = document.getElementById('person-select').value;
+      var p = selectedRinPerson || document.getElementById('person-select').value;
       var d = ((dbCache.rin || {})[p] || {})[id];
       document.getElementById('rn-date').value = d.date || '';
       document.getElementById('rn-loan').value = d.loan || '';
@@ -1209,7 +1198,7 @@
     cancelEdit();
   }
   function addRin() {
-    var person = document.getElementById('person-select').value;
+    var person = selectedRinPerson || document.getElementById('person-select').value;
     var loan = document.getElementById('rn-loan').value;
     var paid = document.getElementById('rn-paid').value;
     if (!loan && !paid) { alert("দয়া করে ঋণ অথবা আদায়ের পরিমাণ লিখুন!"); return; }
@@ -1224,7 +1213,39 @@
     cancelEdit();
   }
   function renderRin() {
-    var person = document.getElementById('person-select').value;
+    var list = getRinPersonList();
+    var rinData = dbCache.rin || {};
+    var totLoanAll = 0, totPaidAll = 0, cardsHtml = '';
+    var search = (document.getElementById('rin-search') ? document.getElementById('rin-search').value.trim().toLowerCase() : '');
+    list.forEach(function(p) {
+      var pLoan = 0, pPaid = 0;
+      objectValues(rinData[p] || {}).forEach(function(d) {
+        pLoan += Number(d.loan || 0);
+        pPaid += Number(d.paid || 0);
+      });
+      totLoanAll += pLoan;
+      totPaidAll += pPaid;
+      var pDue = pLoan - pPaid;
+      if (!search || p.toLowerCase().indexOf(search) !== -1) {
+        var borderCol = pDue > 0 ? '#ff6b6b' : '#34d399';
+        var statusTxt = pDue > 0 ? ('● ' + pDue + ' ৳ বাকি') : (pDue < 0 ? (Math.abs(pDue) + ' ৳ অগ্রিম') : '0 ৳ (পরিশোধিত)');
+        cardsHtml += '<div class="rin-card" style="border-left-color:' + borderCol + ';" onclick="openRinPerson(\'' + p.replace(/'/g, "\\'") + '\')">' +
+          '<h4>' + p + '</h4>' +
+          '<p style="color:' + borderCol + ';">' + statusTxt + '</p>' +
+        '</div>';
+      }
+    });
+    cardsHtml += '<div class="rin-card" style="border: 1.5px dashed #34d399; border-left: 4px solid #34d399; display:flex; align-items:center; justify-content:center; text-align:center;" onclick="addNewPerson()">' +
+      '<h4 style="margin:0; color:#34d399;">+ নতুন ব্যক্তি যোগ করুন</h4>' +
+    '</div>';
+    document.getElementById('all-rin-loan').innerText = totLoanAll + ' ৳';
+    document.getElementById('all-rin-paid').innerText = totPaidAll + ' ৳';
+    document.getElementById('all-rin-due').innerText = (totLoanAll - totPaidAll) + ' ৳';
+    document.getElementById('rin-person-cards').innerHTML = cardsHtml;
+    if (document.getElementById('rin-detail-view').style.display === 'block') renderRinDetail();
+  }
+  function renderRinDetail() {
+    var person = selectedRinPerson || document.getElementById('person-select').value;
     var list = document.getElementById('rin-list'); list.innerHTML = '';
     var tLoan = 0, tPaid = 0, pData = (dbCache.rin || {})[person] || {};
     Object.keys(pData).forEach(function(id) {
@@ -1266,7 +1287,7 @@
     '<div class="guide-item"><h4>🦜 বাজরিগার ও ঘুঘু পাখি</h4><p><strong>বাজরিগার (২.৫ কেজি):</strong> মিলেট সীড (২ কেজি), ধান (০.৫ কেজি), ক্যানারি সীড, সুজি ও শাকসবজি।</p><p><strong>ঘুঘু পাখি:</strong> চিনা, কাউন, ছোট বাজরা, সরিষা, তিল ও মিহি ভাঙা গম/ধান।</p></div>';
   var fcDefaultData = {
     "মোরগের মিক্স খাবার": [
-      { name: "লেয়ার লেয়ার-১", kg: 10, price: 60 },
+      { name: "লেয়ার-১", kg: 10, price: 60 },
       { name: "গম", kg: 5, price: 45 },
       { name: "ধান", kg: 5, price: 38 },
       { name: "ভাঙা ভুট্টা", kg: 5, price: 42 }
