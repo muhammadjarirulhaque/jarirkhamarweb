@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>আমার শখের খামার | মুহাম্মাদ জারীরুল হক</title>
+<title>আমার শখের খামার | Muhammad Jarirul Haque</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -11,8 +11,8 @@
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { margin: 0; background: #12151c; color: #e4e6eb; }
-  #login-screen, #pin-modal { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; position: fixed; top: 0; left: 0; width: 100%; background: rgba(18, 21, 28, 0.92); backdrop-filter: blur(5px); z-index: 999; overflow-y: auto; }
-  #pin-modal { display: none; z-index: 1005; }
+  #login-screen, #pin-modal, #license-modal { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; padding: 20px; position: fixed; top: 0; left: 0; width: 100%; background: rgba(18, 21, 28, 0.92); backdrop-filter: blur(5px); z-index: 999; overflow-y: auto; }
+  #pin-modal, #license-modal { display: none; z-index: 1005; }
   .login-box { background: #1e222d; padding: 26px 22px; border-radius: 14px; width: 100%; max-width: 380px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
   .login-box h2 { text-align: center; margin-bottom: 20px; color: #4da6ff; }
   input, select { width: 100%; padding: 11px; margin: 5px 0; border-radius: 8px; border: 1px solid #3a3f4b; background: #262b38; color: #fff; font-size: 14px; }
@@ -26,6 +26,7 @@
   .btn-lock { background: #7c3aed; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
   .btn-pdf { background: #db4437; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
   .btn-prt { background: #0284c7; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
+  .btn-lic { background: #d97706; padding: 7px 11px; font-size: 12px; width: auto; margin: 0; }
   #app-screen { display: none; padding-bottom: 40px; }
   header { background: linear-gradient(135deg, #16222a 0%, #18242f 100%); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e3440; position: sticky; top: 0; z-index: 100; }
   .brand-box { display: flex; align-items: center; gap: 10px; }
@@ -78,6 +79,7 @@
   .rin-card:hover { background: #262b38; }
   .rin-card h4 { margin: 0 0 6px 0; font-size: 15px; color: #fff; }
   .rin-card p { margin: 0; font-size: 13px; font-weight: bold; }
+  .lic-item { background: #262b38; padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 3px solid #f59e0b; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   @media print {
     @page { size: A4 portrait; margin: 6mm; }
     body { background: white !important; color: black !important; }
@@ -135,11 +137,10 @@
       <button style="background:#334155;" onclick="resetUserPass()">পাসওয়ার্ড ভুলে গেছেন?</button>
     </div>
     <p id="login-error" style="color:#ff6b6b; text-align:center; font-size:13px; margin:8px 0 0;"></p>
-    <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #3a3f4b; text-align:center; font-size:11.5px; color:#94a3b8;">
+    <div style="margin-top:16px; padding-top:12px; border-top:1px dashed #3a3f4b; text-align:center; font-size:12px; color:#94a3b8;">
       সফটওয়্যার ডিজাইন ও ডেভেলপমেন্ট:<br>
-      <strong style="color:#fbbf24; font-size:13px;">মুহাম্মাদ জারীরুল হক (Muhammad Jarirul Haque)</strong><br>
-      <a href="tel:01776755579" style="display:inline-block; margin-top:3px; color:#34d399; font-weight:bold; text-decoration:none;">📞 কল/হোয়াটসঅ্যাপ: 01776755579</a><br>
-      <small style="color:#888; font-size:10px;">© সর্বস্বত্ব সংরক্ষিত | অনুমোদিত ব্যবহারকারীদের জন্য</small>
+      <strong style="color:#10b981; font-size:13.5px;">Muhammad Jarirul Haque</strong> <span style="color:#cbd5e1;">(01776-755579)</span><br>
+      <small style="color:#888; font-size:10px; display:inline-block; margin-top:4px;">© সর্বস্বত্ব সংরক্ষিত | অনুমোদিত ব্যবহারকারীদের জন্য</small>
     </div>
   </div>
 </div>
@@ -153,6 +154,21 @@
     <p id="pin-error" style="color:#ff6b6b; text-align:center; font-size:13px; margin-bottom:0;"></p>
   </div>
 </div>
+<div id="license-modal">
+  <div class="login-box" style="border-top: 4px solid #f59e0b; max-width: 420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="margin:0; color:#fbbf24;">🔑 লাইসেন্স কোড ম্যানেজার</h3>
+      <button class="btn-danger" style="margin:0;" onclick="closeLicenseModal()">বন্ধ</button>
+    </div>
+    <label style="font-size:12px; color:#94a3b8;">গ্রাহক বা খামারের নাম লিখুন:</label>
+    <div style="display:flex; gap:6px; margin-bottom:12px;">
+      <input type="text" id="lic-client-name" placeholder="যেমন: আল-বারাকাহ খামার" style="margin:0;">
+      <button style="width:auto; margin:0; background:#d97706; white-space:nowrap;" onclick="generateLicenseCode()">+ কোড তৈরি</button>
+    </div>
+    <strong style="font-size:12.5px; color:#34d399; display:block; margin-bottom:6px;">📋 তৈরি করা সব কোডের তালিকা:</strong>
+    <div id="license-code-list" style="max-height:240px; overflow-y:auto;"></div>
+  </div>
+</div>
 <div id="app-screen">
   <header>
     <div class="brand-box">
@@ -164,6 +180,7 @@
       </div>
     </div>
     <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      <button class="btn-lic" id="admin-lic-btn" style="display:none;" onclick="openLicenseModal()">🔑 লাইসেন্স কোড</button>
       <button class="btn-prt" onclick="window.print()">🖨️ প্রিন্ট</button>
       <button class="btn-pdf" onclick="exportCurrentPDF()">📄 PDF শেয়ার</button>
       <button class="btn-lock" onclick="managePrivateLock()">🔐 পাসওয়ার্ড</button>
@@ -227,8 +244,8 @@
             <option value="মসুর, মুগ ও ছোলা ডাল (কবুতর)">
             <option value="গ্রিট ও কাটলফিশ বোন (ক্যালসিয়াম)">
           </datalist>
-          <input type="number" id="f-exp" placeholder="খরচ">
-          <input type="number" id="f-inc" placeholder="আয়">
+          <input type="number" id="f-in-exp" placeholder="খরচ">
+          <input type="number" id="f-in-inc" placeholder="আয়">
           <input type="text" id="f-in-source" placeholder="উৎস" style="display:none;">
           <button class="btn-add" id="f-save-btn" onclick="addFarmItem()">+ যোগ করুন</button>
           <button class="btn-sm" id="f-cancel-btn" style="display:none; width:100%; background:#555;" onclick="cancelEdit()">বাতিল</button>
@@ -494,13 +511,15 @@
         </div>
       </div>
     </div>
-    <div class="print-foot">Software Design & Development by: <b>মুহাম্মাদ জারীরুল হক (01776755579)</b></div>
+    <div class="print-foot">Software Design & Development by: <b>Muhammad Jarirul Haque (01776-755579)</b></div>
   </div>
   <div class="noprint" style="text-align:center; padding:14px 10px; margin-top:20px; font-size:12px; color:#94a3b8; border-top:1px solid #2e3440; background:#181b24;">
-    🌿 <b>আমার শখের খামার ম্যানেজমেন্ট</b> | ডিজাইন ও ডেভেলপমেন্ট: <b style="color:#fbbf24;">মুহাম্মাদ জারীরুল হক (01776755579)</b>
+    সফটওয়্যার ডিজাইন ও ডেভেলপমেন্ট:<br>
+    <strong style="color:#10b981; font-size:13.5px;">Muhammad Jarirul Haque</strong> <span style="color:#cbd5e1;">(01776-755579)</span>
   </div>
 </div>
 <script>
+  var ADMIN_EMAIL = "muhammadjarirulhaque@gmail.com";
   var firebaseConfig = {
     apiKey: "AIzaSyD4imYXP0SLsNhkBkuKg1HeBAs1filj0bM",
     authDomain: ["amar-3a91b", "firebaseapp", "com"].join("."),
@@ -562,6 +581,8 @@
         localStorage.setItem('khamar_last_uid', user.uid);
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('app-screen').style.display = 'block';
+        var licBtn = document.getElementById('admin-lic-btn');
+        if (licBtn) licBtn.style.display = (user.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
         resetDates();
         initApp();
       } else {
@@ -611,17 +632,85 @@
     });
   }
   function registerUser() {
-    var secret = prompt("নতুন অ্যাকাউন্ট খোলার জন্য অ্যাডমিন (মুহাম্মাদ জারীরুল হক) প্রদত্ত গোপন কোডটি দিন:");
-    if (secret !== "JARIR2026") {
-      alert("দুঃখিত! সঠিক গোপন কোড ছাড়া নতুন অ্যাকাউন্ট খোলা যাবে না। কোডের জন্য যোগাযোগ করুন: 01776755579");
-      return;
-    }
     var email = document.getElementById('email').value.trim(), pass = document.getElementById('password').value, errEl = document.getElementById('login-error');
     if (!email || pass.length < 6) { errEl.style.color = "#ff6b6b"; errEl.innerText = "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।"; return; }
-    errEl.style.color = "#34d399"; errEl.innerText = "নতুন অ্যাকাউন্ট তৈরি হচ্ছে...";
-    auth.createUserWithEmailAndPassword(email, pass).catch(function(e) {
-      errEl.style.color = "#ff6b6b"; errEl.innerText = "অ্যাকাউন্ট খোলা যায়নি: " + e.message;
+    var rawCode = prompt("নতুন অ্যাকাউন্ট খোলার জন্য অ্যাডমিন (Muhammad Jarirul Haque) প্রদত্ত লাইসেন্স কোডটি দিন:");
+    if (!rawCode || !rawCode.trim()) return;
+    var code = rawCode.trim().toUpperCase();
+    errEl.style.color = "#fbbf24"; errEl.innerText = "লাইসেন্স কোড যাচাই হচ্ছে...";
+    db.ref('license_codes/' + code).once('value').then(function(snap) {
+      var val = snap.val();
+      if (!val) {
+        errEl.style.color = "#ff6b6b";
+        errEl.innerText = "❌ ভুল লাইসেন্স কোড! কোডের জন্য যোগাযোগ করুন: 01776-755579";
+        return;
+      }
+      if (val.used) {
+        errEl.style.color = "#ff6b6b";
+        errEl.innerText = "❌ এই লাইসেন্স কোডটি ইতিমধ্যে ব্যবহৃত হয়েছে!";
+        return;
+      }
+      errEl.style.color = "#34d399"; errEl.innerText = "নতুন অ্যাকাউন্ট তৈরি হচ্ছে...";
+      auth.createUserWithEmailAndPassword(email, pass).then(function(cred) {
+        db.ref('license_codes/' + code).update({ used: true, usedBy: email, usedAt: new Date().toISOString() });
+      }).catch(function(e) {
+        errEl.style.color = "#ff6b6b"; errEl.innerText = "অ্যাকাউন্ট খোলা যায়নি: " + e.message;
+      });
+    }).catch(function(e) {
+      errEl.style.color = "#ff6b6b"; errEl.innerText = "কোড যাচাই করা যায়নি: " + e.message;
     });
+  }
+  function openLicenseModal() {
+    if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+    document.getElementById('license-modal').style.display = 'flex';
+    loadLicenseCodes();
+  }
+  function closeLicenseModal() {
+    document.getElementById('license-modal').style.display = 'none';
+  }
+  function generateLicenseCode() {
+    if (!currentUser || currentUser.email !== ADMIN_EMAIL) return;
+    var client = document.getElementById('lic-client-name').value.trim();
+    if (!client) { alert("গ্রাহক বা খামারের নাম লিখুন!"); return; }
+    var rand = Math.random().toString(36).substring(2, 7).toUpperCase();
+    var code = "KHAMAR-" + rand;
+    db.ref('license_codes/' + code).set({
+      client: client,
+      used: false,
+      createdAt: new Date().toLocaleDateString('bn-BD')
+    }).then(function() {
+      document.getElementById('lic-client-name').value = '';
+      loadLicenseCodes();
+    });
+  }
+  function loadLicenseCodes() {
+    var box = document.getElementById('license-code-list');
+    box.innerHTML = '<small style="color:#aaa;">লোড হচ্ছে...</small>';
+    db.ref('license_codes').once('value').then(function(snap) {
+      var data = snap.val();
+      if (!data) { box.innerHTML = '<p style="color:#888; font-size:13px;">এখনো কোনো কোড তৈরি হয়নি।</p>'; return; }
+      var html = '';
+      Object.keys(data).reverse().forEach(function(k) {
+        var item = data[k];
+        var st = item.used ? '<span style="color:#ff6b6b;">ব্যবহৃত (' + (item.usedBy || '') + ')</span>' : '<span style="color:#34d399;">সক্রিয় (নতুন)</span>';
+        html += '<div class="lic-item">' +
+          '<div><strong style="color:#fbbf24; font-size:14px;">' + k + '</strong><br><small style="color:#cbd5e1;">' + (item.client || '-') + ' | ' + st + '</small></div>' +
+          '<div style="display:flex; gap:4px;">' +
+            '<button class="btn-sm" style="background:#0f9d58;" onclick="copyLicCode(\'' + k + '\')">কপি</button>' +
+            '<button class="btn-danger" onclick="delLicCode(\'' + k + '\')">X</button>' +
+          '</div></div>';
+      });
+      box.innerHTML = html;
+    });
+  }
+  function copyLicCode(c) {
+    if (navigator.clipboard) navigator.clipboard.writeText(c);
+    alert("লাইসেন্স কোড কপি হয়েছে: " + c);
+  }
+  function delLicCode(c) {
+    if (confirm("কোড '" + c + "' মুছে ফেলবেন?")) {
+      db.ref('license_codes/' + c).remove().then(loadLicenseCodes);
+    }
   }
   function resetUserPass() {
     var email = document.getElementById('email').value.trim(), errEl = document.getElementById('login-error');
@@ -1082,8 +1171,8 @@
       var d = (dbCache[activeFarmSub] || {})[id];
       document.getElementById('f-date').value = d.date || '';
       document.getElementById('f-reason').value = d.reason || '';
-      document.getElementById('f-exp').value = d.exp || '';
-      document.getElementById('f-inc').value = d.inc || '';
+      document.getElementById('f-in-exp').value = d.exp || '';
+      document.getElementById('f-in-inc').value = d.inc || '';
       document.getElementById('f-in-source').value = d.source || '';
       document.getElementById('f-save-btn').innerText = '✔ আপডেট সেভ করুন';
       document.getElementById('f-cancel-btn').style.display = 'block';
@@ -1118,7 +1207,7 @@
   }
   function cancelEdit() {
     editState = null; resetDates();
-    ['f-reason', 'f-exp', 'f-inc', 'f-in-source', 'dn-qty', 'dn-reason', 'dn-food', 'rn-loan', 'rn-paid', 'rn-reason', 'c-reason', 'c-exp', 'c-inc'].forEach(function(id) {
+    ['f-reason', 'f-in-exp', 'f-in-inc', 'f-in-source', 'dn-qty', 'dn-reason', 'dn-food', 'rn-loan', 'rn-paid', 'rn-reason', 'c-reason', 'c-exp', 'c-inc'].forEach(function(id) {
       var el = document.getElementById(id); if (el) el.value = '';
     });
     document.getElementById('f-save-btn').innerText = '+ যোগ করুন';
@@ -1151,8 +1240,8 @@
   }
   function addFarmItem() {
     var reason = document.getElementById('f-reason').value.trim();
-    var exp = document.getElementById('f-exp').value;
-    var inc = document.getElementById('f-inc').value;
+    var exp = document.getElementById('f-in-exp').value;
+    var inc = document.getElementById('f-in-inc').value;
     if (!reason && !exp && !inc) { alert("দয়া করে কারণ অথবা টাকার পরিমাণ লিখুন!"); return; }
     var p = {
       date: document.getElementById('f-date').value,
