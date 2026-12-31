@@ -179,7 +179,7 @@
     <button style="background:#059669;" onclick="backupToGoogleDrive()">📤 Google Drive-এ ব্যাকআপ সেভ করুন</button>
     <div style="margin-top:14px; padding-top:12px; border-top:1px dashed #3a3f4b;">
       <label style="font-size:12px; color:#fbbf24; display:block; margin-bottom:6px;">📥 পুরোনো ব্যাকআপ ফাইল থেকে ডাটা ফিরিয়ে আনুন:</label>
-      <input type="file" id="restore-file-input" accept=".json" style="font-size:12px; padding:8px;">
+      <input type="file" id="restore-file-input" accept=".json,.txt" style="font-size:12px; padding:8px;">
       <button style="background:#d97706;" onclick="restoreFromBackup()">♻️ ফাইল থেকে রিস্টোর করুন</button>
     </div>
   </div>
@@ -736,29 +736,36 @@
   }
   function backupToGoogleDrive() {
     var today = new Date().toISOString().split('T')[0];
-    var fileName = 'Amar_Shokher_Khamar_Backup_' + today + '.json';
+    var fileName = 'Amar_Shokher_Khamar_Backup_' + today + '.txt';
     var jsonStr = JSON.stringify(dbCache, null, 2);
-    var blob = new Blob([jsonStr], { type: 'application/json' });
-    var file = new File([blob], fileName, { type: 'application/json' });
+    var blob = new Blob([jsonStr], { type: 'text/plain' });
+    var file = new File([blob], fileName, { type: 'text/plain' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       navigator.share({
         files: [file],
         title: 'আমার শখের খামার ব্যাকআপ',
         text: 'তারিখ: ' + fmtDate(today) + ' - খামারের সম্পূর্ণ হিসাব ব্যাকআপ'
-      }).catch(function() {});
+      }).catch(function() {
+        downloadBackupFallback(blob, fileName);
+      });
     } else {
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = fileName;
-      a.click();
-      alert('✅ ব্যাকআপ ফাইল ডাউনলোড হয়েছে! এখন ফাইল ম্যানেজার থেকে এটি Google Drive-এ আপলোড করে রাখতে পারবেন।');
+      downloadBackupFallback(blob, fileName);
     }
+  }
+  function downloadBackupFallback(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    alert('✅ ব্যাকআপ ফাইল ডাউনলোড হয়েছে! এখন ফোনের Downloads ফোল্ডার থেকে এটি Google Drive-এ সেভ করে রাখুন।');
   }
   function restoreFromBackup() {
     var fileInput = document.getElementById('restore-file-input');
     if (!fileInput.files || !fileInput.files.length) {
-      alert('প্রথমে আপনার গুগল ড্রাইভ বা ফোন থেকে ব্যাকআপ (.json) ফাইলটি সিলেক্ট করুন!');
+      alert('প্রথমে আপনার গুগল ড্রাইভ বা ফোন থেকে ব্যাকআপ (.txt বা .json) ফাইলটি সিলেক্ট করুন!');
       return;
     }
     var file = fileInput.files[0];
@@ -774,7 +781,7 @@
           });
         }
       } catch (err) {
-        alert('❌ ভুল ফাইল! সঠিক ব্যাকআপ (.json) ফাইল দিন।');
+        alert('❌ ভুল ফাইল! সঠিক ব্যাকআপ ফাইল দিন।');
       }
     };
     reader.readAsText(file);
@@ -1111,7 +1118,7 @@
       renderFarmLedger(subkey);
     }
   }
-   function moveFarmSub(dir) {
+  function moveFarmSub(dir) {
     var order = (meta.farmSubOrder && meta.farmSubOrder.length) ? meta.farmSubOrder.slice() : Object.keys(meta.farmSubs);
     var idx = order.indexOf(activeFarmSub);
     var target = idx + dir;
